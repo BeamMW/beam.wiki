@@ -1,3 +1,5 @@
+# -- DEPRECATED -- 
+
 BEAM Node initially operates in **Sync** mode, then eventually it switches to the **Standard** mode.
 
 Initial state selection is performed according to the following logic:
