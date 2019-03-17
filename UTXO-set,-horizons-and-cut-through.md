@@ -72,7 +72,7 @@ This comes down to the following processing for every input and output
 The main advantage of the described scheme is its <u>versatility</u>. Unlike older scheme which supported cut-through only from the genesis, this scheme supports arbitrary height jumps.
 A typical use-case is a node/wallet that was offline for several days/weeks - will be able to download only the minimum info to perform the transition to the most recent state.
 
-Another advantage is that in order to support this the target node doesn't need to "work hard", generate a lot of data on-the-fly or prepare in advance (consuming extra storage), which can be exploited by the attacker. With proper data structures generation of sparse blocks can be nearly as fast as retrieving the original blocks.
+Another advantage is that in order to support this the source node doesn't need to "work hard", generate a lot of data on-the-fly or prepare in advance (consuming extra storage), which can be exploited by the attacker. With proper data structures generation of sparse blocks can be nearly as fast as retrieving the original blocks.
 
 The price of this versatility is the need to keep the reduced TXOs for reasonably long duration. This is their role. As can be seen, in order to be able to create the sparse block, in particular include all the needed inputs, the target node must keep the information about spent TXOs: their commitment, create and spend heights.
 
@@ -80,7 +80,8 @@ So that the `Lo-Horizon` parameter affects the ability of the node to generate t
 
 ## Cut-through verification
 
-After all the sparse blocks are downloaded, the following is verified:
+During the synchronization process for each received blocks there's a verification, that checks as much as possible for the moment, whereas the full verification is postponed until all the sparse blocks are downloaded. 
+
 * For each block:
     * Kernels are valid. `Heightlock` is in agreement with the block height, Schnorr's signature is valid.
     * Kernel commitment (MMR root of the kernels of this block) corresponds to the header. This is very important, means all the original transactions are included.
@@ -91,9 +92,40 @@ After all the sparse blocks are downloaded, the following is verified:
     * UTXO set commitment corresponds to the header.
         * This verification is possible only from `Lo-Height` and above, since below this height there may be some TXOs, info about which was totally omitted.
         * This verification is not essential to prove the validity of the final state, however it should harden DOS attacks, where the attacker may provide fake inputs and appropriate outputs in later blocks, making this node generate incorrect sparse blocks for others later.
-* In addition, after verifying all individual blocks:
     * Overall arithmetics. The sum of all outputs minus inputs corresponds to the overall blockchain subsidy for the specified height range.
+* In addition, after verifying all individual blocks:
     * <u>No reduced UTXOs</u>. The current UTXO set (unspent TXOs) only contains well-formed TXOs with bulletproofs.
+
+## Possible DoS attack and its mitigation
+
+Unlike standard synchronization mode, whereas each block is downloaded and fully verified individually, during fast-sync not all such verifications are possible in the middle, hence DoS attacks are theoretically possible. The process however is designed to harden such attacks, while trying to minimize the amount of transferred info in any case.
+
+Many thanks to David Burkett (@DavidBurkett), Grin dev, for discussing such attacks with us.
+
+### Problem with `Lo-Horizon`
+
+As David Burkett pointed-out, the most problematic part of the described scheme is the use of `Lo-Horizon`. The ever possibility of fully erasing an original TXO from the block means that this block can't be verified on its own, and the attacker can easily modify the in/outs. The node must download all the blocks up to `Lo-Height`, and only then it's possible to check if this whole block range makes sense. And if it's not - there's no way to find-out which block was incorrect, and where it came from.
+
+OTOH if `Lo-Horizon` is not used, means the Node will have to download all the original commitments, then such an attack becomes infeasible. The attacker can't manipulate the in/outs of the block, because the verifier checks the UTXO set commitment (compares to header) after interpreting every block. It's still possible to craft incorrect blocks (hence full validation at the end is unavoidable), but the attacker would need to craft the appropriate block headers, with valid PoW, which would compete against the honest community.
+
+### Problem with `Hi-Horizon`
+
+Another possible attack - inclusion of reduced TXOs (i.e. without the bulletproof) in the block instead of the full ones. That is, making it look like a valid UTXO which would be spent in later blocks, whereas it would not be spent actually. The node can't detect a problem until all the blocks up to `Hi-Height` are downloaded. Only after all the blocks were downloaded, the node detects that its UTXO set contains reduced TXOs, which is illegal.
+
+In such a case, however, the node can identify the problematic blocks, the malicious peers, and re-download only the problematic blocks.
+
+### Final strategy currently used
+
+Minding all the above, the node operates in the following manner
+* During the fast-sync process the node immediately interprets the downloaded blocks and verifies as much as it can to the moment
+    * Performance impact - verifying many blocks at-once is better than each block individually (related to bulletproof and Schnorr's signature batch verifications).
+        * This is compensated by the fact that node still performs a batch verification of many blocks if they all are downloaded from the same peer (then in case of an error they are all considered invalid).
+    * **Note**: the node during the sync process makes transitions into intermediate states, which can't be fully verified. And since the process may take some time - the node can be "caught" in the <u>_unreliable state_</u>.
+        * Hence during the fast-sync the node doesn't report its tip, and doesn't support generating proofs (for UTXOs, kernels, previous state inclusion and etc.).
+* On the first attempt the node tries to sync w.r.t. defined `Lo-Horizon`. However if the sync attempt fails - the node would retry the sync without it.
+    * In the optimistic case the sync should succeed on the first attempt
+    * If however it was spoiled by the attacker - it restarts in a more robust mode, at expense of potentially somewhat more data to be downloaded.
+    * For such a case there's an option in the protocol to re-download the needed blocks without re-downloading kernels
 
 # Node configuration and synchronization logic
 
