@@ -89,10 +89,6 @@ API will include the following methods:
 - [tx_cancel](#tx_cancel)
 - [wallet_status](#wallet_status)
 - [get_utxo](#get_utxo)
-- [tx_list](#tx_list)
-- [tx_cancel](#tx_cancel)
-
-
 
 ### create_address
 Creates new receiver address.
