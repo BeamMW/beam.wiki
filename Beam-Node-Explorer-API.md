@@ -1,4 +1,5 @@
 
+
 # Beam Node Explorer API
 
 The Node Explorer provides information about current chain state and blocks.
@@ -39,9 +40,13 @@ _Response_:
 ***
 ### block
 
-`GET http://x.x.x.x:port/block?height={height}`
+`GET http://x.x.x.x:port/block?height={height}`  
+or  
+`GET http://x.x.x.x:port/block?hash={hash}`  
+or  
+`GET http://x.x.x.x:port/block?kernel={kernel}`
 
-_Description_: Gets block info for specified `height`.
+_Description_: Gets block info for specified `height`, `hash` or `kernel`.
 
 _Response_:  
 ```json
