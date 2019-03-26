@@ -1,3 +1,4 @@
+
 # Beam wallet protocol API (BETA)
 
 Wallet API has the same structure as Node Stratum API protocol (JSON RPC 2.0 over TCP connection) and should have an online connection to the node. However, it can work over HTTP if you will use `--api_use_http=1` option, send POST requests to `http://x.x.x.x:port/api/wallet` in this case.
@@ -82,6 +83,9 @@ API will include the following methods:
 
 - [create_address](#create_address)
 - [validate_address](#validate_address)
+- [addr_list](#addr_list)
+- [delete_address](#delete_address)
+- [edit_address](#edit_address)
 - [tx_send](#tx_send)
 - [tx_status](#tx_status)
 - [tx_split](#tx_split)
@@ -90,7 +94,7 @@ API will include the following methods:
 - [wallet_status](#wallet_status)
 - [get_utxo](#get_utxo)
 
-### create_address
+## create_address
 Creates new receiver address.
 
 `-->`
@@ -116,9 +120,8 @@ where `lifetime` is expiration time in hours (`lifetime(0)` will never expired) 
 	"result":"472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67"
 }
 ```
-***
 
-### validate_address
+## validate_address
 Just base check, validates if the address isn't garbage and belongs our elliptic curve. Also returns `is_mine == true` if address is found in the wallet DB.
 
 `-->`
@@ -146,9 +149,94 @@ Just base check, validates if the address isn't garbage and belongs our elliptic
 	}
 }
 ```
-***
 
-### tx_send
+## addr_list
+Get all the addresses in the wallet. Use `own=true` to get all the own addresses
+
+`-->`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 8,
+	"method":"addr_list",
+	"params":
+	{
+		"own" : true
+	}
+}
+```
+`<--`
+```json
+{
+	"id": 8,
+	"jsonrpc": "2.0",
+	"result":
+	[
+		{
+			"address":
+			"29510b33fac0cb20695fd3b836d835451e600c4224d8fb335dc1a68271deb9b6b5b",
+			"category": "",
+			"create_time": 1553174321,
+			"duration": 1520,
+			"expired": true,
+			"label": "",
+			"own": true 
+		}
+	] 
+}
+```
+
+## delete_address
+Delete specific address from the wallet.
+
+`-->`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 8,
+	"method":"delete_address",
+	"params":
+	{
+		"address" : "29510b33fac0cb20695fd3b836d835451e600c4224d8fb335dc1a68271deb9b6b5b"
+	}
+}
+```
+`<--`
+```json
+{
+	"id": 8,
+	"jsonrpc": "2.0",
+	"result": "done"
+}
+```
+
+## edit_address
+Edit specific address in the wallet, you can change the `label` or expiration to `expired/never/24h` or do both things at the same time.
+
+`-->`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 8,
+	"method":"edit_address",
+	"params":
+	{
+		"address" : "29510b33fac0cb20695fd3b836d835451e600c4224d8fb335dc1a68271deb9b6b5b",
+		"comment" : "John Smith",
+		"expiration" : "expired"
+	}
+}
+```
+`<--`
+```json
+{
+	"id": 8,
+	"jsonrpc": "2.0",
+	"result": "done"
+}
+```
+
+## tx_send
 Sends transactions with specific value to a given address.
 
 `-->`
@@ -171,6 +259,8 @@ Sends transactions with specific value to a given address.
 
 `fee` and `comment` can be omitted.
 
+You can laso preselect specific UTXOs for a transaction by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
+
 `<--`
 ```json
 {
@@ -183,9 +273,8 @@ Sends transactions with specific value to a given address.
 }
 ```
 Returns transaction id or error code.
-***
 
-### tx_status
+## tx_status
 Checks status of existing transaction. Status can be `Pending(0)`, `InProgress(1)`, `Cancelled(2)`, `Completed(3)`, `Failed(4)`, `Registering(5)`
 
 `-->`
@@ -217,14 +306,15 @@ Checks status of existing transaction. Status can be `Pending(0)`, `InProgress(1
 		"status": 4,
 		"value": 12342342,
 		"height" : 1055,
-		"confirmations" : 3
+		"confirmations" : 3,
+		"create_time" : 1551100217
+		"income" : false
 	} 
 }
 ```
 `height` and `confirmations` will be absent if transaction isn't in chain.
-***
 
-### tx_split
+## tx_split
 Creates a specific set of outputs with given set of values and session.
 
 The session parameter is important in the following case:
@@ -256,9 +346,8 @@ Let's say you need to do a payout to a 1000 people, each with different amount. 
 	}
 }
 ```
-***
 
-### wallet_status
+## wallet_status
 Get current wallet status, height/hash/available/...
 
 `-->`
@@ -289,9 +378,8 @@ Get current wallet status, height/hash/available/...
 	}
 }
 ```
-***
 
-### get_utxo
+## get_utxo
 Get list of all unlocked UTXOs.
 
 To do a pagination use `count/skip` parameters:
@@ -329,14 +417,18 @@ To do a pagination use `count/skip` parameters:
 			"type" : "mine",
 			"createTxId" : "10c4b760c842433cb58339a0fafef3db",
 			"spentTxId" : "",
+			"status" : 2,
+			"status_string" : "maturing"
 		}
 	]
 }
 ```
 `type` can be `fees`, `mine`, `norm`, `chng`, `...`
-***
 
-### tx_list
+`status` can be `Unavailable (0)`, `Available (1)`, `Maturing (2)`, `Outgoing (3)`, `Incoming (4)`, `Spent (6)`
+
+
+## tx_list
 Get all the transactions with specified `status/height...`.
 
 To do a pagination use `count/skip` parameters:
@@ -378,9 +470,13 @@ To do a pagination use `count/skip` parameters:
 			"receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
 			"sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
 			"status": 4,
+			"status_string" : "Failed",
+			"failure_reason" : "No inputs",
 			"value": 12342342,
 			"height" : 1055,
-			"confirmations" : 0
+			"confirmations" : 0,
+			"create_time" : 1551100217,
+			"income" : false
 		},
 		{ 
 			"txId" : "10c4b760c842433cb58339a0fafef3db",
@@ -390,19 +486,23 @@ To do a pagination use `count/skip` parameters:
 			"receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
 			"sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
 			"status": 4,
+			"status_string" : "Failed",
+			"failure_reason" : "No inputs",
 			"value": 12342342,
 			"height" : 1055,
-			"confirmations" : 2
+			"confirmations" : 2,
+			"create_time" : 1551100217,
+			"income" : false
 		}
 	]
 }
 ```
-Status can be `Pending(0)`, `InProgress(1)`, `Cancelled(2)`, `Completed(3)`, `Failed(4)`, `Registering(5)`.
+Status can be `Pending(0)`, `InProgress(1)`, `Cancelled(2)`, `Completed(3)`, `Failed(4)`, `Registering(5)` (`status_string` is a string representation of `status` parameter).
 
 `height` and `confirmations` will be absent if transaction isn't in chain.
-***
 
-### tx_cancel
+
+## tx_cancel
 Cancels running transaction, return `true` if successfully canceled or error with the reason.
 
 `-->`
@@ -426,6 +526,7 @@ Cancels running transaction, return `true` if successfully canceled or error wit
 	"result": true
 }
 ```
+
 ## IP whitelistening
 
 Add `--ip_whitelist=192.168.0.1,192.168.0.2` parameter to enable access to the API by IP address.
