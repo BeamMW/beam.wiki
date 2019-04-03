@@ -4,6 +4,8 @@ Updated **users** documentation is located here: https://documentation.beam.mw
 
 # Beam is currently in Mainnet
 
+Download latest binaries here: https://www.beam.mw/downloads
+
 In case you encounter any problem, please open a GitHub ticket at https://github.com/BeamMW/beam/issues or email us at testnet@beam.mw
 
 For effective investigation please attach the following items for every issue:
