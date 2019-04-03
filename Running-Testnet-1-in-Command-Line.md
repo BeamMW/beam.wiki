@@ -1,4 +1,4 @@
-This documentation is obsolete
+# This documentation is obsolete
 
 Please refer to [Local Setup Guide](https://beam-docs.readthedocs.io/en/latest/rtd_pages/dev_local_setup.html)
 
