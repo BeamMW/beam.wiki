@@ -309,7 +309,7 @@ Checks status of existing transaction. Status can be `Pending(0)`, `InProgress(1
 		"value": 12342342,
 		"height" : 1055,
 		"confirmations" : 3,
-		"create_time" : 1551100217
+		"create_time" : 1551100217,
 		"income" : false
 	} 
 }
