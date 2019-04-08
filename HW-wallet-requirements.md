@@ -91,3 +91,54 @@ Parameters:
 Return value: blinded _preimage_: `kb = n[i1] + e2*n[i2] + e*k`
 
 Result: used nonce is immediately regenerated: `Regenerate(i1)`, `Regenerate(i2)`
+
+
+***
+
+***
+
+# API
+
+### Key generation
+Inputs:
+* `KIDV` for the needed key
+Otputs:
+* The public key (ECC point)
+
+Generate the key, and export its image (i.e. multiplies by `G`-generator)
+
+### Bulletproof generation
+Inputs:
+* `KIDV` for the needed key
+Otputs:
+* The Bulletproof
+
+### Nonce generation
+
+Inputs:
+* Slot number
+Otputs:
+* The nonce image (ECC point)
+
+Generate the random nonce (ECC scalar), and export its image (i.e. multiplies by `G`-generator).
+
+### Transaction signature
+
+Inputs:
+* List of `KIDV`s of input UTXOs
+* List of `KIDV`s of output UTXOs
+* Number of the nonce slot
+* Challenge `e` (ECC scalar)
+Otputs:
+* Signature (ECC scalar)
+
+The HW wallet should do the following:
+1. Request user's permission for the transaction.
+1. Calculate the result.
+1. Immediately overwrite the nonce slot with another randomly-generated value.
+
+The result is calculated by the following algorithm:
+1. Generate all the keys (i.e. blinding factors), and calculate `sk` as sum of inputs minus outputs.
+1. Calculate the signature by: `Signature = sk * e + Nonce`
+1. Re-generate `Nonce` (overwrite the contents of the slot)
+1. Reveal `Signature`
