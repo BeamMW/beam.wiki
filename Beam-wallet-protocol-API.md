@@ -1,4 +1,3 @@
-
 # Beam wallet protocol API (BETA)
 
 Wallet API has the same structure as Node Stratum API protocol (JSON RPC 2.0 over TCP connection) and should have an online connection to the node. However, it can work over HTTP if you will use `--api_use_http=1` option, send POST requests to `http://x.x.x.x:port/api/wallet` in this case.
@@ -275,7 +274,7 @@ You can laso preselect specific UTXOs for a transaction by adding `coins` array 
 Returns transaction id or error code.
 
 ## tx_status
-Checks status of existing transaction. Status can be `Pending(0)`, `InProgress(1)`, `Cancelled(2)`, `Completed(3)`, `Failed(4)`, `Registering(5)`
+Checks status of existing transaction. Status can be `Pending(0)`, `InProgress(1)`, `Cancelled(2)`, `Completed(3)`, `Failed(4)`, `Registering(5)`. More info here [TX statuses description](#tx-statuses-description).
 
 `-->`
 ```json
@@ -499,7 +498,16 @@ To do a pagination use `count/skip` parameters:
 	]
 }
 ```
-Status can be `Pending(0)`, `InProgress(1)`, `Cancelled(2)`, `Completed(3)`, `Failed(4)`, `Registering(5)` (`status_string` is a string representation of `status` parameter).
+### TX statuses description
+```
+Pending (0)     - "Waiting for Sender/Waiting for Receiver" - to indicate that sender or receiver should come online to initiate the transaction
+InProgress (1)  - "Handshaking" - two wallets are negotiating the transaction details
+Canceled (2)    - "Cancelled" (by Sender, due to Rollback)
+Completed (3)   - the transaction is completed
+Failed (4)      - failed for some reason
+Registering (5) - the transaction is taken care by the blockchain, some miner needs to PoW and to add it to a block, the block should be added to the blockchain
+```
+`status_string` is a string representation of `status` parameter.
 
 `height` and `confirmations` will be absent if transaction isn't in chain.
 
