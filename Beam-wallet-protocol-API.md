@@ -1,3 +1,4 @@
+
 # Beam wallet protocol API (BETA)
 
 Wallet API has the same structure as Node Stratum API protocol (JSON RPC 2.0 over TCP connection) and should have an online connection to the node. However, it can work over HTTP if you will use `--api_use_http=1` option, send POST requests to `http://x.x.x.x:port/api/wallet` in this case.
@@ -349,7 +350,7 @@ Let's say you need to do a payout to a 1000 people, each with different amount. 
 ```
 
 ## wallet_status
-Get current wallet status, height/hash/available/...
+Get current wallet status `height/hash/available/...`
 
 `-->`
 ```json
@@ -375,10 +376,15 @@ Get current wallet status, height/hash/available/...
 	    "sending": 0,
 	    "maturing": 50,
 	    "locked": 30,
-            "difficulty": 2.93914,
+	    "difficulty": 2.93914,
 	}
 }
 ```
+`available` - a sum of available UTXOs you can spend  
+`sending/receiving` - a sum of UTXOs currently sending/receiving  
+`maturing` - a sum of UTXOs currently maturing  
+`locked` - not currently using, ignore it  
+`difficulty` - the latest blockchain PoW difficulty
 
 ## get_utxo
 Get list of all unlocked UTXOs.
@@ -546,6 +552,9 @@ The API methods can have access rights if you enable _Access Control List_ (ACL)
 ```
 create_address      - write access
 validate_address    - read access
+addr_list           - read access
+delete_address      - write access
+edit_address        - write access
 tx_send             - write access
 tx_status           - read access
 tx_split            - write access
@@ -554,6 +563,7 @@ get_utxo            - read access
 tx_list             - read access
 wallet_status       - read access
 ```
+ 
 ACL file should look like a list with the access keys and `read/write` rights:
 ```
 472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67 : write
