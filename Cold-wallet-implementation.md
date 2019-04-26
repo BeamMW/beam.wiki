@@ -34,7 +34,7 @@ This command will create two databases: _wallet.db_ and _wallet.db.private_
 
 ### Sending from "cold" wallet
 
-1. `beam_wallet send -a <amount> -r<receiver address> --cold_wallet`
+1. `beam_wallet send -a <amount> -r<receiver address> -f <fee> --cold_wallet`
 
      note: there is no need in node address in this case
 2. copy _wallet.db_ file to "hot" wallet's data folder
