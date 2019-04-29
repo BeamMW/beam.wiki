@@ -42,18 +42,8 @@ The distribution of the Treasury Coins is performed on a quarterly basis in the 
 To ensure better decentralization, Beam plans to stay ASIC resistance in the first 12-18 months. To achieve this, we plan to perform one or two hard forks – first after approximately 6 months of existence and another one after approximately 12 months. Each hard fork will change the mining algorithm. The exact modifications will be revealed several weeks before the actual hard fork. 
 
 ## How to Mine Beam
-### Mining with Desktop Wallet
-Our official [Desktop Wallet](https://www.beam.mw/downloads) supports both CPU and GPU mining.
-
-To mine Beam using the Wallet, go to the Settings screen, select “Run Local Node” and set the number of Mining Threads to a value that is greater than zero. Note: the more threads you dedicate to mining, the more strain on your CPU. If you have a supported GPU, turn the “Use GPU” switch to On. 
-If you have a [supported GPU](https://github.com/BeamMW/beam/wiki/Supported-GPU-cards-for-mining-(NVIDIA)), you can also choose “Use GPU” in the Wallet settings. Thread count is not relevant for GPU. Make sure your GPU has the latest drivers installed.
-
-Please bear in mind that since GPUs are much more capable of parallel computations than CPUs, mining with GPUs is much more efficient.
 
 ### Mining with Standalone Node 
-#### Using Built-in Miner
-For advanced miners, we recommend downloading a standalone Beam node and configuring it to mine either with CPU or with GPU. You can download the Node software [here](https://www.beam.mw/downloads).
-Instructions for running the node are available [here](https://github.com/beam-mw/beam/wiki/Instructions-for-Command-Line-Node). If you have a supported GPU, make sure to set the `miner_type` parameter to `gpu` in `beam-node.cfg` file.
 
 #### Using External Miner
 For more complex configurations, one or more external miners can be connected to a Beam Node instance.
