@@ -506,16 +506,16 @@ To do a pagination use `count/skip` parameters:
 ```
 ### TX statuses description
 ```
-Pending (0)     - "Waiting for Sender/Waiting for Receiver" - to indicate that sender or receiver should come online to initiate the transaction
-InProgress (1)  - "Handshaking" - two wallets are negotiating the transaction details
+Pending (0)     - initial state, a transaction is created, but not sent nowhere
+InProgress (1)  - "Waiting for Sender/Waiting for Receiver" - to indicate that sender or receiver should come online to initiate the transaction
 Canceled (2)    - "Cancelled" (by Sender, due to Rollback)
-Completed (3)   - the transaction is completed
+Completed (3)   - a transaction is completed
 Failed (4)      - failed for some reason
-Registering (5) - the transaction is taken care by the blockchain, some miner needs to PoW and to add it to a block, the block should be added to the blockchain
+Registering (5) - a transaction is taken care by the blockchain, some miner needs to PoW and to add it to a block, the block should be added to the blockchain
 ```
 `status_string` is a string representation of `status` parameter.
 
-`height` and `confirmations` will be absent if transaction isn't in chain.
+`height` and `confirmations` will be absent if a transaction isn't in chain.
 
 
 ## tx_cancel
