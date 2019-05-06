@@ -36,12 +36,17 @@ https://documentation.beam.mw
    * [Payment Confirmation](https://github.com/BeamMW/beam/wiki/Payment-confirmation-(proof))
    * [One side payment](https://github.com/BeamMW/beam/wiki/One-side-payments)
 *  [Exchanges and Pools Integration Guide](https://github.com/BeamMW/beam/wiki/Exchange-Pool-integration-guide)
+* [Cold Wallet Support](https://github.com/BeamMW/beam/wiki/Cold-wallet-implementation)
 
 
 # APIs
 
 * [Beam Mining API (Stratum)](https://github.com/BeamMW/beam/wiki/Beam-mining-protocol-API-(Stratum))
 * [Beam Wallet API](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API)
+
+# Hardware Wallet Support
+
+* [Hardware Wallet Requirements](https://github.com/BeamMW/beam/wiki/HW-wallet-requirements)
 
 # Research
 
