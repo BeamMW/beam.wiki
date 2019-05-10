@@ -37,6 +37,7 @@ https://documentation.beam.mw
    * [One side payment](https://github.com/BeamMW/beam/wiki/One-side-payments)
 *  [Exchanges and Pools Integration Guide](https://github.com/BeamMW/beam/wiki/Exchange-Pool-integration-guide)
 * [Cold Wallet Support](https://github.com/BeamMW/beam/wiki/Cold-wallet-implementation)
+* [Beam URI scheme](https://github.com/BeamMW/beam/wiki/Beam-URI-scheme)
 
 
 # APIs
