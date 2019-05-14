@@ -127,10 +127,21 @@ Generate the random nonce (ECC scalar), and export its image (i.e. multiplies by
 Inputs:
 * List of `KIDV`s of input UTXOs
 * List of `KIDV`s of output UTXOs
+* Randomly generated offset (ECC scalar)
 * Number of the nonce slot
-* Challenge `e` (ECC scalar)
-Otputs:
+* Challenge `e` (ECC scalar) // after discussion, it seems that it should be calculated on device, so we need kernel parameters
+  - Fee
+  - Commitment // total public excess 
+  - minimal height
+  - maximum height
+  - Amount(m_AssetEmission)
+  - m_pHashLock;
+  - Public nonce of 2nd party (for multisig)
+  - Public excess of 2nd party (for multisig)
+ 
+Outputs:
 * Signature (ECC scalar)
+
 
 The HW wallet should do the following:
 1. Request user's permission for the transaction.
@@ -139,6 +150,14 @@ The HW wallet should do the following:
 
 The result is calculated by the following algorithm:
 1. Generate all the keys (i.e. blinding factors), and calculate `sk` as sum of inputs minus outputs.
+
+    `sk = Sum(input blinding factors) - Sum(output blinding factors) - offset`
+
+     `offset` is generated randomly on caller side
+1. Calculate multi signature public nonce: `PublicNonce = Nonce*G + PeerPublicNonce`
+1. Calculate total blinding excess: `TotalExcess = sk * G + PeerPublicExcess`
+1. Calculate Message for sign: hash kernel parameters see: TxKernel::get_Hash
+1. Calculate challenge by: `e = H(PublicNonce|Message)`
 1. Calculate the signature by: `Signature = sk * e + Nonce`
 1. Re-generate `Nonce` (overwrite the contents of the slot)
 1. Reveal `Signature`
