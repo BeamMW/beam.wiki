@@ -36,10 +36,18 @@
 ## Fedora 29
 1. Install dependencies
 ```
-sudo dnf install gcc-c++ libstdc++-static boost-devel openssl-devel qt5-devel 
+# General build tools
+sudo dnf libtool make autoconf automake gettext
+# C/C++ stuff
+sudo dnf gcc-c++ libstdc++-static cmake boost-devel
+# crypto and zlib stuff
+sudo dnf openssl-devel zlib-devel
+# GUI build tooling (QT in this case)
+sudo dnf qt5-qtbase-devel qt5-linguist qt5-qtsvg-devel qt5-qtwayland-devel
 ```
 2. Go to the Beam project folder and start the release build
 ```
+export PATH=${PATH}:/usr/lib64/qt5/bin
 cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
 ```
 3. You'll find the the `beam-node` binary (node) in the `beam` folder, `beam-wallet` (cli wallet) in the `wallet` folder and `BeamWallet` (GUI wallet) in the `ui` folder.
