@@ -84,7 +84,7 @@ _Response_:
 
 `GET http://x.x.x.x:port/blocks?height={start}&n={count}`
 
-_Description_: Gets blocks info for specified range, where `count` should be <= 100.
+_Description_: Gets blocks info for specified range, where `count` should be <= 1500.
 
 _Response_:  
 ```json
