@@ -26,7 +26,7 @@ The main idea is to split wallet database (_wallet.db_) onto two parts: public (
 ## Usage
 To tell wallet that it works in "cold" mode you have to add `--cold_wallet` parameter
 
-### Initialization or restore of "cold" wallet
+### Initialization of "cold" wallet 
 
 `beam_wallet init --cold_wallet`
 
