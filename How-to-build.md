@@ -37,13 +37,13 @@
 1. Install dependencies
 ```
 # General build tools
-sudo dnf libtool make autoconf automake gettext
+sudo dnf install libtool make autoconf automake gettext
 # C/C++ stuff
-sudo dnf gcc-c++ libstdc++-static cmake boost-devel
+sudo dnf install gcc-c++ libstdc++-static cmake boost-devel
 # crypto and zlib stuff
-sudo dnf openssl-devel zlib-devel
+sudo dnf install openssl-devel zlib-devel
 # GUI build tooling (QT in this case)
-sudo dnf qt5-qtbase-devel qt5-linguist qt5-qtsvg-devel qt5-qtwayland-devel
+sudo dnf install qt5-qtbase-devel qt5-linguist qt5-qtsvg-devel qt5-qtwayland-devel
 ```
 2. Go to the Beam project folder and start the release build
 ```
