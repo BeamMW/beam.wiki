@@ -28,20 +28,20 @@ To tell wallet that it works in "cold" mode you have to add `--cold_wallet` para
 
 ### Initialization of "cold" wallet 
 
-`beam_wallet init --cold_wallet`
+`beam-wallet init --cold_wallet`
 
 This command will create two databases: _wallet.db_ and _wallet.db.private_
 
 ### Sending from "cold" wallet
 
-1. `beam_wallet send -a <amount> -r<receiver address> -f <fee> --cold_wallet`
+1. `beam-wallet send -a <amount> -r<receiver address> -f <fee> --cold_wallet`
 
      note: there is no need in node address in this case
 2. copy _wallet.db_ file to "hot" wallet's data folder
 3. launch "hot" wallet. It should send encrypted message to the node, also he may get encrypted message back.
 4. stop "hot" wallet, copy _wallet.db_ file into "cold" wallet folder
 5. launch "cold" wallet for listening 
-`beam_wallet listen --cold_wallet`
+`beam-wallet listen --cold_wallet`
 it should create a signed transaction kernel
 6. copy _wallet.db_ from "cold" to "hot" 
 new transaction should go to the node and got confirmed
