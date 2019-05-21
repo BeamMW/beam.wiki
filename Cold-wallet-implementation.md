@@ -42,7 +42,7 @@ Make sure the cold wallet is synced. In order to do so, follow the next steps:
 4. launch the "cold" wallet for listening.
 `beam-wallet listen --cold_wallet`
  
-Now as the cold wallet is synced, proceed with sending the transaction:
+Now as the "cold" wallet is synced, proceed with the next steps:
 1. In the cold wallet run the command:
 `beam-wallet send -a <amount> -r<receiver address> -f <fee> --cold_wallet`
 Note: there is no need in node address in this case
