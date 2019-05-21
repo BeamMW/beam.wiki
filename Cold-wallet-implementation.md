@@ -34,9 +34,18 @@ This command will create two databases: _wallet.db_ and _wallet.db.private_
 
 ### Sending from "cold" wallet
 
-1. `beam-wallet send -a <amount> -r<receiver address> -f <fee> --cold_wallet`
-
-     note: there is no need in node address in this case
+Pre-conditions:
+Make sure the cold wallet is synced. In order to do so, follow the next steps:
+1. copy the _wallet.db_ file to the "hot" wallet's data folder.
+2. launch the "hot" wallet and wait till it's synced.
+3. stop the "hot" wallet, copy the _wallet.db_ file into the "cold" wallet folder.
+4. launch the "cold" wallet for listening.
+`beam-wallet listen --cold_wallet`
+ 
+Now as the cold wallet is synced, proceed with sending the transaction:
+1. In the cold wallet run the command:
+`beam-wallet send -a <amount> -r<receiver address> -f <fee> --cold_wallet`
+Note: there is no need in node address in this case
 2. copy _wallet.db_ file to "hot" wallet's data folder
 3. launch "hot" wallet. It should send encrypted message to the node, also he may get encrypted message back.
 4. stop "hot" wallet, copy _wallet.db_ file into "cold" wallet folder
