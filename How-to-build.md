@@ -57,8 +57,9 @@ Use `-DBEAM_NO_QT_UI_WALLET=On` to skip building the UI.
 
 # Mac
 1. Install Brew Package Manager.
-1. Installed necessary packages using `brew install openssl boost cmake qt5` command.
-1. Add `export OPENSSL_ROOT_DIR="/usr/local/opt/openssl"` and `export PATH=/usr/local/opt/qt/bin:$PATH` to the _Environment Variables_.
+1. Installed necessary packages using `brew install openssl boost cmake` command.
+1. Download and install QT5.11 from the official website https://download.qt.io/official_releases/qt/5.11/5.11.0/qt-opensource-mac-x64-5.11.0.dmg.mirrorlist
+1. Add `export OPENSSL_ROOT_DIR="/usr/local/opt/openssl"` and `export PATH=/Users/<username>/Qt5.11.0/5.11.0/clang_64/bin:$PATH` to the _Environment Variables_.
 1. Go to Beam project folder and call `cmake -DCMAKE_BUILD_TYPE=Release . && make -j4`.
 1. You'll find binaries in `beam/...`, `wallet/...`, `ui/...`, `explorer/...` subfolders.
 
