@@ -6,9 +6,25 @@ This page presents a list of terms and concepts used in Beam code
 
 In Mimblewimble, unlike most other cryptocurrencies there are no addresses stored in the blockchian. However the Wallets still should be able to communicate to interactively create a transaction. Which is why in Beam, we provide the Secure Bulletin Board System (SBBS ) which allows wallets to send encrypted messages to each other via Beam Nodes. In SBBS=, each wallet is identified by one or more SBBS Addresses. Each Address is represented by a private/public key pair. All addreses are derived from the seed phrase, using a separate key chain, and are only stored in the wallet (not on the blockchain)
 
+### Bulletproofs
+
+Each UTXO, though confidential, should be a representation of a positive value. Creating negative coins could break the protocol and allow for arbitrary inflation. To prove that value is positive without revealing the value itself, Beam uses an implementation of the non interactive zero knowledge proof algorithm knows as [Bulletproofs](https://eprint.iacr.org/2017/1066.pdf). Beam is using its own [implementation](https://github.com/BeamMW/beam/blob/master/core/ecc_bulletproof.cpp) of Bulletproofs.
+
 ### Coin
 
 Internal representation of the single commitment for specific value in Beam Wallet. In reality, key id and value are stored and the actual blinding factors are generated each time. More detailed explanation on this structure is provided below
+
+### Dandelion
+
+An improvement of the basic P2P layer 'gossip' style protocol [whitepaper](https://arxiv.org/abs/1805.11060) making tracing of transaction source much more difficult through introduction of two phase transaction propagation. In 'Stem' phase, the transaction is sent through a series of random peers, during which each peer decides with a given probability whether to continue the 'Stem' or whether to 'Fluff'. In 'Fluff' phrase the transaction is broadcast to all known peers, effectively falling back to 'gossip' for transaction propagation.
+
+### Elliptic Curve
+
+Beam makes heavy use of [Elliptic Curve Cryptography](https://en.wikipedia.org/wiki/Elliptic-curve_cryptography). Beam uses the [same curve as Bitcoin](https://en.bitcoin.it/wiki/Secp256k1) 
+
+### Equihash
+
+Beam uses Equihash Proof of Work mining algorithm. [description](https://en.wikipedia.org/wiki/Equihash). 
 
 ### Fly Client
 
