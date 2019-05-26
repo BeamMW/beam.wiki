@@ -21,7 +21,7 @@ Beam Wallet has the following conceptual modules (located in the wallet folder)
 
 * [core]()
 * [database]()
-* [transactions]()
+* [transactions](https://github.com/BeamMW/beam/wiki/Programming-Beam-Wallet-Transactions)
 * [wallet]()
 * [wallet_client]()
 
