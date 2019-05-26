@@ -6,6 +6,10 @@ This page presents a list of terms and concepts used in Beam code
 
 In Mimblewimble, unlike most other cryptocurrencies there are no addresses stored in the blockchian. However the Wallets still should be able to communicate to interactively create a transaction. Which is why in Beam, we provide the Secure Bulletin Board System (SBBS ) which allows wallets to send encrypted messages to each other via Beam Nodes. In SBBS=, each wallet is identified by one or more SBBS Addresses. Each Address is represented by a private/public key pair. All addreses are derived from the seed phrase, using a separate key chain, and are only stored in the wallet (not on the blockchain)
 
+### Atomic Swap
+
+Atomic Swap is an algorithm that allows to exchange value between two independent blockchains (for example Bitcoin and Beam) without having to rely on a centralized entity, such as exchange or any of the parties participating in the exchange. Atomic Swap is based on an ability to lock funds using Hash and Time Lock Contracts ([HTLC](https://en.bitcoin.it/wiki/Hash_Time_Locked_Contracts) ) on both chains. 
+
 ### Bulletproofs
 
 Each UTXO, though confidential, should be a representation of a positive value. Creating negative coins could break the protocol and allow for arbitrary inflation. To prove that value is positive without revealing the value itself, Beam uses an implementation of the non interactive zero knowledge proof algorithm knows as [Bulletproofs](https://eprint.iacr.org/2017/1066.pdf). Beam is using its own [implementation](https://github.com/BeamMW/beam/blob/master/core/ecc_bulletproof.cpp) of Bulletproofs.
@@ -34,9 +38,17 @@ In Beam implementation FlyClient protocol (located in project core) provides an 
 
 Hierarchical key generator that allows to create new private and public keys from the master secret, generated from the seed_phrase and specific key index.
 
+### Merkle Tree
+
+[Merkle Tree](https://en.wikipedia.org/wiki/Merkle_tree) is a data structure representing a binary tree in which each non leaf node holds a cryptographic hash or the child nodes and which provides an efficient way to prove that a certain element is present in the tree in logarithmic time. In Beam, Merkle Tree is based on a [Radix tree](https://github.com/BeamMW/beam/blob/master/core/radixtree.h), in which the order of nodes is independent of the order in which the values were entered into the tree. Beam [implementation](https://github.com/BeamMW/beam/blob/master/core/merkle.h) uses generalized concept of Merkle Mountain Range, which can be seen as a collection fo Merkle Trees
+
 ### Own node
 
 Beam wallet has two key modes of operation one with 'own' (trusted) node and one with 'untrusted' node. Regardless whether local or remote, the 'own' node knows the 'owner key' which is generated from the seed phrase and is used to tag specific UTXOs that belong to the wallet. In this case the node is considered trusted and the information received from it is treated accordindly. In case of the untrusted node, Beam Wallet employ the protocol called ChainWork (an implementation of the FlyClient idea by Benedict Bunz) which implements compact and reliable way of validation the information sent by the Node. 
+
+### Peer
+
+In the context of Node to Node communications, each node is a Peer for all others. Node stores and manages the list of Peers it is currently connected to and uses this list to propagate transactions and blocks. [Peer Manager](https://github.com/BeamMW/beam/blob/master/core/peer_manager.h) implements the logic of rating Peers and preferring those that are quicker to respond and provide valid information.
 
 ### SBBS
 
