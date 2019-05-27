@@ -20,7 +20,7 @@ This means that Beam Wallet has several different responsibilities:
 Beam Wallet has the following conceptual modules (located in the wallet folder)
 
 * [core]()
-* [database]()
+* [database](https://github.com/BeamMW/beam/wiki/Beam-Wallet-Database)
 * [transactions](https://github.com/BeamMW/beam/wiki/Programming-Beam-Wallet-Transactions)
 * [wallet]()
 * [wallet_client]()
