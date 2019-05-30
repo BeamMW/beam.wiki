@@ -13,7 +13,7 @@ In this scenario user should have:
 
       `beam-wallet init --cold_wallet`
 
-      it creates new wallet with two databases: `wallet.db` for public data and `wallet.db.private` for private
+      it creates new wallet with two databases: `wallet.db` for public data and `wallet.db.private` for private.
 
 1. Create "own" node for this wallet, for this you should export wallet's owner key and pass it to the node. This will let this wallet get notifications about UTXO which belong to this wallet.
 
@@ -21,13 +21,14 @@ In this scenario user should have:
 
       `beam-node --owner_key=<output from previous command> --peer=<url to existing node on target network>`
 
-1. Use this wallet for sending/receiving beams. It should work as regular BEAM wallet with no exceptions. You even may put `wallet.db` and `wallet.db.private` to the application data folder of UI wallet and it should work
-1. Copy `wallet.db` to monitoring server
-1. [Setup access to you wallet API](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API#user-authorization)
-1. Launch API server
+1. Use this wallet for sending/receiving beams. It should work as regular BEAM wallet with no exceptions. You even may put `wallet.db` and `wallet.db.private` to the application data folder of UI wallet and it should work.
+1. Copy `wallet.db` to monitoring server.
+1. [Setup access to you wallet API](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API#user-authorization).
+1. Launch wallet API server.
+
 `wallet-api -n <url of a node with port> --port=<port> --use_acl=1 --acl_path=wallet_api.acl`
 
-This API server should allow to perform:
+This wallet API server should allow to perform:
 
 ```
 validate_address
