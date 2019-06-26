@@ -14,7 +14,7 @@ All the transfers are performed in the context of the _Lightning channel_. Its l
    * Users agree on another partition of the locked funds, and generate newer refund transactions, with appropriate amounts to each, which is effectively equivalent to the funds transfer.
    * <u>Older refund transactions are compromised</u> (more about this later). Nothing is broadcasted to the network.
 3. Channel close.
-   * Each user any moment can broadcast the most recent redeem transaction, to get the funds back.
+   * Each user any moment can broadcast the most recent refund transaction, to get the funds back.
    * All the users notice this, and the channel is considered closed.
    * In case the users cooperate and perform a _graceful_ channel closure - it'd be faster, and with less fee (more about this later).
 
@@ -83,7 +83,7 @@ Note the following:
 
 So, the idea is that (A) and (B) have their own refund procedures, partly kept private. This separation is important, since in case they come to another agreement and create a newer refund procedures - they will need to <u>compromise</u> the older ones, which means the appropriate blinding factors of `MuSig.N.A` and `MuSig.N.B` must be revealed. As we already mentioned, using a compromised transaction (1) would lead to loss of funds. But, importantly, we must also guarantee that user that gets the revealed blinding factor can't initiate the compromised path on its own. This is the reason why the appropriate transactions (1) are private.
 
-## Lightning channel from the building blocks.
+# Lightning channel from the building blocks.
 
 Conceptually the lightning channel operates the following way:
 
@@ -109,13 +109,13 @@ This scheme makes the withdrawal immediate. No timelocks are needed.
 
 ### One-side channel closure.
 1. User decides to invoke its refund procedure (in case there's no cooperation)
-1. Users uses its latest refund procedure (all the others are compromised).
+1. User uses its latest refund procedure (all the others are compromised).
 
 ### Blockchain status monitoring (a.k.a. watch towers)
 In addition to the voluntary actions, all the users should monitor the blockchain to detect if/when any of them made one-side actions.
 Depends on the agreed timelock (which is applied in all the relative locks of all the refund procedures) - the monitoring doesn't have to be for each new block. It can be once in many blocks as well.
 
-Once a new block arrives and the users decides to check the status:
+Once a new block arrives and the user decides to check the status:
 * Does `MuSig.0` present?
    * Yes - channel is open. No further actions.
    * No
@@ -136,4 +136,172 @@ As we saw, each operation on the Lightning channel requires to prepare many diff
 
 Nevertheless, many such negotiations may run in parallel. At least partially, up to the point where their dependencies come into play.
 
-To allow this
+To allow this Beam code infrastructure allows the negotiations in terms of _primitives_, each is responsible to a well-defined functionality (such as creating a MuSig, or a transaction), each has an interface to load/store the parameters and transfer the data to the peer.
+When those primitives are aggregated to create a more complex negotiation scheme - their inputs/outputs are "re-routed", to reflect their dependency.
+
+By such the code remains relatively not too complex (readable), the dependencies are visible and can be verified, whereas on the other hand the negotiations effectively run in parallel, and each action is performed in a minimum number of negotiation roundtrips.
+
+# How typical negotiations look
+
+Below are the real negotiations produced by our code.
+
+### MuSig
+        A -> B 115 bytes
+             Partial Commitment
+             Bulletproof T1,T2
+        B -> A 155 bytes
+             Partial Commitment
+             Bulletproof T1,T2
+             Bulletproof TauX
+        B done
+        A done
+
+Overall 1 roundtrip, assuming both users get the commitment, but only A has the valid bulletproof
+
+### Refund, one-sided
+
+        A -> B 279 bytes
+             MuSig.Partial Commitment
+             MuSig.Bulletproof T1,T2
+             Tx-TLock.Excess Commitment
+             Tx-TLock.Nonce Commitment
+             Tx-Final.Excess Commitment
+             Tx-Final.Nonce Commitment
+        B -> A 1158 bytes
+             MuSig.Partial Commitment
+             MuSig.Bulletproof T1,T2
+             MuSig.Bulletproof TauX
+             Tx-TLock.Excess Commitment
+             Tx-TLock.Nonce Commitment
+             Tx-TLock.Partial Kernel Signature
+             Tx-Final.Excess Commitment
+             Tx-Final.Nonce Commitment
+             Tx-Final.Partial Kernel Signature
+             Tx-Final.Partial Transaction
+        A -> B 925 bytes
+             Tx-Final.Partial Transaction
+        B -> A 52 bytes
+             Tx-TLock.Partial Transaction
+        B done
+        A done
+Overall 2 roundtrips. Note that B delays the completion of `Tx-TLock` for A until it gets and validates the `Tx-Final` from it.
+
+
+Now let's see how the Lightning channel operations are negotiated.
+
+## Lightning channel open
+        A -> B 591 bytes
+             MuSig.Partial Commitment
+             MuSig.Bulletproof T1,T2
+             Tx-Open.Excess Commitment
+             Tx-Open.Nonce Commitment
+             Exit-A.MuSig.Partial Commitment
+             Exit-A.MuSig.Bulletproof T1,T2
+             Exit-A.Tx-TLock.Excess Commitment
+             Exit-A.Tx-TLock.Nonce Commitment
+             Exit-A.Tx-Final.Excess Commitment
+             Exit-A.Tx-Final.Nonce Commitment
+             Exit-B.MuSig.Partial Commitment
+             Exit-B.MuSig.Bulletproof T1,T2
+        B -> A 1754 bytes
+             MuSig.Partial Commitment
+             MuSig.Bulletproof T1,T2
+             MuSig.Bulletproof TauX
+             Tx-Open.Excess Commitment
+             Tx-Open.Nonce Commitment
+             Tx-Open.Partial Kernel Signature
+             Exit-A.MuSig.Partial Commitment
+             Exit-A.MuSig.Bulletproof T1,T2
+             Exit-A.MuSig.Bulletproof TauX
+             Exit-A.Tx-TLock.Excess Commitment
+             Exit-A.Tx-TLock.Nonce Commitment
+             Exit-A.Tx-TLock.Partial Kernel Signature
+             Exit-A.Tx-Final.Excess Commitment
+             Exit-A.Tx-Final.Nonce Commitment
+             Exit-A.Tx-Final.Partial Kernel Signature
+             Exit-A.Tx-Final.Partial Transaction
+             Exit-B.MuSig.Partial Commitment
+             Exit-B.MuSig.Bulletproof T1,T2
+             Exit-B.MuSig.Bulletproof TauX
+             Exit-B.Tx-TLock.Excess Commitment
+             Exit-B.Tx-TLock.Nonce Commitment
+             Exit-B.Tx-Final.Excess Commitment
+             Exit-B.Tx-Final.Nonce Commitment
+        A -> B 1968 bytes
+             Exit-A.Tx-Final.Partial Transaction
+             Exit-B.MuSig.Bulletproof TauX
+             Exit-B.Tx-TLock.Excess Commitment
+             Exit-B.Tx-TLock.Nonce Commitment
+             Exit-B.Tx-TLock.Partial Kernel Signature
+             Exit-B.Tx-Final.Excess Commitment
+             Exit-B.Tx-Final.Nonce Commitment
+             Exit-B.Tx-Final.Partial Kernel Signature
+             Exit-B.Tx-Final.Partial Transaction
+        B -> A 977 bytes
+             Exit-A.Tx-TLock.Partial Transaction
+             Exit-B.Tx-Final.Partial Transaction
+        A -> B 52 bytes
+             Exit-B.Tx-TLock.Partial Transaction
+        B -> A 85 bytes
+             Tx-Open.Partial Transaction
+        B done
+        A done
+
+## Lightning channel update (funds transfer)
+        A -> B 394 bytes
+             Exit-A.MuSig.Partial Commitment
+             Exit-A.MuSig.Bulletproof T1,T2
+             Exit-A.Tx-TLock.Excess Commitment
+             Exit-A.Tx-TLock.Nonce Commitment
+             Exit-A.Tx-Final.Excess Commitment
+             Exit-A.Tx-Final.Nonce Commitment
+             Exit-B.MuSig.Partial Commitment
+             Exit-B.MuSig.Bulletproof T1,T2
+        B -> A 1477 bytes
+             Exit-A.MuSig.Partial Commitment
+             Exit-A.MuSig.Bulletproof T1,T2
+             Exit-A.MuSig.Bulletproof TauX
+             Exit-A.Tx-TLock.Excess Commitment
+             Exit-A.Tx-TLock.Nonce Commitment
+             Exit-A.Tx-TLock.Partial Kernel Signature
+             Exit-A.Tx-Final.Excess Commitment
+             Exit-A.Tx-Final.Nonce Commitment
+             Exit-A.Tx-Final.Partial Kernel Signature
+             Exit-A.Tx-Final.Partial Transaction
+             Exit-B.MuSig.Partial Commitment
+             Exit-B.MuSig.Bulletproof T1,T2
+             Exit-B.MuSig.Bulletproof TauX
+             Exit-B.Tx-TLock.Excess Commitment
+             Exit-B.Tx-TLock.Nonce Commitment
+             Exit-B.Tx-Final.Excess Commitment
+             Exit-B.Tx-Final.Nonce Commitment
+        A -> B 1968 bytes
+             Exit-A.Tx-Final.Partial Transaction
+             Exit-B.MuSig.Bulletproof TauX
+             Exit-B.Tx-TLock.Excess Commitment
+             Exit-B.Tx-TLock.Nonce Commitment
+             Exit-B.Tx-TLock.Partial Kernel Signature
+             Exit-B.Tx-Final.Excess Commitment
+             Exit-B.Tx-Final.Nonce Commitment
+             Exit-B.Tx-Final.Partial Kernel Signature
+             Exit-B.Tx-Final.Partial Transaction
+        B -> A 977 bytes
+             Exit-A.Tx-TLock.Partial Transaction
+             Exit-B.Tx-Final.Partial Transaction
+        A -> B 92 bytes
+             Reveal Previous Blinding Factor
+             Exit-B.Tx-TLock.Partial Transaction
+        B -> A 40 bytes
+             Reveal Previous Blinding Factor
+        B done
+        A done
+
+So, both channel open and fund transfer negotiations are completed in 3 full roundtrips, whereas all the dependencies are observed.
+
+# Demo
+
+There's a working demo of the Lightning channel in our codebase here: `beam/node/laser_beam_demo`
+
+Various scenarios are emulated, such as graceful channel opening and closure, one-side channel closure and appropriate user responses, and the cheat attempt and punishing.
+
+The node used in the demo is the standard Beam node (no hacks, workarounds, or other tricks specifically for the demo), configured to generate fake PoW. All the broadcasted transactions and timelocks are fully validated.
