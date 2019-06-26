@@ -6,20 +6,134 @@ As in traditional blockchains (btc-alike), in Beam lightning network two (or mor
 * No transaction fee.
 * Hidden. The information about intermediate transactions is never broadcasted. The number of offline transactions, frequency and amounts are never revealed.
 
-All the transfers are performed in the context of the so-called _Lightning channel_. Its lifetime consists of the following:
+All the transfers are performed in the context of the _Lightning channel_. Its lifetime consists of the following:
 1. Channel Open
-
-Users prepare and broadcast the transaction that consumes their inputs, and create a multi-signed output, which can be spent collectively.
-At this point each user <u>already has a redeem transaction</u>, which can be used to get the funds back.
-
+   * Users prepare and broadcast the transaction that consumes their inputs, and create a multi-signed output, which can be spent collectively.
+   * At this point each user <u>already has a refund transaction</u>, which can be used to get the funds back.
 2. Offline funds transfers (arbitrary number of times).
-
-Users agree on another partition of the locked funds, and generate newer redeem transactions, with appropriate amounts to each, which is effectively equivalent to the funds transfer.
-
-<u>Older redeem transactions are compromised</u> (more about this later). Nothing is broadcasted to the network.
-
+   * Users agree on another partition of the locked funds, and generate newer refund transactions, with appropriate amounts to each, which is effectively equivalent to the funds transfer.
+   * <u>Older refund transactions are compromised</u> (more about this later). Nothing is broadcasted to the network.
 3. Channel close.
+   * Each user any moment can broadcast the most recent redeem transaction, to get the funds back.
+   * All the users notice this, and the channel is considered closed.
+   * In case the users cooperate and perform a _graceful_ channel closure - it'd be faster, and with less fee (more about this later).
 
-Each user at any moment can broadcast the most recent redeem transaction, to get the funds back.
-All the users notice this, and the channel is considered closed.
-In case the users cooperate and perform a "graceful" channel closure - it'd be faster, and with less fee (more about this later).
+# Implementation in Beam 
+
+Since there are no scripts in MW, all the relevant functionality is implemented within the context of the transaction negotiation. This is called _scriptless scripts_.
+
+The actual negotiation flow is somewhat complex, but logically it can be split into separate _building blocks_.
+
+### MuSig - multisigned UTXO
+An UTXO created by several users, whose blinding factor consists of their blinding factor. Such an UTXO looks indistinguishable from others. The following operations can only be done collectively by all the users:
+* Creating the UTXO (commitment + bulletproof)
+* Transaction that creates it (has as an output)
+* Transaction that spends it (has as an input)
+
+### Relative timelock
+This feature enables to create 2 dependent transactions, whereas the second one becomes valid only after the first one is already accepted in a block, and the block is mature enough. Means - there is a minimum enforced delay between the transactions.
+It requires a special processing on the node side, and will be available after the planned Hard Fork 1.
+
+Technically each kernel may optionally contain the Relative Lock info, which consists of:
+* Kernel ID (hash) being referenced
+* Minimum maturity (height difference)
+
+When such a kernel is encountered the node verifies if indeed the referenced kernel exists in the blockchain, and is mature enough.
+
+### Refund procedure
+Refund procedure consists of 2 transactions, which consume the locked funds and create the agreed user outputs.
+1. MuSig.0 -> MuSig.N
+1. MuSig.N -> Outputs.N
+   * Relatively time-locked w.r.t. transaction (1).
+
+whereas `MuSig.0` represents the funds locked in the channel, `MuSig.N` is an intermediate multisigned UTXO, and `Outputs.N` are all the outputs that users are supposed to get by the refund.
+
+The transaction (2) is time-locked w.r.t. transaction (1). Means, after (1) was broadcasted, the `MuSig.N` becomes visible in the blockchain, but the transaction (2) can't be used immediately.
+As we'll see this is important. In case a malicious user would try to use not the most recently agreed refund procedure, it gives a time window for the affected user to respond.
+
+### Refund compromising
+As we said, there is a way to compromise the refund procedure. This should prevent malicious users from trying to use an older refund procedure after a newer agreement was set.
+
+In Beam in order to compromise the N-th refund procedure, the user **reveals its blinding factor** that was used for `MuSig.N`.
+
+Once the blinding factor was revealed the user won't be able to use the refund procedure. If it does, then after transaction (1) the `MuSig.N` becomes visible in the blockchain, and the peer can consume it immediately, because it knows the overall blinding factor. Just build and broadcast a transaction immediately that takes it as an input, and creates an output that belongs solely to it, i.e. punish.
+
+This is why relative timelock is important.
+
+### Multi-user Refund procedure
+Now let's see how 2 users (A)lice and (B)ob build and use their refund procedures. We'll study the case for 2 users, but it can easily be generalized for arbitrary number of users.
+
+To build N-th refund procedure (A) and (B) negotiate to build the following transactions:
+* Refund.N.A.1
+   * MuSig.0 -> MuSig.N.A
+* Refund.N.A.2
+   * MuSig.N.A -> Outputs.N
+* Refund.N.B.1
+   * MuSig.0 -> MuSig.N.B
+* Refund.N.B.2
+   * MuSig.B.A -> Outputs.N
+
+So there are 4 transactions overall, all of them are built collectively. At the end <u>each user has its own refund procedure</u>, with different intermediate `MuSig.N.X`, but the final `Outputs.N` are the same.
+
+Note the following:
+* The transaction (1) of each refund procedure is kept **private**. Means - only (A) has the Refund.N.A.1, and only (B) has the Refund.N.B.1
+* The transaction (2) of each refund procedure is **public**. Means - both (A) and (B) have Refund.N.A.2 and Refund.N.B.2
+* The order of transaction building is important. Both (A) and (B) should **NOT** complete their parts of transaction (1) for the peer, before they have the appropriate transaction (2).
+   * Otherwise a malicious user can just use the transaction (1) to lock the funds permanently.
+
+So, the idea is that (A) and (B) have their own refund procedures, partly kept private. This separation is important, since in case they come to another agreement and create a newer refund procedures - they will need to <u>compromise</u> the older ones, which means the appropriate blinding factors of `MuSig.N.A` and `MuSig.N.B` must be revealed. As we already mentioned, using a compromised transaction (1) would lead to loss of funds. But, importantly, we must also guarantee that user that gets the revealed blinding factor can't initiate the compromised path on its own. This is the reason why the appropriate transactions (1) are private.
+
+## Lightning channel from the building blocks.
+
+Conceptually the lightning channel operates the following way:
+
+### Channel open
+1. Users agree on how much funds each of them locks.
+1. Create the `MuSig.0`
+1. Build `Refund.1`
+1. Create a transaction `Inputs` -> `MuSig.0` + `Changes`
+1. Wait for confirmation
+
+Of course the order is important. Users should not make (4) available before they have (3).
+
+### Offline funds transfer
+1. Users agree on newer partition of the locked funds.
+2. Negotiate to build `Refund.N`
+3. Compromise the previous `Refund.N-1`
+
+### Graceful channel closure.
+1. Users agree to close the channel gracefully.
+1. Create a transaction `MuSig.0` -> `Outputs.N`
+
+This scheme makes the withdrawal immediate. No timelocks are needed.
+
+### One-side channel closure.
+1. User decides to invoke its refund procedure (in case there's no cooperation)
+1. Users uses its latest refund procedure (all the others are compromised).
+
+### Blockchain status monitoring (a.k.a. watch towers)
+In addition to the voluntary actions, all the users should monitor the blockchain to detect if/when any of them made one-side actions.
+Depends on the agreed timelock (which is applied in all the relative locks of all the refund procedures) - the monitoring doesn't have to be for each new block. It can be once in many blocks as well.
+
+Once a new block arrives and the users decides to check the status:
+* Does `MuSig.0` present?
+   * Yes - channel is open. No further actions.
+   * No
+      * Was the channel open already?
+         * No - we're still opening it (waiting for the 1st tx).
+         * Yes - the channel is being closed!
+            * Find one of he `MuSig.N` that was created for the refund procedures.
+            * Does it belong to the compromised refund?
+               * Yes - cheat attempt detected!!!
+                  * Claim all the funds immediately.
+               * No - valid withdrawal triggered
+                  * Wait until the timelock expires
+                  * Broadcast the appropriate transaction (2)
+
+## Code design - Minimizing the number of negotiation roundtrips.
+
+As we saw, each operation on the Lightning channel requires to prepare many different _building blocs_, with dependencies. Some are literally dependent on each other (some of their results are needed by others), whereas for some there are artificial order restrictions to prevent malicious users from doing harm.
+
+Nevertheless, many such negotiations may run in parallel. At least partially, up to the point where their dependencies come into play.
+
+To allow this
