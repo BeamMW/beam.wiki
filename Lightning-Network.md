@@ -132,7 +132,7 @@ Once a new block arrives and the user decides to check the status:
 
 ## Code design - Minimizing the number of negotiation roundtrips.
 
-As we saw, each operation on the Lightning channel requires to prepare many different _building blocs_, with dependencies. Some are literally dependent on each other (some of their results are needed by others), whereas for some there are artificial order restrictions to prevent malicious users from doing harm.
+As we saw, each operation on the Lightning channel requires to prepare many different _building blocks_, with dependencies. Some are literally dependent on each other (some of their results are needed by others), whereas for some there are artificial order restrictions to prevent malicious users from doing harm.
 
 Nevertheless, many such negotiations may run in parallel. At least partially, up to the point where their dependencies come into play.
 
@@ -296,7 +296,7 @@ Now let's see how the Lightning channel operations are negotiated.
         B done
         A done
 
-So, both channel open and fund transfer negotiations are completed in 3 full roundtrips, whereas all the dependencies are observed.
+So, both channel open and funds transfer negotiations are completed in 3 full roundtrips, whereas all the dependencies are observed.
 
 # Demo
 
