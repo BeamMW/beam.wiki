@@ -144,3 +144,6 @@ At this point both Beam and BTC UTXOs are locked, both parties get confirmations
    * If the Beam UTXO timelock expired and it's still unspent
       * Broadcast the rollback transaction to the network
    * Wait until the transaction (either post-exchange or the rollback) becomes visible.
+
+## Swap diagram
+![Atomice Swap Diagram](https://user-images.githubusercontent.com/2501619/60252361-c4927f00-98d2-11e9-84f8-5446b698708b.png)
