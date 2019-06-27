@@ -136,7 +136,7 @@ As we saw, each operation on the Lightning channel requires to prepare many diff
 
 Nevertheless, many such negotiations may run in parallel. At least partially, up to the point where their dependencies come into play.
 
-To allow this Beam code infrastructure allows the negotiations in terms of _primitives_, each is responsible to a well-defined functionality (such as creating a MuSig, or a transaction), each has an interface to load/store the parameters and transfer the data to the peer.
+To allow this Beam code infrastructure allows the negotiations in terms of _primitives_, each is responsible for a well-defined functionality (such as creating a MuSig, or a transaction), each has an interface to load/store the parameters and transfer the data to the peer.
 When those primitives are aggregated to create a more complex negotiation scheme - their inputs/outputs are "re-routed", to reflect their dependency.
 
 By such the code remains relatively not too complex (readable), the dependencies are visible and can be verified, whereas on the other hand the negotiations effectively run in parallel, and each action is performed in a minimum number of negotiation roundtrips.
