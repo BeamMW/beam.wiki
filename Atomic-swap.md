@@ -146,4 +146,4 @@ At this point both Beam and BTC UTXOs are locked, both parties get confirmations
    * Wait until the transaction (either post-exchange or the rollback) becomes visible.
 
 ## Swap diagram
-![Atomice Swap Diagram](https://user-images.githubusercontent.com/2501619/60252361-c4927f00-98d2-11e9-84f8-5446b698708b.png)
+![Atomic Swap Diagram](https://user-images.githubusercontent.com/2501619/60335463-abf39900-99a6-11e9-83ae-9494ea9e3577.png)
