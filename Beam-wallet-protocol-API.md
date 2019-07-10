@@ -105,12 +105,12 @@ Creates new receiver address.
 	"method":"create_address", 
 	"params":
 	{
-		"lifetime": 24
+		"expiration": "24h"
 	}
 }
 ```
 
-where `lifetime` is expiration time in hours (`lifetime(0)` will never expired) and can be ommited
+where `expiration` can be `expired/never/24h` or omitted (`24h` is default value)
 
 `<--`
 ```json
