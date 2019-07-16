@@ -7,6 +7,6 @@ To test the fork please perform the following steps:
 1. Download latest Testnet binaries (or build from source)
 2. Follow the instructions on [Local Setup](http://documentation.beam.mw/en/latest/rtd_pages/dev_local_setup.html) to create a stand alone network.
 4. Follow the instruction in [Mining Beam](http://documentation.beam.mw/en/latest/rtd_pages/user_mining_beam.html) section, to setup the latest version of the miner. 
-3. Use Fork1=<fork height> parameter in the configuration file for both node and wallet, to set a fork height.
+3. Use Fork1=`fork height` parameter in the configuration file for both node and wallet, to set a fork height.
 
 IMPORTANT: You have to delete the node.db after the fork happens to repeat the test. Just setting a different fork height would not be enough.
