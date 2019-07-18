@@ -255,6 +255,8 @@ Sends transactions with specific value to a given address.
 	}
 }
 ```
+`value` and `fee` are in Groth
+
 `from` address can be ommited, new own address will be generated and registered in this case.
 
 `fee` and `comment` can be omitted.
@@ -348,6 +350,8 @@ Let's say you need to do a payout to a 1000 people, each with different amount. 
 	}
 }
 ```
+
+`coins` and `fee` are in Groth
 
 ## wallet_status
 Get current wallet status `height/hash/available/...`
