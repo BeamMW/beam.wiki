@@ -69,7 +69,9 @@ client.on('close', function() {
 ```
 
 ### Curl POST example
-If you use JSONRPC over HTTP you can do POST requests using CURL.
+If you use JSONRPC over HTTP you can do POST requests using CURL. 
+
+You will need to specify 'use_http=1' in wallet-api.cfg to enable HTTP mode
 
 Here is an example to get current *wallet status*.
 
