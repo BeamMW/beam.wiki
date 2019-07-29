@@ -425,7 +425,6 @@ To do a pagination use `count/skip` parameters:
 		{
 			"id" : 123,
 			"amount" : 12345,
-			"height" : 5007,
 			"maturity" : 60,
 			"type" : "mine",
 			"createTxId" : "10c4b760c842433cb58339a0fafef3db",
