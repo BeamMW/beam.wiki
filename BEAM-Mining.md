@@ -34,8 +34,8 @@ In the first year, the Treasury will receive additional 20 Beams per  block, and
 The Treasury will be used to repay Beam investors, Incentivize the Core Team and to support the Beam Foundation (largest single beneficiary of the Treasury). 
 
 The distribution of the Treasury Coins is performed on a quarterly basis in the following proportion:
-* Investors: 40%
-* Core Team: 40%
+* Investors: 35%
+* Core Team and Advisors: 40%
 * Beam Foundation: 20% (Biggest single beneficiary)
 
 ## ASIC Resistance
