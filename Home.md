@@ -61,3 +61,4 @@ https://documentation.beam.mw
 * [Auditable wallet](https://github.com/beam-mw/beam/wiki/Wallet-audit)
 * [Atomic swap](https://github.com/beam-mw/beam/wiki/Atomic-swap)
 * [Confidential assets](https://github.com/beam-mw/beam/wiki/Confidential-assets)
+* [Laser Beam](https://github.com/BeamMW/beam/wiki/Lightning-Network)
