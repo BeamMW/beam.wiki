@@ -1,9 +1,10 @@
-Linkability is the Achilles' heel of MW, so we're trying to build a hybrid of MW and Lelantus.
+Linkability is the Achilles' heel of MW.
+
+Beam has several [improvements](https://github.com/BeamMW/beam/wiki/Transaction-graph-obfuscation) to the original MW to obfuscate the transaction graph. Now we're building a hybrid, of MW and Lelantus, which should be a huge step forward in this direction.
 
 ## Disclaimer
 
-We fully recognize that Lelantus protocol was developed by Zcoin’s cryptography advisor, Aram Jivanyan, on behalf of research funded by Zcoin.
-We give them all the credit for this.
+[Lelantus protocol](https://lelantus.io/) was developed by Zcoin’s cryptography advisor, Aram Jivanyan. The research was funded by Zcoin.
 
 Our design and implementation are based on the publicly-available Lelantus scientific paper. All our code was developed from scratch based on this paper alone. 
 
