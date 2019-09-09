@@ -4,7 +4,7 @@ Beam has several [improvements](https://github.com/BeamMW/beam/wiki/Transaction-
 
 ## Disclaimer
 
-[Lelantus protocol](https://lelantus.io/) was developed by Zcoin’s cryptography advisor, Aram Jivanyan. The research was funded by Zcoin.
+The [Lelantus protocol](https://lelantus.io/) is the work of Zcoin's cryptographer Aram Jivanyan as part of its research to improve its privacy protocol.
 
 Our design and implementation are based on the publicly-available Lelantus scientific paper. All our code was developed from scratch based on this paper alone. 
 
