@@ -441,7 +441,7 @@ To do a pagination use `count/skip` parameters:
 
 
 ## tx_list
-Get all the transactions with specified `status/height...`.
+Get all the transactions with specified `status` or `height (means height when a transaction was registered in the chain, so it works with status Completed(3) only)`.
 
 To do a pagination use `count/skip` parameters:
 
