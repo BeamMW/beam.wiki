@@ -181,7 +181,7 @@ Get all the addresses in the wallet. Use `own=true` to get all the own addresses
 			"create_time": 1553174321,
 			"duration": 1520,
 			"expired": true,
-			"label": "",
+			"comment": "",
 			"own": true 
 		}
 	] 
@@ -213,7 +213,7 @@ Delete specific address from the wallet.
 ```
 
 ## edit_address
-Edit specific address in the wallet, you can change the `label` or expiration to `expired/never/24h` or do both things at the same time.
+Edit specific address in the wallet, you can change the `comment` or expiration to `expired/never/24h` or do both things at the same time.
 
 `-->`
 ```json
