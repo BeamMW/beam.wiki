@@ -97,29 +97,31 @@ API will include the following methods:
 - [get_utxo](#get_utxo)
 
 ## create_address
-Creates new receiver address.
+Creates a new receiver address with given comment and expiration (`expired/never/24h`).
 
 `-->`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 1,
-	"method":"create_address", 
-	"params":
+	"jsonrpc" : "2.0", 
+	"id" : 1,
+	"method" : "create_address", 
+	"params" :
 	{
-		"expiration": "24h"
+		"expiration" : "24h",
+		"comment" : "John Smith"
 	}
 }
 ```
 
-where `expiration` can be `expired/never/24h` or omitted (`24h` is default value)
+`expiration` and `comment` can be omitted.
+
 
 `<--`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 1,
-	"result":"472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67"
+	"jsonrpc" : "2.0", 
+	"id" : 1,
+	"result" : "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67"
 }
 ```
 
