@@ -31,6 +31,7 @@ or
 ### Transaction parameters
 Transaction parameter is a pair of the parameter key and value. 
 The key is 1 byte value and its meaning is defined by `TxParameterID `enum from [wallet/common.h](https://github.com/BeamMW/beam/blob/master/wallet/common.h)
+The values are arrays of bytes and contain serialized values.
 The value type and size is defined by the key meaning. All integer types are big-endian.
 
 
