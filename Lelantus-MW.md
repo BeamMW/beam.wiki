@@ -100,3 +100,96 @@ What is different:
    * Significantly smaller size
    * Better verification time
       * Significant in batch mode, when all the proofs refer to the same anonymity set
+
+# Direct anonymous payments
+
+In classical MW payments are interactive, and this is unavoidable: payment means creating an UTXO for someone else, however in order to create such an UTXO and its bulletproof the creator needs its blinding factor, hence it owns it, means it must be the payee.
+
+We [designed](https://github.com/BeamMW/beam/wiki/One-side-payments) a mechanism to allow one-side payments after initial setup (currently fully supported in Node, but not in the wallet), however it's less anonymous, and the functionality is limited.
+
+Lelantus doesn't have this limitation. It's possible to create a shielded output, such that the creator itself can't spend (thanks to the idea with Spend pubkey). What's remaining is the "coloring" scheme of the shielded output, i.e. how to make it distinguishable to the payee only, but not to others, including those that pay to the same payee.
+
+## Standard bulletproof coloring scheme
+
+(based on the coloring scheme used by secp256k1 library)
+
+Our standard UTXO coloring scheme allows to embed an arbitrary 255-bits long description. In practice we use 24-byte description, which we call _Coin ID_.
+
+During bulletproof construction various nonces are generated. Those nonces are generated in a deterministic way from the public (visible) UTXO commitment, and a secret _coloring seed_ (not necessarily the one used to generate the blinding factor).
+
+In particular the following is performed
+* α - generated nonce
+* ρ - generated nonce
+* x - challenge
+* Revealed: `μ = α + ρ*x`
+
+In order to embed meta-data into UTXO, the creator converts it into a scalar `β` (possible for every 255-bit data), and adds it to the originally-generated nonce `α`.
+
+So, the revealed `μ` is calculated as: `μ = α + β + ρ*x`.
+
+In order to recognize such an UTXO one needs the same secret _coloring seed_. It generates the same `α`, `ρ`, and then recovers `β` and the embedded parameters:
+
+The recognition process goes as following:
+
+* Generate `α`, `ρ` from the UTXO commitment and the _coloring seed_
+* Calculate the challenge `x` (from the revealed bulletproof transcript)
+* Calculate `β = μ - α - ρ*x`
+* Decode the _Coin ID_, see if this makes sense (in particular it may have only 24 trailing non-zero bytes)
+* Recreate the UTXO commitment from the master secret and the extracted _Coin ID_
+* Check if the obtained commitment is correct
+
+## Advanced coloring
+
+So far the above scheme is suitable for coloring the shielded double-blind UTXO, but it's not anonymous: anyone with the same _coloring seed_ can identify such an UTXO
+
+To overcome this limitation we use an additional step. We'll encode the embedded meta-data using the Diffie-Hellman encoding scheme.
+
+The payee creates a private/public key pair, which we call _encoding key_. The _encoding pubkey_ is given to the payer, along with the _coloring seed_.
+
+During the bulletproof construction, among other things, the creator reveals the `T1` commitment, which is used to hide the blinding factors. In case of double-blinded bulletproof it's calculated as:
+* `T1 = n1 * G + n2 * J`
+* `n1`, `n2` - nonces, generated deterministically from the UTXO commitment and the _coloring seed_
+
+Now we'll add another nonce to this:
+* `T1 = (n1 + n3) * G + n2 + J`
+* `n3` - **random** nonce, i.e. can't be recovered from the _coloring seed_
+
+So, using the _coloring seed_ it's not possible to recover `n3`, but it's possible to obtain `n3 * G`.
+
+Finally, both payer and payee calculate the same secret:
+* Payer:
+   * `n3` * _encoding pubkey_
+* Payee:
+   * `n3 * G` * _encoding private key_
+
+Finally the scheme goes as following:
+
+Payer:
+* Generate random nonce `n3`
+* Calculate shared secret point `S = n3 * encoding pubkey`
+* Convert X-coordinate of `S` to a scalar `γ`
+   * If it's too large and can't be converted (highly unlikely) - retry with different nonce
+* Add `γ` to the encoded meta-data `β`
+* Add `n3` to `n1` for the rest of the protocol
+* The rest is straight-forward
+
+Payee:
+* Generate the nonces `n1`, `n2`
+* Calculate the "unmodified" `T1`
+* Subtract it from the revealed `T1` to obtain `n3 * G`
+* Calculate shared secret point `n3 * G * encoding private key`
+* Convert X-coordinate of `S` to a scalar `γ`
+   * If it's too large - skip the rest
+* Recover encoded meta-data `β` (as usual)
+* Subtract `γ` from `β`
+* The rest is straight-forward
+
+### What about shielded inputs?
+
+They are identified by the revealed Spend pubkey. The payee should track all the Spend pubkeys for shielded outputs it detected, and realize the spending once it sees the shielded input from the same Spend pubkey.
+
+### Payee address
+
+So far the payer needs the _coloring seed_ and the _encoding pubkey_. But they don't have to be different: a payee can provide the _encoding pubkey_, and the _coloring seed_ may be generated from it in a deterministic way.
+Moreover, since the _encoding pubkey_ is fully controlled by the payee - it can always make sure its `Y`-coordinate is odd/even (by just negating the private key), hence providing only X-coordinate (32 bytes) is enough.
+
