@@ -193,3 +193,8 @@ They are identified by the revealed Spend pubkey. The payee should track all the
 So far the payer needs the _coloring seed_ and the _encoding pubkey_. But they don't have to be different: a payee can provide the _encoding pubkey_, and the _coloring seed_ may be generated from it in a deterministic way.
 Moreover, since the _encoding pubkey_ is fully controlled by the payee - it can always make sure its `Y`-coordinate is odd/even (by just negating the private key), hence providing only X-coordinate (32 bytes) is enough.
 
+### Multiple address?
+
+Although in the above scheme a payer can not identify payments of others to the same payee, it may still be necessary to have multiple addresses. For instance, if payers share information, it may be necessary to conceal the fact that they pay to the same payee.
+
+The above scheme is possible to extend to multiple addresses, they payee can generate arbitrary number of addresses. However there is no unified way for the payee to identify the payments: it needs to scan all the shielded outputs by all its generated addresses.
