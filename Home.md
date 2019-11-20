@@ -43,6 +43,7 @@ https://documentation.beam.mw
 *  [Exchanges and Pools Integration Guide](https://github.com/BeamMW/beam/wiki/Exchange-Pool-integration-guide)
 * [Cold Wallet Support](https://github.com/BeamMW/beam/wiki/Cold-wallet-implementation)
 * [Beam URI scheme](https://github.com/BeamMW/beam/wiki/Beam-URI-scheme)
+* [Token format](https://github.com/BeamMW/beam/wiki/Atomic-swap-token)
 
 
 # APIs
