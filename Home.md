@@ -54,6 +54,7 @@ https://documentation.beam.mw
 # Hardware Wallet Support
 
 * [Hardware Wallet Requirements](https://github.com/BeamMW/beam/wiki/HW-wallet-requirements)
+* [How to test Beam with Trezor T HW wallet[(https://github.com/BeamMW/beam/wiki/How-to-test-Beam-with-Trezor-wallet)
 
 # Research
 
