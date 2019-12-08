@@ -14,10 +14,6 @@ For effective investigation please attach the following items for every issue:
 * Command line parameters of the executed binary
 
 
-# Testing the Hard Fork on Local Testnet
-
-Please follow this [guide](https://github.com/BeamMW/beam/wiki/Testing-Beam-Hard-Fork-on-Local-Testnet)
-
 # User Guides 
 
 https://documentation.beam.mw
