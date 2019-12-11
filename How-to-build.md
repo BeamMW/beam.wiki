@@ -42,8 +42,9 @@ The instructions below are valid for CentOS 8.0.1905 minimal install.
 ```
   sudo dnf update
   sudo dnf config-manager --set-enabled PowerTools
-  sudo dnf install git make cmake gcc-c++ libstdc++-static boost-devel openssl-devel tar
-  sudi dnf install qt5-qtbase-devel qt5-linguist qt5-qtsvg-devel qt5-qtdeclarative-devel 
+  sudo dnf install git make cmake gcc-c++ libstdc++-static boost-devel 
+  sudo dnf install openssl-devel tar qt5-qtbase-devel qt5-linguist
+  sudo dnf install qt5-qtsvg-devel qt5-qtdeclarative-devel 
 ```
 
 2. Check cmake version (`cmake --version`). If cmake version is less than 3.13.0 you need to install cmake v3.13.0 or newer. At the moment of writing these instructions the latest cmake version available via official CentOS repos was 3.11.x.
