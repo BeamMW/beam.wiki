@@ -59,7 +59,7 @@ The instructions below are valid for CentOS 8.0.1905 minimal install.
   rm ./cminst.sh
 ```
 
-3. Run release build
+3. Go to the beam sources folder and start the release build
 
 ```
 export PATH=${PATH}:/usr/lib64/qt5/bin
