@@ -40,7 +40,7 @@ NB. At the moment building the UI can take a lot of time (a few hours) due to th
 
 ## CentOS 8
 
-The instructions below are valid for CentOS 8.0.1905 minimal install.
+Instructions below are valid for CentOS 8.0.1905 minimal install.
 
 1. Install dependencies
 
