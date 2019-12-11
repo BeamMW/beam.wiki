@@ -45,18 +45,18 @@ The instructions below are valid for CentOS 8.0.1905 minimal install.
 1. Install dependencies
 
 ```
-  sudo dnf update
-  sudo dnf config-manager --set-enabled PowerTools
-  sudo dnf install git make cmake gcc-c++ libstdc++-static boost-devel 
-  sudo dnf install openssl-devel tar qt5-qtbase-devel qt5-linguist
-  sudo dnf install qt5-qtsvg-devel qt5-qtdeclarative-devel 
+sudo dnf update
+sudo dnf config-manager --set-enabled PowerTools
+sudo dnf install git make cmake gcc-c++ libstdc++-static boost-devel 
+sudo dnf install openssl-devel tar qt5-qtbase-devel qt5-linguist
+sudo dnf install qt5-qtsvg-devel qt5-qtdeclarative-devel 
 ```
 
 2. Check cmake version (`cmake --version`). If cmake version is less than 3.13.0 you need to install cmake v3.13.0 or newer. At the moment of writing these instructions the latest cmake version available via official CentOS 8 repos was 3.11.x.
 ```
-  curl https://cmake.org/files/v3.13/cmake-3.13.0-Linux-x86_64.sh > ./cminst.sh 
-  chmod +x ./cminst.sh && sudo ./cminst.sh --skip-license --prefix=/usr
-  rm ./cminst.sh
+curl https://cmake.org/files/v3.13/cmake-3.13.0-Linux-x86_64.sh > ./cminst.sh 
+chmod +x ./cminst.sh && sudo ./cminst.sh --skip-license --prefix=/usr
+rm ./cminst.sh
 ```
 
 3. Go to the beam sources folder and start the release build
