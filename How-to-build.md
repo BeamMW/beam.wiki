@@ -9,6 +9,11 @@
 
 # Linux 
 
+After using the instructions below you'll find the the `beam-node` binary (node) in the `beam` folder, `beam-wallet` (cli wallet) in the `wallet` folder and `BeamWallet` (GUI wallet) in the `ui` folder.
+
+NB. At the moment building the UI can take a lot of time (a few hours) due to the bug in QT: [QTBUG-27936](https://bugreports.qt.io/browse/QTBUG-27936). To skip building the UI pass `-DBEAM_NO_QT_UI_WALLET=On` to cmake.
+
+
 ## Ubuntu 14.04
 1. Install `gcc7` `boost` `ssl` packages.
 ```
@@ -78,10 +83,6 @@ sudo dnf install qt5-qtbase-devel qt5-linguist qt5-qtsvg-devel qt5-qtwayland-dev
 export PATH=${PATH}:/usr/lib64/qt5/bin
 cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
 ```
-3. You'll find the the `beam-node` binary (node) in the `beam` folder, `beam-wallet` (cli wallet) in the `wallet` folder and `BeamWallet` (GUI wallet) in the `ui` folder.
-
-At the moment step #2 can take a lot of time (a few hours) due to the bug in QT: [QTBUG-27936](https://bugreports.qt.io/browse/QTBUG-27936).
-Use `-DBEAM_NO_QT_UI_WALLET=On` to skip building the UI. 
 
 # Mac
 1. Install Brew Package Manager.
