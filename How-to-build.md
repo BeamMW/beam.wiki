@@ -33,6 +33,32 @@
 5. Go to Beam project folder and call `cmake -DCMAKE_BUILD_TYPE=Release . && make -j4`.
 6. You'll find binaries in `beam/...`, `wallet/...`, `ui/...`, `explorer/...` subfolders.
 
+## CentOS 8
+
+The instructions below are valid for CentOS 8.0.1905 minimal install.
+
+1. Install dependencies
+
+```
+  sudo dnf update
+  sudo dnf config-manager --set-enabled PowerTools
+  sudo dnf install git make cmake gcc-c++ libstdc++-static boost-devel openssl-devel tar
+  sudi dnf install qt5-qtbase-devel qt5-linguist qt5-qtsvg-devel qt5-qtdeclarative-devel 
+```
+
+2. Check cmake version (`cmake --version`). If cmake version is less than 3.13.0 you need to install cmake v3.13.0 or newer. At the moment of writing these instructions the latest cmake version available via official CentOS repos was 3.11.x.
+```
+  curl https://cmake.org/files/v3.13/cmake-3.13.0-Linux-x86_64.sh > ./cminst.sh 
+  chmod +x ./cminst.sh && sudo ./cminst.sh --skip-license --prefix=/usr && rm ./cminst.sh
+```
+
+3. Run release build
+
+```
+export PATH=${PATH}:/usr/lib64/qt5/bin
+cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
+```
+
 ## Fedora 29
 1. Install dependencies
 ```
