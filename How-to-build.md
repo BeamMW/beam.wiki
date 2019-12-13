@@ -29,7 +29,7 @@ NB. At the moment building the UI can take a lot of time (a few hours) due to th
   gcc --version
   g++ --version
 ```
-3. Install latest CMake 
+3. Install the latest CMake 
 ```
   wget "https://cmake.org/files/v3.12/cmake-3.12.0-Linux-x86_64.sh"
   sudo sh cmake-3.12.0-Linux-x86_64.sh --skip-license --prefix=/usr
