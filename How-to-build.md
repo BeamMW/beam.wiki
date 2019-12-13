@@ -40,29 +40,29 @@ NB. At the moment building the UI can take a lot of time (a few hours) due to th
 
 ## Centos 7.7
 
-Instructions below are valid for CentOS 7.0-1908 minimal install.
-
-These build instruction provide only commandline tools including node but no GUI wallet. Use newer operating system which provides more up to date Qt libraries (5.11+) to effortlessly build the UI part.
+Instructions below are valid for CentOS 7.0-1908 minimal install. These build instruction provide only commandline tools including node but no GUI wallet. Use newer operating system which provides more up to date Qt libraries (5.11+) to effortlessly build the UI part.
 
 1. Install dependencies 
-
+```
 sudo yum update && shutdown -r now
 sudo yum install centos-release-scl yum-utils
 sudo yum-config-manager --enable rhel-server-rhscl-8-rpms
 sudo yum install devtoolset-8-gcc* 
 scl enable devtoolset-8 bash
 sudo yum install git make wget openssl-devel
+```
 
-2. Download and build boost
-
+2. Build & install boost
+```
 wget https://dl.bintray.com/boostorg/release/1.66.0/source/boost_1_66_0.tar.gz
 tar xzvf boost_1_66_0.tar.gz
 cd boost_1_66_0 && ./bootstrap.sh && sudo ./b2 install && cd ~
+```
 
 3. Go to the beam sources folder and start the release build 
-
+```
 cmake -DCMAKE_BUILD_TYPE=Release -DBEAM_NO_QT_UI_WALLET=On . && make -j4
-
+```
 
 ## CentOS 8
 
