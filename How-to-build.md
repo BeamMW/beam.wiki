@@ -57,7 +57,7 @@ cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
 To be able not only to build but also to run the UI (BeamWallet) you need to install additional dependencies
 
 ```
-sudo apt-get install qml-module-*
+sudo apt-get install qml-module-qt*
 ```
 
 ## Centos 7.7
