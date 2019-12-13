@@ -48,7 +48,7 @@ Instructions below are valid for CentOS 8.0.1905 minimal install.
 sudo dnf update
 sudo dnf config-manager --set-enabled PowerTools
 sudo dnf install git make cmake gcc-c++ libstdc++-static boost-devel 
-sudo dnf install openssl-devel tar qt5-qtbase-devel qt5-linguist
+sudo dnf install openssl-devel tar wget qt5-qtbase-devel qt5-linguist
 sudo dnf install qt5-qtsvg-devel qt5-qtdeclarative-devel 
 ```
 
