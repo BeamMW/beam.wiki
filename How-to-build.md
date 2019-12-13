@@ -40,7 +40,7 @@ NB. At the moment building the UI can take a lot of time (a few hours) due to th
 
 ## Centos 7.7
 
-Instructions below are valid for CentOS 7.0-1908 minimal install. These build instruction provide only commandline tools including node but no GUI wallet. Use newer operating system which provides more up to date Qt libraries (5.11+) to effortlessly build the UI part.
+Instructions below are valid for CentOS 7.0-1908 minimal install. These build instruction provide only commandline tools including node but no GUI wallet. Use newer operating system with more up to date Qt libraries (5.11+) to effortlessly build the UI part.
 
 1. Install dependencies 
 ```
