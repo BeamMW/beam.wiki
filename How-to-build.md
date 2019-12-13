@@ -52,7 +52,7 @@ scl enable devtoolset-8 bash
 sudo yum install git make wget openssl-devel
 ```
 
-2. Build & install boost
+2. Build & install boost. This step could take considerable amount of time
 ```
 wget https://dl.bintray.com/boostorg/release/1.66.0/source/boost_1_66_0.tar.gz
 tar xzvf boost_1_66_0.tar.gz
