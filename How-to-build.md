@@ -66,21 +66,20 @@ export PATH=${PATH}:/usr/lib64/qt5/bin
 cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
 ```
 
-## Fedora 29
+## Fedora 31 Workstation
+
+Instructions below are valid for default Fedora 31-1.9 Workstation install.
+
 1. Install dependencies
 ```
-# General build tools
-sudo dnf install libtool make autoconf automake gettext
-# C/C++ stuff
-sudo dnf install gcc-c++ libstdc++-static cmake boost-devel
-# crypto and zlib stuff
-sudo dnf install openssl-devel zlib-devel
-# GUI build tooling (QT in this case)
-sudo dnf install qt5-qtbase-devel qt5-linguist qt5-qtsvg-devel qt5-qtwayland-devel
+sudo dnf update && shutdown -r now
+sudo dnf install git make cmake gcc-c++ libstdc++-static boost-devel 
+sudo dnf install openssl-devel tar qt5-qtbase-devel qt5-linguist
+sudo dnf install qt5-qtsvg-devel qt5-qtdeclarative-devel 
 ```
+
 2. Go to the Beam project folder and start the release build
 ```
-export PATH=${PATH}:/usr/lib64/qt5/bin
 cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
 ```
 
