@@ -40,7 +40,7 @@ NB. At the moment building the UI can take a lot of time (a few hours) due to th
 
 ## Centos 7.7
 
-Instructions below are valid for the clean CentOS 7.0-1908 minimal install. If your're building on an aged install please check that steps 2 & 3 do not overwrite never versions of cmake and boost that might have been installed before.
+Instructions below are valid for a clean CentOS 7.0-1908 minimal install. If your're building on an aged install please check that steps 2 & 3 do not overwrite never versions of cmake and boost that might have been installed before.
 
 N.B. These build instruction provide only commandline tools including node but no GUI wallet. Use newer operating system with more up to date Qt libraries (5.11+) to effortlessly build the UI part.
 
@@ -74,7 +74,7 @@ cmake -DCMAKE_BUILD_TYPE=Release -DBEAM_NO_QT_UI_WALLET=On . && make -j4
 
 ## CentOS 8
 
-Instructions below are valid for the clean CentOS 8.0-1905 minimal install.
+Instructions below are valid for a clean CentOS 8.0-1905 minimal install.
 
 1. Install dependencies
 
@@ -101,7 +101,7 @@ cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
 
 ## Fedora 31 Workstation
 
-Instructions below are valid for default Fedora 31-1.9 Workstation install.
+Instructions below are valid for a default Fedora 31-1.9 Workstation install.
 
 1. Install dependencies
 ```
@@ -118,7 +118,7 @@ cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
 
 ## Fedora 31 Server
 
-Instructions below are valid for default Fedora 31-1.9 Headless Server install.
+Instructions below are valid for a default Fedora 31-1.9 Headless Server install.
 
 1. Install dependencies
 ```
