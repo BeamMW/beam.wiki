@@ -38,7 +38,7 @@ NB. At the moment building the UI can take a lot of time (a few hours) due to th
 5. Go to Beam project folder and call `cmake -DCMAKE_BUILD_TYPE=Release . && make -j4`.
 6. You'll find binaries in `beam/...`, `wallet/...`, `ui/...`, `explorer/...` subfolders.
 
-Centos 7.7
+## Centos 7.7
 
 Instructions below are valid for CentOS 7.0-1908 minimal install.
 
