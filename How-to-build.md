@@ -83,6 +83,23 @@ sudo dnf install qt5-qtsvg-devel qt5-qtdeclarative-devel
 cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
 ```
 
+## Fedora 31 Server
+
+Instructions below are valid for default Fedora 31-1.9 Headless Server install.
+
+1. Install dependencies
+```
+sudo dnf update && shutdown -r now
+sudo dnf install git make cmake gcc-c++ libstdc++-static boost-devel 
+sudo dnf install zib-devel openssl-devel tar qt5-qtbase-devel qt5-linguist
+sudo dnf install qt5-qtsvg-devel qt5-qtdeclarative-devel 
+```
+
+2. Go to the Beam project folder and start the release build
+```
+cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
+```
+
 # Mac
 1. Install Brew Package Manager.
 1. Installed necessary packages using `brew install openssl boost cmake` command.
