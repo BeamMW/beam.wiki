@@ -73,8 +73,8 @@ Instructions below are valid for default Fedora 31-1.9 Workstation install.
 1. Install dependencies
 ```
 sudo dnf update && shutdown -r now
-sudo dnf install make cmake gcc-c++ libstdc++-static boost-devel zib-devel
-sudo dnf install openssl-devel tar qt5-qtbase-devel qt5-linguist
+sudo dnf install git make cmake gcc-c++ libstdc++-static boost-devel 
+sudo dnf install zib-devel openssl-devel tar qt5-qtbase-devel qt5-linguist
 sudo dnf install qt5-qtsvg-devel qt5-qtdeclarative-devel 
 ```
 
