@@ -54,7 +54,7 @@ sudo dnf install qt5-qtsvg-devel qt5-qtdeclarative-devel
 
 2. Check cmake version (`cmake --version`). If cmake version is less than 3.13.0 you need to install cmake v3.13.0 or newer. At the moment of writing these instructions the latest cmake version available via official CentOS 8 repos was 3.11.x.
 ```
-wget "https://cmake.org/files/v3.12/cmake-3.12.0-Linux-x86_64.sh"
+wget https://cmake.org/files/v3.12/cmake-3.12.0-Linux-x86_64.sh
 sudo sh cmake-3.12.0-Linux-x86_64.sh --skip-license --prefix=/usr
 ```
 
