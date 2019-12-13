@@ -138,6 +138,11 @@ sudo dnf install qt5-qtsvg-devel qt5-qtdeclarative-devel
 cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
 ```
 
+To be able to run the UI (BeamWallet) install additional dependencies
+```
+sudo dnf install qt5-qtquickcontrols qt5-qtquickcontrols2
+```
+
 ## Fedora 31 Server
 
 Instructions below are valid for a default Fedora 31-1.9 Headless Server install.
