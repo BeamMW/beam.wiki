@@ -38,6 +38,28 @@ NB. At the moment building the UI can take a lot of time (a few hours) due to th
 5. Go to Beam project folder and call `cmake -DCMAKE_BUILD_TYPE=Release . && make -j4`.
 6. You'll find binaries in `beam/...`, `wallet/...`, `ui/...`, `explorer/...` subfolders.
 
+## Ubuntu 19.10 Desktop
+
+Instructions below are valid for a minimal Ubuntu 19.10 Desktop install with 'update during install' option enabled.
+
+1. Install dependencies
+```
+sudo apt-get install g++ git make cmake libboost-all-dev zlib1g-dev
+sudo apt-get install libssl-dev qtbase5-dev qtdeclarative5-dev 
+sudo apt-get install libqt5svg5-dev qttools5-dev qt5-default
+```
+
+2. Go to the Beam project folder and start the release build
+```
+cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
+```
+
+N.B. To be able not only build but also to run the UI (BeamWallet) you need to install additional dependencies
+
+```
+sudo apt-get install qml-module-*
+```
+
 ## Centos 7.7
 
 Instructions below are valid for a clean CentOS 7.0-1908 minimal install. If your're building on an aged install please check that steps 2 & 3 do not overwrite never versions of cmake and boost that might have been installed before.
@@ -107,7 +129,7 @@ Instructions below are valid for a default Fedora 31-1.9 Workstation install.
 ```
 sudo dnf update && shutdown -r now
 sudo dnf install git make cmake gcc-c++ libstdc++-static boost-devel 
-sudo dnf install zib-devel openssl-devel tar qt5-qtbase-devel qt5-linguist
+sudo dnf install zlib-devel openssl-devel tar qt5-qtbase-devel qt5-linguist
 sudo dnf install qt5-qtsvg-devel qt5-qtdeclarative-devel 
 ```
 
@@ -124,7 +146,7 @@ Instructions below are valid for a default Fedora 31-1.9 Headless Server install
 ```
 sudo dnf update && shutdown -r now
 sudo dnf install git make cmake gcc-c++ libstdc++-static boost-devel 
-sudo dnf install zib-devel openssl-devel tar qt5-qtbase-devel qt5-linguist
+sudo dnf install zlib-devel openssl-devel tar qt5-qtbase-devel qt5-linguist
 sudo dnf install qt5-qtsvg-devel qt5-qtdeclarative-devel 
 ```
 
