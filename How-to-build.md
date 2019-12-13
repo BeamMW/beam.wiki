@@ -54,7 +54,7 @@ sudo apt-get install libqt5svg5-dev qttools5-dev qt5-default
 cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
 ```
 
-N.B. To be able not only build but also to run the UI (BeamWallet) you need to install additional dependencies
+To be able not only to build but also to run the UI (BeamWallet) you need to install additional dependencies
 
 ```
 sudo apt-get install qml-module-*
