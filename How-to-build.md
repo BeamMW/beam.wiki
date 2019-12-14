@@ -38,6 +38,23 @@ NB. At the moment building the UI can take a lot of time (a few hours) due to th
 5. Go to Beam project folder and call `cmake -DCMAKE_BUILD_TYPE=Release . && make -j4`.
 6. You'll find binaries in `beam/...`, `wallet/...`, `ui/...`, `explorer/...` subfolders.
 
+## Ubuntu 19.10 Server
+
+Instructions below are valid for a default Ubuntu 19.10 Server install with updates applied during install.
+
+1. Install dependencies
+```
+sudo apt-get update && sudo apt-get upgrade
+sudo apt-get install g++ git make cmake libboost-all-dev zlib1g-dev
+sudo apt-get install libssl-dev qtbase5-dev qtdeclarative5-dev 
+sudo apt-get install libqt5svg5-dev qttools5-dev qt5-default
+```
+
+2. Go to the Beam project folder and start the release build
+```
+cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
+```
+
 ## Ubuntu 19.10 Desktop
 
 Instructions below are valid for a minimal Ubuntu 19.10 Desktop install with 'update during install' option enabled.
