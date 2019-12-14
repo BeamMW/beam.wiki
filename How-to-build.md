@@ -13,7 +13,7 @@ Please read carefully the points below
 
 **1.** After finishing your build you'll find the the `beam-node` binary (node) in the `beam` folder, `beam-wallet` (cli wallet) in the `wallet` folder and `BeamWallet` (GUI wallet) in the `ui` folder.
 
-**2.** Server instructions are providing only build results and enable you to run CLI tools. They are not intended to ensure that you would be able to run the UI. Desktop build instructions include additional steps to ensure that you would be able to launch the UI.
+**2.** Server instructions result only in a valid build and enable you running all the CLI tools. They are not intended to ensure that you would be able to run the UI. Desktop build instructions include additional steps to ensure the UI can be launched.
 
 **3.** At the moment building the UI can take a lot of time (a few hours) due to the bug in QT: [QTBUG-27936](https://bugreports.qt.io/browse/QTBUG-27936). To skip building the UI pass `-DBEAM_NO_QT_UI_WALLET=On` to cmake.
 
