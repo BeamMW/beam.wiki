@@ -17,7 +17,7 @@
 ```
 git clone https://github.com/BeamMW/beam.git
 ```
-The command above checks out the latest master branch where all the development happens. Usually it is not what you want to have built. Choose an appropriate branch (`https://github.com/BeamMW/beam/branches`) and check out it after you have the main repository cloned. For example the command below checks out the Double Doppler 4.0 release branch
+The command above checks out the latest master branch where all the development happens. Usually it is not what you want to have built. Choose an appropriate branch [here](https://github.com/BeamMW/beam/branches) and check out it after you have the main repository cloned. For example the command below checks out the Double Doppler 4.0 release branch
 ```
 cd beam
 git checkout double_doppler_4.0RC
