@@ -13,11 +13,10 @@ Please read carefully the points below
 
 **1.** After finishing your build you'll find the the `beam-node` binary (node) in the `beam` folder, `beam-wallet` (cli wallet) in the `wallet` folder and `BeamWallet` (GUI wallet) in the `ui` folder.
 
-**2.** You need to clone beam sources before building.
+**2.** You need to clone beam sources before building
 ```
 git clone https://github.com/BeamMW/beam.git
 ```
-
 The command above checks out the latest master branch where all the development happens. Usually it is not what you want to have built. Choose an appropriate branch (`https://github.com/BeamMW/beam/branches`) and check out it after you have the main repository cloned. For example the command below checks out the Double Doppler 4.0 release branch
 ```
 cd beam
