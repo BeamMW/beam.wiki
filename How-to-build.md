@@ -109,8 +109,6 @@ sudo yum install git make wget openssl-devel
 
 2. Build & install boost. This step could take considerable amount of time
 
-If you have system already running for a long time please check that you do not overwrite more recent boost. Omit this step if you have boost installed and your boost version is greater than 1.66.0.
-
 ```
 wget https://dl.bintray.com/boostorg/release/1.66.0/source/boost_1_66_0.tar.gz
 tar xzvf boost_1_66_0.tar.gz
@@ -118,8 +116,6 @@ cd boost_1_66_0 && ./bootstrap.sh && sudo ./b2 install && cd ~
 ```
 
 3. Install cmake v3.13.0
-
-If you have a system already running for a long time please check that you do not overwrite more recent cmake. Omit this step if your `cmake --version` is greater than 3.13.
 
 ```
 wget https://cmake.org/files/v3.13/cmake-3.13.0-Linux-x86_64.sh
