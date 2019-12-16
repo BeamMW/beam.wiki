@@ -104,7 +104,7 @@ cmake -DCMAKE_BUILD_TYPE=Release -DBEAM_NO_QT_UI_WALLET=On . && make -j4
 
 ## CentOS 8
 
-Instructions below are valid for a clean CentOS 8.0-1905 minimal install. If your're building on an aged install please check that steps 2 does not overwrite more recent version of cmake that might have been installed before.
+Instructions below are valid for a clean CentOS 8.0-1905 minimal install. If your're building on an aged install please check that step 2 does not overwrite more recent version of cmake that might have been installed before.
 
 1. Install dependencies
 
