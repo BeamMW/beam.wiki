@@ -93,7 +93,7 @@ sudo apt-get install qml-module-qt*
 
 ## Centos 7.7
 
-Instructions below are valid for a clean CentOS 7.0-1908 minimal install. If your're building on an aged install please check that steps 2 & 3 do not overwrite never versions of cmake and boost that might have been installed before.
+Instructions below are valid for a clean CentOS 7.0-1908 minimal install. _If your're building on an aged install please check that steps 2 & 3 do not overwrite newer versions of cmake and boost that might have been installed before._
 
 N.B. These build instruction provide only commandline tools including node but no GUI wallet. Use newer operating system with more up to date Qt libraries (5.11+) to effortlessly build the UI part.
 
@@ -129,7 +129,7 @@ cmake -DCMAKE_BUILD_TYPE=Release -DBEAM_NO_QT_UI_WALLET=On . && make -j4
 
 ## CentOS 8
 
-Instructions below are valid for a clean CentOS 8.0-1905 minimal install.
+Instructions below are valid for a clean CentOS 8.0-1905 minimal install. _If your're building on an aged install please check that steps 2 doe not overwrite newer versions of cmake that might have been installed before._
 
 1. Install dependencies
 
@@ -141,14 +141,13 @@ sudo dnf install openssl-devel tar wget qt5-qtbase-devel qt5-linguist
 sudo dnf install qt5-qtsvg-devel qt5-qtdeclarative-devel 
 ```
 
-2. Check cmake version (`cmake --version`). If cmake version is less than 3.13.0 you need to install cmake v3.13.0 or newer. At the moment of writing these instructions the latest cmake version available via official CentOS 8 repos was 3.11.x.
+2. Install cmake v3.13
 ```
 wget https://cmake.org/files/v3.13/cmake-3.13.0-Linux-x86_64.sh
 sudo sh ./cmake-3.13.0-Linux-x86_64.sh --skip-license --prefix=/usr
 ```
 
 3. Go to the beam sources folder and start the release build
-
 ```
 export PATH=${PATH}:/usr/lib64/qt5/bin
 cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
