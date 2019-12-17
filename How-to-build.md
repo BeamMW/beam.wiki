@@ -37,7 +37,7 @@ sudo add-apt-repository ppa:beineri/opt-qt-5.11.0-bionic
 sudo add-apt-repository ppa:mhier/libboost-latest
 sudo apt-get update && sudo apt-get upgrade
 sudo apt-get install g++-8 libssl-dev curl wget git make libgl1-mesa-dev zlib1g-dev
-sudo apt-get install qt511base qt511declarative qt511svg qt511tools 
+sudo apt-get install qt511base qt511declarative qt511svg qt511tools libboost1.67-dev
 ```
 
 2. Install cmake
