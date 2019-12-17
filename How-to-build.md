@@ -51,6 +51,7 @@ sudo sh ./cmake-3.13.0-Linux-x86_64.sh --skip-license --prefix=/usr
 ```
 export PATH=/opt/qt511/bin:$PATH && export CC=gcc-8 && export CXX=g++-8
 cmake -DCMAKE_BUILD_TYPE=Release && make -j4
+```
 
 4. To be able to run the UI (BeamWallet) install additional dependencies
 ```
