@@ -23,7 +23,7 @@ cd beam
 git checkout double_doppler_4.0RC
 ```
 
-**3.** By default instructions produce masternet builds (development version, development blockchain). To be able to build testnet (testing) or mainnet (real-world blockchain) you need to edit `beam/CMakeLists.txt' file lines 151-157. Uncomment (remove the '#' sign) respective definitions.
+**3.** By default instructions produce masternet builds (development version, development blockchain). To be able to build testnet (testing) or mainnet (real-world blockchain) you need to edit the `beam/CMakeLists.txt` file lines 151-157. Uncomment (remove the '#' sign) respective definitions.
 ```
 # uncomment next line for testnet
 #set(BEAM_TESTNET TRUE)
