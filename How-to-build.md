@@ -58,6 +58,32 @@ cmake -DCMAKE_BUILD_TYPE=Release && make -j4
 sudo apt-get install qt511quick* qt511graphicaleffects
 ```
 
+## Ubuntu 18.04 Server
+
+Instructions below are valid for a clean default Ubuntu 18.04.03 Server LTS with all the updates applied druning install. If your're building on an aged install please check that steps 1 & 2 do not overwrite/conflict with more recent versions of cmake and boost that might have been installed before. You can omit cmake/boost installation if you have more recent versions installed already.
+
+1. Install dependencies
+```
+sudo add-apt-repository ppa:beineri/opt-qt-5.11.0-bionic
+sudo add-apt-repository ppa:mhier/libboost-latest
+sudo apt-get update && sudo apt-get upgrade
+sudo apt-get install g++-8 libssl-dev curl wget git make 
+sudo apt-get install libgl1-mesa-dev zlib1g-dev libboost1.67-dev
+sudo apt-get install qt511base qt511declarative qt511svg qt511tools 
+```
+
+2. Install cmake
+```
+wget https://cmake.org/files/v3.13/cmake-3.13.0-Linux-x86_64.sh
+sudo sh ./cmake-3.13.0-Linux-x86_64.sh --skip-license --prefix=/usr
+```
+
+3. Go to the Beam project folder and start the release build
+```
+export PATH=/opt/qt511/bin:$PATH && export CC=gcc-8 && export CXX=g++-8
+cmake -DCMAKE_BUILD_TYPE=Release && make -j4
+```
+
 ## Ubuntu 19.10 Server
 
 Instructions below are valid for a default Ubuntu 19.10 Server install with updates applied during install.
