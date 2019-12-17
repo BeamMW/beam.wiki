@@ -27,6 +27,31 @@ git checkout double_doppler_4.0RC
 
 **4.** At the moment building the UI can take a lot of time (a few hours) due to the bug in QT: [QTBUG-27936](https://bugreports.qt.io/browse/QTBUG-27936). To skip building the UI pass `-DBEAM_NO_QT_UI_WALLET=On` to cmake. You can also omit all Qt5 dependencies in this case.
 
+## Ubuntu 18.O4 Desktop
+
+Instructions below are valid for a clean default Ubuntu 18.04.03 Desktop LTS install.
+
+1. Install dependencies
+```
+sudo add-apt-repository ppa:beineri/opt-qt-5.11.0-bionic
+sudo add-apt-repository ppa:mhier/libboost-latest
+sudo apt-get update && sudo apt-get upgrade
+sudo apt-get install g++-8 libssl-dev curl wget git make libgl1-mesa-dev zlib1g-dev
+sudo apt-get install qt511base qt511declarative qt511svg qt511tools 
+```
+
+2. Install cmake
+```
+wget https://cmake.org/files/v3.13/cmake-3.13.0-Linux-x86_64.sh
+sudo sh ./cmake-3.13.0-Linux-x86_64.sh --skip-license --prefix=/usr
+```
+
+3. Go to the Beam project folder and start the release build
+```
+export PATH=/opt/qt511/bin:$PATH && export CC=gcc-8 && export CXX=g++-8
+cmake -DCMAKE_BUILD_TYPE=Release && make -j4
+```
+
 ## Ubuntu 19.10 Server
 
 Instructions below are valid for a default Ubuntu 19.10 Server install with updates applied during install.
@@ -90,8 +115,7 @@ tar xzvf boost_1_66_0.tar.gz
 cd boost_1_66_0 && ./bootstrap.sh && sudo ./b2 install && cd ~
 ```
 
-3. Install cmake v3.13.0
-
+3. Install cmake
 ```
 wget https://cmake.org/files/v3.13/cmake-3.13.0-Linux-x86_64.sh
 sudo sh ./cmake-3.13.0-Linux-x86_64.sh --skip-license --prefix=/usr
@@ -107,7 +131,6 @@ cmake -DCMAKE_BUILD_TYPE=Release -DBEAM_NO_QT_UI_WALLET=On . && make -j4
 Instructions below are valid for a clean CentOS 8.0-1905 minimal install. If your're building on an aged install please check that step 2 does not overwrite more recent version of cmake that might have been installed before.
 
 1. Install dependencies
-
 ```
 sudo dnf update
 sudo dnf config-manager --set-enabled PowerTools
@@ -116,7 +139,7 @@ sudo dnf install openssl-devel tar wget qt5-qtbase-devel qt5-linguist
 sudo dnf install qt5-qtsvg-devel qt5-qtdeclarative-devel 
 ```
 
-2. Install cmake v3.13
+2. Install cmake
 ```
 wget https://cmake.org/files/v3.13/cmake-3.13.0-Linux-x86_64.sh
 sudo sh ./cmake-3.13.0-Linux-x86_64.sh --skip-license --prefix=/usr
