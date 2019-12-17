@@ -17,7 +17,7 @@
 ```
 git clone https://github.com/BeamMW/beam.git
 ```
-The command above checks out the latest master branch where all the development happens. Usually it is not what you want to have built. Choose an appropriate branch [here](https://github.com/BeamMW/beam/branches) and check out it after you have the main repository cloned. For example the command below checks out the Double Doppler 4.0 release branch
+The command above checks out the latest master branch where all the development happens. Usually it is not what you want to build. Choose an appropriate branch [here](https://github.com/BeamMW/beam/branches) and check out it after you have the main repository cloned. For example the command below checks out the Double Doppler 4.0 release branch
 ```
 cd beam
 git checkout double_doppler_4.0RC
@@ -40,7 +40,7 @@ git checkout double_doppler_4.0RC
 
 ## Ubuntu 18.04 Desktop
 
-Instructions below are valid for a clean default Ubuntu 18.04.03 Desktop LTS install. If your're building on an aged install please check that steps 1, 2 & 4 do not overwrite/conflict with more recent versions of cmake and boost that might have been installed before. You can omit cmake/boost installation if you have more recent versions installed already.
+Instructions below are valid for a clean default Ubuntu 18.04.03 Desktop LTS install. If your're building on an aged system please check that steps 1, 2 & 4 do not overwrite/conflict with more recent versions of cmake and boost that might have been installed before. You can omit cmake/boost installation if you already have more recent versions.
 
 1. Install dependencies
 ```
@@ -71,7 +71,7 @@ sudo apt-get install qt511quick* qt511graphicaleffects
 
 ## Ubuntu 18.04 Server
 
-Instructions below are valid for a clean default Ubuntu 18.04.03 Server LTS with all the updates applied druning install. If your're building on an aged install please check that steps 1 & 2 do not overwrite/conflict with more recent versions of cmake and boost that might have been installed before. You can omit cmake/boost installation if you have more recent versions installed already.
+Instructions below are valid for a clean default Ubuntu 18.04.03 Server LTS with all the updates applied during install. If your're building on an aged system please check that steps 1 & 2 do not overwrite/conflict with more recent versions of cmake and boost that might have been installed before. You can omit cmake/boost installation if you already have more recent versions.
 
 1. Install dependencies
 ```
@@ -136,9 +136,9 @@ sudo apt-get install qml-module-qt*
 
 ## Centos 7.7
 
-Instructions below are valid for a clean CentOS 7.0-1908 minimal install. If your're building on an aged install please check that steps 2 & 3 do not overwrite more recent versions of cmake and boost that might have been installed before.
+Instructions below are valid for a clean CentOS 7.0-1908 minimal install. If your're building on an aged system please check that steps 2 & 3 do not overwrite more recent versions of cmake and boost that might have been installed before.
 
-N.B. These build instruction provide only commandline tools including node but no GUI wallet. Use newer operating system with more up to date Qt libraries (5.11+) to effortlessly build the UI part.
+N.B. These build instruction provide only commandline tools including node but no GUI wallet. Use newer operating system with more up to date Qt libraries (5.11+) to effortlessly build the UI.
 
 1. Install dependencies 
 ```
