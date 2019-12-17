@@ -29,7 +29,7 @@ git checkout double_doppler_4.0RC
 
 ## Ubuntu 18.04 Desktop
 
-Instructions below are valid for a clean default Ubuntu 18.04.03 Desktop LTS install. If your're building on an aged install please check that steps 2 & 3 do not overwrite/conflict with more recent versions of cmake and boost that might have been installed before. You can omit cmake/boost installation if you have more recent versions installed already.
+Instructions below are valid for a clean default Ubuntu 18.04.03 Desktop LTS install. If your're building on an aged install please check that steps 1, 2 & 4 do not overwrite/conflict with more recent versions of cmake and boost that might have been installed before. You can omit cmake/boost installation if you have more recent versions installed already.
 
 1. Install dependencies
 ```
@@ -51,6 +51,10 @@ sudo sh ./cmake-3.13.0-Linux-x86_64.sh --skip-license --prefix=/usr
 ```
 export PATH=/opt/qt511/bin:$PATH && export CC=gcc-8 && export CXX=g++-8
 cmake -DCMAKE_BUILD_TYPE=Release && make -j4
+
+4. To be able to run the UI (BeamWallet) install additional dependencies
+```
+sudo apt-get install qt511quick* qt511graphicaleffects
 ```
 
 ## Ubuntu 19.10 Server
@@ -169,7 +173,7 @@ sudo dnf install qt5-qtsvg-devel qt5-qtdeclarative-devel
 cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
 ```
 
-To be able to run the UI (BeamWallet) install additional dependencies
+3. To be able to run the UI (BeamWallet) install additional dependencies
 ```
 sudo dnf install qt5-qtquickcontrols qt5-qtquickcontrols2
 ```
