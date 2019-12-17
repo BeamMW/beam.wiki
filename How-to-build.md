@@ -29,7 +29,7 @@ git checkout double_doppler_4.0RC
 
 ## Ubuntu 18.04 Desktop
 
-Instructions below are valid for a clean default Ubuntu 18.04.03 Desktop LTS install. If your're building on an aged install please check that steps 2 does not overwrite/conflict with more recent versions of cmake and boost that might have been installed before. You can omit cmake/boost installation if you have more recent versions installed already.
+Instructions below are valid for a clean default Ubuntu 18.04.03 Desktop LTS install. If your're building on an aged install please check that steps 2 & 3 do not overwrite/conflict with more recent versions of cmake and boost that might have been installed before. You can omit cmake/boost installation if you have more recent versions installed already.
 
 1. Install dependencies
 ```
