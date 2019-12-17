@@ -36,8 +36,9 @@ Instructions below are valid for a clean default Ubuntu 18.04.03 Desktop LTS ins
 sudo add-apt-repository ppa:beineri/opt-qt-5.11.0-bionic
 sudo add-apt-repository ppa:mhier/libboost-latest
 sudo apt-get update && sudo apt-get upgrade
-sudo apt-get install g++-8 libssl-dev curl wget git make libgl1-mesa-dev zlib1g-dev
-sudo apt-get install qt511base qt511declarative qt511svg qt511tools libboost1.67-dev
+sudo apt-get install g++-8 libssl-dev curl wget git make 
+sudo apt-get install libgl1-mesa-dev zlib1g-dev libboost1.67-dev
+sudo apt-get install qt511base qt511declarative qt511svg qt511tools 
 ```
 
 2. Install cmake
