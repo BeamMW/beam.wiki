@@ -11,7 +11,7 @@
 
 **Please read carefully the points below**
 
-**1.** After finishing your build you'll find the the `beam-node` binary (node) in the `beam` folder, `beam-wallet` (cli wallet) in the `wallet` folder and `BeamWallet` (GUI wallet) in the `ui` folder.
+**1.** After finishing your build you'll find the the `beam-node` binary (node) in the `beam/beam` folder, `beam-wallet` (cli wallet) in the `beam/wallet` folder and `BeamWallet` (GUI wallet) in the `beam/ui` folder.
 
 **2.** You need to clone beam sources before building
 ```
