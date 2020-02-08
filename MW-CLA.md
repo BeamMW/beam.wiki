@@ -1,3 +1,5 @@
+MW-CLA stands for MimbleWimble Confidential Lelantus Assets
+
 This page describes our most recent system design, which will be activated on Fork2. It includes CA (confidential assets), Lelantus-MW, as well as will enable adding more features in the future.
 
 Those are the key features:
@@ -68,3 +70,8 @@ The system state contains a commitment to the most recent assets state. It's an 
 * _Lockheight_ - the most recent height of the asset burned/not-burned transition. Based on this users can:
     * Asset owner: knows if/when it can destroy the asset, and get the locked funds back
     * Other users: estimate the minimum height range when this asset can be used safely. i.e. can it disappear due to reorgs in the past, or tampered in the future.
+
+<u>Note</u>: The ever need to lock the funds for asset creation is needed to prevent system spamming. Not only excess of assets will make Nodes heavier, it'll also make the asset surjection proof less effective (since its anonymity set is limited).
+
+However despite the need to lock considerable funds, this design should be ok for users that just want to experiment with assets, since they are supposed to get the funds back once they finish.
+Organizations that sell their asset to users - not obvious if they will ever be able to burn their asset back (for this they first need to own all their asset). But this seems as a justified risk.
