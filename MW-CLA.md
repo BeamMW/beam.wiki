@@ -23,9 +23,9 @@ We identify each asset by `AssetID`, which is a 32-bit integer. For each asset t
 ## UTXO encoding
 
 In MW it's possible to encode UTXOs of different kinds (asset types) by using different NUMS (nothing-up-my-sleeve) generators. The UTXO that encodes an asset consists of the following:
-* Blinded generator: H<sup>*</sup> = H<sub>i</sub> + k<sub>A</sub>•G
+* Blinded generator: **H<sup>*</sup>** = **H<sub>i</sub>** + k<sub>A</sub>•**G**
 * Asset surjection proof (proves that the provided generator is indeed one of the list with arbitrary blinding factor added)
-* Pedersen commitment: C = k•G + v•H<sup>*</sup>
+* Pedersen commitment: **C** = k•**G** + v•**H<sup>*</sup>**
 * Rangeproof (bulletproof) in terms of this blinded generator
 
 ### Asset surjection proof
@@ -44,7 +44,7 @@ The user sends a transaction (kernel) that asks to create its asset type. It pro
 * _Owner key_ - an arbitrary public key that will be associated with this asset. All further asset actions must be signed by the appropriate private key.
 * _Metadata_ - arbitrary data (buffer), visible to all other users. Once asset is created this metadata can't be modified.
 
-In addition to this, the user `Locks` a considerable amount of Beams, i.e. this transaction implicitly consumes this amount. If successful, the system allocates the lowest available (unused) `AssetID`, and associates it with this asset. 
+In addition to this, the user _Locks_ a considerable amount of Beams, i.e. this transaction implicitly consumes this amount. If successful, the system allocates the lowest available (unused) `AssetID`, and associates it with this asset. 
 
 ### Asset emission/burn.
 
@@ -78,21 +78,58 @@ Organizations that sell their asset to users - not obvious if they will ever be 
 
 # Shielded pool (a.k.a. Lelantus-MW)
 
-In order to solve the MW linkability problem, users will be able to recycle their funds via shielded pool. In addition to standard transaction elements, the following are supported:
+**Disclaimer:** The [Lelantus Protocol](https://lelantus.io/) is the work of Zcoin's cryptographer Aram Jivanyan as part of its research to improve its privacy protocol. Our design and implementation are based on the publicly-available Lelantus scientific paper. All our code was developed from scratch based on this paper alone.
+
+In order to solve the MW linkability problem, users will be able to recycle their funds via shielded pool. Our design is different from the original Lelantus protocol in the following ways:
+* Transaction values are never revealed
+* Instead of transactions, it's formulated in terms of mint/spend _primitives_, and the final transactions are composed of MW and shielded parts in any combinations, keeping the balance-to-zero principle (MW-style).
+* CA are naturally supported
+
+Technically in addition to standard transaction elements, the following are supported:
 
 * Shielded output - transfers some amount from MW into shielded pool
 * Shielded input - withdraws some amount from the shielded pool back into MW
 Both elements are encoded as special transaction kernels.
 
-In addition to the standard MW blinding factor generator `G`, there's an additional generator `J` for the secondary blinding factor, a.k.a. _serial number_.
+
+
+In addition to the standard MW blinding factor generator **G**, there's an additional generator **J** for the secondary blinding factor, a.k.a. _serial number_.
 
 ## Shielded output
+
 Consists of the following:
-* Blinded serial number commitment: C<sub>s</sub> = k<sub>s</sub>•G + s•J
+* Blinded serial number commitment: **C<sub>s</sub>** = k<sub>s</sub>•**G** + s•**J**
 * Generalized Schnorr's signature that proves the above commitment is indeed of this form
-* Optionallly asset info: the blinded asset generator + asset surjection proof.
-* UTXO commitment C<sub>MW</sub> = k<sub>MW</sub>•G + v•H
+* Optionally asset info: the blinded asset generator + asset surjection proof.
+* UTXO commitment **C<sub>MW</sub>** = k<sub>MW</sub>•**G** + v•**H**
 * Rangeproof
 
-In order to verify the overall transaction balance - only the UTXO commitment C<sub>MW</sub> (without the serial number) is accounted for. After verification, instead of going to the UTXO set, the following double-blinded commitment goes into the shielded pool:
-* C = C<sub>s</sub> + C<sub>MW</sub> = s•J + (k<sub>s</sub> + k<sub>MW</sub>)•G + v•H
+In order to verify the overall transaction balance - only the UTXO commitment **C<sub>MW</sub>** (without the serial number) is accounted for. After verification, instead of going to the UTXO set, the following double-blinded commitment goes into the shielded pool:
+* **C** = **C<sub>s</sub>** + **C<sub>MW</sub>** = s•**J** + (k<sub>s</sub> + k<sub>MW</sub>)•**G** + v•**H**
+
+The shielded outputs in the pool form a sequence of commitments (EC points).
+
+Note: the serial number *s* is derived from another public key *SpendKey*, which will need to be revealed during spending. In addition the prover will need to prove the knowledge of the appropriate private key.
+
+## Shielded input
+
+Consists of the following:
+* Range within the shielded pool, that contains the being-spent element.
+* *SpendKey* is revealed, and the whole shielded input is signed by the appropriate private key
+* Optionally asset info: the blinded asset generator + asset surjection proof.
+* Output commitment **C<sub>out</sub>** = k<sub>out</sub>•**G** + v•**H**
+    * It should commit to the same value, but the blinding factor k<sub>out</sub> is different from that used in shielded output.
+* Generalized Schnorr's signature, that proves the **C<sub>out</sub>** is indeed of this form.
+* Sigma proof for the reset
+
+The *SpendKey* must be unique, this way double-spend is prevented.
+
+During the verification, the verifier computes the _serial number_ *s* from the *SpendKey*. Then the following is calculated:
+* **C** = **C<sub>out</sub>** + s•**J**
+This EC point is subtracted (methodically) from all the elements in the referenced range of the shielded pool. If everything is correct, then the element being-spent turns into:
+* **C** = (k<sub>s</sub> + k<sub>MW</sub> - k<sub>out</sub>)•**G**
+
+Note that both asset and serial number generators **H** and **J** are eliminated. The prover then proves knowledge of opening of one of the elements in the range in terms of **G**-generator only.
+
+## Notes on this design
+
