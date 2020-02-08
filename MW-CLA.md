@@ -139,7 +139,7 @@ Consists of the following:
 * Output commitment **C<sub>out</sub>** = k<sub>out</sub>•**G** + v•**H**
     * It should commit to the same value, but the blinding factor k<sub>out</sub> is different from that used in shielded output.
 * Generalized Schnorr's signature, that proves the **C<sub>out</sub>** is indeed of this form.
-* Sigma proof for the reset
+* Sigma proof for the rest
 
 The *SpendKey* must be unique, this way double-spend is prevented.
 
