@@ -14,10 +14,57 @@ Those are the key features:
     * Those kernels, in addition to contributing to the balance, will have side effects as well.
 
 # Confidential assets support
-Note: this design is very different from the older preliminary design (which was never enabled on the mainnet).
+<u>Note</u>: this design is very different from the older preliminary design.
 
-In MW it's possible to encode UTXOs of different kinds (asset types) by using different NUMS (nothing-up-my-sleeve) generators.
+We identify each asset by `AssetID`, which is a 32-bit integer. For each asset there's an appropriate NUMS generator, which is generated deterministically from the `AssetID` (via hashing). The `AssetID == 0` is reserved for default asset (Beam).
 
-We identify each asset by `AssetID`, which is a 32-bit integer. For each asset there's an appropriate NUMS generator, which is generated deterministically from the `AssetID` (via hashing).
+## UTXO encoding
 
-However to conceal the asset type, the UTXO
+In MW it's possible to encode UTXOs of different kinds (asset types) by using different NUMS (nothing-up-my-sleeve) generators. The UTXO that encodes an asset consists of the following:
+* Blinded generator: H<sup>*</sup> = H<sub>i</sub> + k•G
+* Asset surjection proof (proves that the provided generator is indeed one of the list with arbitrary blinding factor added)
+* Pedersen commitment: C = k•G + v•H<sup>*</sup>
+* Rangeproof (bulletproof) in terms of this blinded generator
+
+### Asset surjection proof
+
+It's based on Sigma protocol. The prover specifies a _range_ of `AssetID` values, and proves that the specified generator is one of those with arbitrary blinding factor added.
+
+The verifier generates the list of the asset generators for this range, and subtracts (methodically) the provided blinded generator from each element in the list. Then the prover proves by the Sigma protocol that it knows the opening of one of the elements in terms of `G` generator (used for blinding factor).
+
+## Asset control
+
+Any user is allowed to create its asset types. Unlike Beams, which are created automatically with each new block generated, assets are emitted and burned explicitly by their owners. The life cycle of each asset goes as following:
+
+### Asset creation.
+
+The user sends a transaction (kernel) that asks to create its asset type. It provides the following:
+* _Owner key_ - an arbitrary public key that will be associated with this asset. All further asset actions must be signed by the appropriate private key.
+* _Metadata_ - arbitrary data (buffer), visible to all other users. Once asset is created this metadata can't be modified.
+
+In addition to this, the user `Locks` a considerable amount of Beams, i.e. this transaction implicitly consumes this amount. If successful, the system allocates the lowest available (unused) `AssetID`, and associates it with this asset. 
+
+### Asset emission/burn.
+
+The user sends a special asset emission kernel (emission amount may be either positive or negative). In addition to signing the kernel excess blinding factor (as usual) - it also must be signed by the appropriate private key of the asset owner.
+
+This transaction implicitly creates/consumes some amount of this asset, which should be compensated by other transaction elements (inputs and outputs).
+
+### Asset destroying.
+
+To destroy an asset the user sends an appropriate asset destruction kernel (signed by the appropriate owner key). After the asset is destroyed - the `AssetID` is no longer associated with the owner, and the user gets the locked Beams back.
+
+Note that asset can be destroyed only if:
+* It is completely burned.
+* Minimum lock period elapsed after it was completely burned, and not emitted since then.
+
+This minimum lock period is needed to prevent manipulations (tampering) by the asset owner. For example, a user may want to receive a specific asset, then it must be sure that this `AssetID` will be associated with exactly this asset info (Metadata and owner key) before its transaction expires, i.e. the asset owner won't be able to destroy and re-create the asset in the meanwhile.
+
+## Asset state.
+
+The system state contains a commitment to the most recent assets state. It's an MMR root of all the currently active assets, with their info, which includes:
+* Static info: _Metadata_ and owner public key
+* Current emission value
+* _Lockheight_ - the most recent height of the asset burned/not-burned transition. Based on this users can:
+    * Asset owner: knows if/when it can destroy the asset, and get the locked funds back
+    * Other users: estimate the minimum height range when this asset can be used safely. i.e. can it disappear due to reorgs in the past, or tampered in the future.
