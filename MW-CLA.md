@@ -111,6 +111,8 @@ The shielded outputs in the pool form a sequence of commitments (EC points).
 
 Note: the serial number *s* is derived from another public key *SpendKey*, which will need to be revealed during spending. In addition the prover will need to prove the knowledge of the appropriate private key.
 
+In addition, the **C<sub>s</sub>** commitment must be unique. This is to prevent accidental misuse, which will make subsequent element withdrawal impossible.
+
 ## Shielded input
 
 Consists of the following:
@@ -131,5 +133,19 @@ This EC point is subtracted (methodically) from all the elements in the referenc
 
 Note that both asset and serial number generators **H** and **J** are eliminated. The prover then proves knowledge of opening of one of the elements in the range in terms of **G**-generator only.
 
-## Notes on this design
+## One-side payments, and direct anonymous payments.
 
+In addition to solving the linkability problem, shielded pool allows one-side payments (normally in MW transactions are built mutually). This is due to the fact that _serial number_ is derived from an arbitrary public key *SpendKey*, which, after initial setup, may be calculated by the sender alone, without the knowledge of the appropriate private key (and, hence, the ability to spend it).
+
+This already provides the one-side payments ability. However it's not completely anonymous: since the sender knows the *SpendKey* - it can see when the receiver spends it.
+But this can be solved too, due to the fact that the shielded output consists of 2 parts: the **C<sub>s</sub>** and **C<sub>MW</sub>**. During the initial setup the receiver generates and sends arbitrary number of different **C<sub>s</sub>** elements (with their Schnorr's signatures). The sender will use them as-is in the shielded output, without the knowledge of the *serial number*.
+
+We incorporated a scheme by which the receiver detects all its shielded outputs by scanning the blockchain (i.e. no auxiliary channel is needed to notify the receiver). For **C<sub>s</sub>** all the owner info is embedded within the Schnorr's signature (which has a degree of freedom). For the **C<sub>MW</sub>** all the needed info is recovered from the bulletproof.
+
+At the end the following information is recovered:
+* All the relevant parameters: blinding factor, SpendKey, value, `AssetID`
+* Is it visible to the sender, i.e. was the **C<sub>s</sub>** created by the sender or the receiver in advance.
+* Sender ID (a public key belonging to the sender)
+* Arbitrary 32-byte message
+
+Note also that this info can be obtained by the so-called *Owner key*, but still in order to spend it - the master key is required. This allows to use the owner key in owned nodes to detect owned TXOs and shielded elements, without the risk of loosing the funds if the node is compromised.
