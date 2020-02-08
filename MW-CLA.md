@@ -105,6 +105,7 @@ Technically in addition to standard transaction elements, the following are supp
 
 * Shielded output - transfers some amount from MW into shielded pool
 * Shielded input - withdraws some amount from the shielded pool back into MW
+
 Both elements are encoded as special transaction kernels.
 
 
