@@ -173,11 +173,61 @@ The Lelantus is a great technology, but it comes at a price.
 * Scalability (size)
     * Obviously no cut-through for the shielded inputs/outputs
         * Shielded output ~800 bytes
-        * Shielded input ~1.5KB, depends on the anonymity set size
+        * Shielded input ~1.6KB, depends on the anonymity set size
         * If asset type is blinded: 2 more asset proofs (for output and input), another ~2K
     * But cut-through is still applied on the MW part.
 * Verification time
-    * ~1sec for 64K elements
+    * ~1sec for 64K elements (very big)
+    * easily parallelized
+    * only 10ms for each additional proof for the same anonymity set (batch verification)
+    * During initial sync many blocks can be batch-verified at once as well.
+
+So, in order to build a sane system, which enjoys the benefits of MW, but helps break the linkability, we design it this way:
+* Most of transactions should remain in MW
+* Max number of shielded inputs/outputs in a block is limited. Users will have to compete for them (fee market)
+* The spend window (anonymity set size) is limited, and dramatically decreased if the element being-spent is not one of the most recent.
+
+The maximum spend window (anonymity set size) will probably be ~50K - 100K (not decided yet). The maximum number of shielded elements in a block will be tuned such that this window will be created within at least several days.
+
+Another important restriction: users will be able to spend their shielded element with the maximum spend window only if it references the most recent elements. It won't be possible to specify a large spend window, that covers a range older than twice this window size.
+
+In simple words, users will have a time window to spend their element "nicely". If they miss their opportunity - they'll have to spend it in a dramatically smaller spend window (~1K elements), but then they will be able to recycle it through shielded pool again.
+
+By such we expect to keep <u>good scalability and performance</u>:
+* Not too many elements that can't be cut-through
+* Reasonable verification times: shielded inputs will have large overlap.
+
+But importantly those restrictions will also lead to <u>better privacy</u>. Here's why.
+
+## Privacy
+
+To understand which privacy is achieved while hiding in a crowd, let's first define *absolute* and *relative* anonymity sets.
+* The *absolute* anonymity set size is the net size of the set chosen by the user.
+* The *relative* anonymity set size is the ratio of the chosen *absolute* set size, to the weighted overall set, where the user could potentially hide, with appropriate probabilities.
+
+Speaking simply, the *relative* set size is a probability of a user to choose a specific absolute set.
+
+To achieve high privacy <u>both</u> the absolute and the relative sets should be maximized.
+
+* Obviously if the absolute set size is small, then the user is already suspected.
+* If the relative set size is small then the user can be deanonymized by a number of recurring transactions, even if the absolute anonymity set is big!
+    * [A good explanation by Ian Miers is here](https://www.zfnd.org/blog/blockchain-privacy/)
+
+So, in our system design with the mentioned restrictions, it's visible for the attacker that the user spends an element which was put during at least several days period.
+
+The systems with unlimited anonymity set size (like zCash) have an advantage: the user can spend literally any element. But the probability distribution is not equal!
+
+ If used as intended, then the only information revealed is that .
+
+### Comparisons with systems with unlimited anonymity set size
 
 
 
+ (or 
+
+Since the spend window is finite (unlike SNARK-based systems), the information that the attacker gets is that 
+
+
+If used as intended, 
+
+Since the spend window is finite (unlike SNARK-based systems), the information that the attacker gets is that 
