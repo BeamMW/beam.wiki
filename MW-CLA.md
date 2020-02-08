@@ -210,24 +210,12 @@ Speaking simply, the *relative* set size is a probability of a user to choose a 
 To achieve high privacy <u>both</u> the absolute and the relative sets should be maximized.
 
 * Obviously if the absolute set size is small, then the user is already suspected.
-* If the relative set size is small then the user can be deanonymized by a number of recurring transactions, even if the absolute anonymity set is big!
-    * [A good explanation by Ian Miers is here](https://www.zfnd.org/blog/blockchain-privacy/)
+* If the relative set size is small then the user can be deanonymized by a number of recurring transactions, even if the absolute anonymity set is big! [A good explanation by Ian Miers is here.](https://www.zfnd.org/blog/blockchain-privacy/)
 
-So, in our system design with the mentioned restrictions, it's visible for the attacker that the user spends an element which was put during at least several days period.
+Because the anonymity set size in Lelantus is finite, we need a compromise.
+* It too few users use it, then every user is already is a suspect.
+* It too many users use it, then the window is filled within shorter time period, which means smaller relative set (smaller probability of an unrelated user to fall into the same set).
 
-The systems with unlimited anonymity set size (like zCash) have an advantage: the user can spend literally any element. But the probability distribution is not equal!
+The systems with unlimited anonymity set size (like zCash) have an advantage here. However, speaking practically, the difference may be not that big. Although theoretically users can spend any element, practically they probably spend their recent outputs anyway (because of the usage nature). So the information leaked in Lelantus is considerable, but could be assumed by the attacker with significant probability anyway.
 
- If used as intended, then the only information revealed is that .
-
-### Comparisons with systems with unlimited anonymity set size
-
-
-
- (or 
-
-Since the spend window is finite (unlike SNARK-based systems), the information that the attacker gets is that 
-
-
-If used as intended, 
-
-Since the spend window is finite (unlike SNARK-based systems), the information that the attacker gets is that 
+Probably real-world usage data is needed to estimate the practical privacy of the system
