@@ -23,7 +23,7 @@ We identify each asset by `AssetID`, which is a 32-bit integer. For each asset t
 ## UTXO encoding
 
 In MW it's possible to encode UTXOs of different kinds (asset types) by using different NUMS (nothing-up-my-sleeve) generators. The UTXO that encodes an asset consists of the following:
-* Blinded generator: H<sup>*</sup> = H<sub>i</sub> + k•G
+* Blinded generator: H<sup>*</sup> = H<sub>i</sub> + k<sub>A</sub>•G
 * Asset surjection proof (proves that the provided generator is indeed one of the list with arbitrary blinding factor added)
 * Pedersen commitment: C = k•G + v•H<sup>*</sup>
 * Rangeproof (bulletproof) in terms of this blinded generator
@@ -75,3 +75,24 @@ The system state contains a commitment to the most recent assets state. It's an 
 
 However despite the need to lock considerable funds, this design should be ok for users that just want to experiment with assets, since they are supposed to get the funds back once they finish.
 Organizations that sell their asset to users - not obvious if they will ever be able to burn their asset back (for this they first need to own all their asset). But this seems as a justified risk.
+
+# Shielded pool (a.k.a. Lelantus-MW)
+
+In order to solve the MW linkability problem, users will be able to recycle their funds via shielded pool. In addition to standard transaction elements, the following are supported:
+
+* Shielded output - transfers some amount from MW into shielded pool
+* Shielded input - withdraws some amount from the shielded pool back into MW
+Both elements are encoded as special transaction kernels.
+
+In addition to the standard MW blinding factor generator `G`, there's an additional generator `J` for the secondary blinding factor, a.k.a. _serial number_.
+
+## Shielded output
+Consists of the following:
+* Blinded serial number commitment: C<sub>s</sub> = k<sub>s</sub>•G + s•J
+* Generalized Schnorr's signature that proves the above commitment is indeed of this form
+* Optionallly asset info: the blinded asset generator + asset surjection proof.
+* UTXO commitment C<sub>MW</sub> = k<sub>MW</sub>•G + v•H
+* Rangeproof
+
+In order to verify the overall transaction balance - only the UTXO commitment C<sub>MW</sub> (without the serial number) is accounted for. After verification, instead of going to the UTXO set, the following double-blinded commitment goes into the shielded pool:
+* C = C<sub>s</sub> + C<sub>MW</sub> = s•J + (k<sub>s</sub> + k<sub>MW</sub>)•G + v•H
