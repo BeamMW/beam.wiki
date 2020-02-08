@@ -8,6 +8,7 @@ Those are the key features:
     * There's a proof of validity of the asset tag. It's based on the 1-out-of-many Sigma protocol (by Jens Groth).
 * Shielded pool (a.k.a. Lelantus-MW)
     * CA support for shielded operations too
+    * Support for one-side payments and direct anonymous payments
 * The system design is heterogeneous in nature:
     * All kernels carry an excess blinding factors, and (optionally) extra validation rules (height lock, relative lock, etc.)
     * Some kernels may control subsystems:
@@ -75,6 +76,21 @@ The system state contains a commitment to the most recent assets state. It's an 
 
 However despite the need to lock considerable funds, this design should be ok for users that just want to experiment with assets, since they are supposed to get the funds back once they finish.
 Organizations that sell their asset to users - not obvious if they will ever be able to burn their asset back (for this they first need to own all their asset). But this seems as a justified risk.
+
+## Note on transaction repeatability
+
+One of the problems specific to UTXO-based systems in general and MW particularly is repeatability. If an attacker controls all the inputs of a specific transaction where it pays someone (which is usually the case) - it can repeat this transaction later regardless to the will of the other user. Moreover, if that used later spends only the inputs received from the attacker - then the attacker can repeat those transactions too, and so on. Everything can be 'replayed' up to some depth, where more inputs are needed, that were not originally received from the attacker.
+
+If only beams are traded, then there's no big problem. Because of those 'replays' users can only get paid, not loose their funds. But replaying asset-controlling transaction **IS** a problem. Because assets are essentially created from 'thin air', by replaying some transactions the attacker may cause extra asset emission (which is already a big problem), and may even be able to get some amount of this asset.
+
+To mitigate this threat, starting from Fork2 duplicating kernels will be forbidden. Technically this is achieved by the following:
+* There will be a new consensus parameter, `MaxKernelLifespan`, probably equivalent to ~ 1 month.
+* Starting from Fork2, kernels with `HeightLock.Min` (minimum height) lower than Fork2 will be rejected.
+* Each kernel, in addition to the optional `HeightLock.Max` (maximum height) will have implicit max height lock as `HeightLock.Min + MaxKernelLifespan`. This (and the previous restriction) will make repeating old kernels impossible.
+* Each node will have to keep track of all the recent kernels, down to current height minus `MaxKernelLifespan`. Kernels below this height may be forgotten (for the sake of blockchain verification).
+* Side effect: Kernels with relative height lock (already available on the mainnet) will not be able to reference a kernel older than `MaxKernelLifespan`. But this is ok, practically relative locks are needed for much shorter duration.
+
+By such we will make kernel replaying illegal, whereas nodes will have to keep track only of the most recent kernels.
 
 # Shielded pool (a.k.a. Lelantus-MW)
 
@@ -149,3 +165,19 @@ At the end the following information is recovered:
 * Arbitrary 32-byte message
 
 Note also that this info can be obtained by the so-called *Owner key*, but still in order to spend it - the master key is required. This allows to use the owner key in owned nodes to detect owned TXOs and shielded elements, without the risk of loosing the funds if the node is compromised.
+
+## implications and constraints
+
+The Lelantus is a great technology, but it comes at a price.
+
+* Scalability (size)
+    * Obviously no cut-through for the shielded inputs/outputs
+        * Shielded output ~800 bytes
+        * Shielded input ~1.5KB, depends on the anonymity set size
+        * If asset type is blinded: 2 more asset proofs (for output and input), another ~2K
+    * But cut-through is still applied on the MW part.
+* Verification time
+    * ~1sec for 64K elements
+
+
+
