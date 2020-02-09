@@ -214,8 +214,8 @@ To achieve high privacy <u>both</u> the absolute and the relative sets should be
 * If the relative set size is small then the user can be deanonymized by a number of recurring transactions, even if the absolute anonymity set is big! [A good explanation by Ian Miers is here.](https://www.zfnd.org/blog/blockchain-privacy/)
 
 Because the anonymity set size in Lelantus is finite, we need a compromise.
-* It too few users use it, then every user is already is a suspect.
-* It too many users use it, then the window is filled within shorter time period, which means smaller relative set (smaller probability of an unrelated user to fall into the same set).
+* If too few users use it, then every user is already is a suspect.
+* If too many users use it, then the window is filled within shorter time period, which means smaller relative set (smaller probability of an unrelated user to fall into the same set).
 
 The systems with unlimited anonymity set size (like Zcash) have an advantage here. However, speaking practically, the difference may be not that big. Although theoretically users can spend any element, practically they probably spend their recent outputs anyway (because of the usage nature). So the information leaked in Lelantus is considerable, but could be assumed by the attacker with significant probability anyway.
 
