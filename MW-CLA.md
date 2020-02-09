@@ -1,4 +1,4 @@
-MW-CLA stands for MimbleWimble Confidential Lelantus Assets
+MW-CLA stands for Mimblewimble Confidential Lelantus Assets
 
 This page describes our most recent system design, which will be activated on Fork2. It includes CA (confidential assets), Lelantus-MW, as well as will enable adding more features in the future.
 
@@ -217,6 +217,6 @@ Because the anonymity set size in Lelantus is finite, we need a compromise.
 * It too few users use it, then every user is already is a suspect.
 * It too many users use it, then the window is filled within shorter time period, which means smaller relative set (smaller probability of an unrelated user to fall into the same set).
 
-The systems with unlimited anonymity set size (like zCash) have an advantage here. However, speaking practically, the difference may be not that big. Although theoretically users can spend any element, practically they probably spend their recent outputs anyway (because of the usage nature). So the information leaked in Lelantus is considerable, but could be assumed by the attacker with significant probability anyway.
+The systems with unlimited anonymity set size (like Zcash) have an advantage here. However, speaking practically, the difference may be not that big. Although theoretically users can spend any element, practically they probably spend their recent outputs anyway (because of the usage nature). So the information leaked in Lelantus is considerable, but could be assumed by the attacker with significant probability anyway.
 
 Probably real-world usage data is needed to estimate the practical privacy of the system
