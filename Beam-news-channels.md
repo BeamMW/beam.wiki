@@ -1,4 +1,3 @@
-# Beam news channels
 Beam able to provide actual news and exchange rates to wallet users.
 This implemented using signed messages of different types transmitted over the Bulletin Board System (BBS).
 Such messages make possible for instance to notify wallet user with popup on new wallet application version release.
