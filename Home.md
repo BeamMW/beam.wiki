@@ -41,6 +41,7 @@ https://documentation.beam.mw
 * [Cold Wallet Support](https://github.com/BeamMW/beam/wiki/Cold-wallet-implementation)
 * [Beam URI scheme](https://github.com/BeamMW/beam/wiki/Beam-URI-scheme)
 * [Token format](https://github.com/BeamMW/beam/wiki/Atomic-swap-token)
+* [News channels](https://github.com/BeamMW/beam/wiki/Beam-news-channels)
 
 
 # APIs
