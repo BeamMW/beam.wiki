@@ -44,7 +44,7 @@ If `filter` specified as `showAll`, return all known swap offers.
       "time_created": "2020.02.19 11:20:50",
       "time_expired": "2020.02.19 11:51:02",
       "token": "6xfTV5NF6JWbcZLupbhTHNEQqnGjHQEL5L5VsT4XhAkMw9GqTzMowAVQVhpUWSAvg8cqtfV1s6BKSa75zk8vCMK7mVP7xNjATJ2pPCNcu3U8UYz4rce4gRuTBuYNDbyY7zFEEzMZL2RKKjGCtEN2bpCif8GuGUekzRc8hiL",
-      "tx_id": "f87b06cf752040cdaefbf99831bc3e80"
+      "txId": "f87b06cf752040cdaefbf99831bc3e80"
     }
   ]
 }
@@ -78,7 +78,7 @@ If `filter` specified as `showAll`, return all known swap offers.
       "time_created": "2020.02.19 11:20:50",
       "time_expired": "2020.02.19 11:52:45",
       "token": "6xfTV5NF6JWbcZLupbhTHNEQqnGjHQEL5L5VsT4XhAkMw9GqTzMowAVQVhpUWSAvg8cqtfV1s6BKSa75zk8vCMK7mVP7xNjATJ2pPCNcu3U8UYz4rce4gRuTBuYNDbyY7zFEEzMZL2RKKjGCtEN2bpCif8GuGUekzRc8hiL",
-      "tx_id": "f87b06cf752040cdaefbf99831bc3e80"
+      "txId": "f87b06cf752040cdaefbf99831bc3e80"
     },
     {
       "receive_amount": 2500000000,
@@ -89,7 +89,7 @@ If `filter` specified as `showAll`, return all known swap offers.
       "status_string": "completed",
       "time_created": "2020.02.18 17:26:56",
       "time_expired": "2020.02.18 18:08:45",
-      "tx_id": "4bd57ab417cc4752b3281afdce2e816c"
+      "txId": "4bd57ab417cc4752b3281afdce2e816c"
     },
     {
       "receive_amount": 200000000,
@@ -100,7 +100,7 @@ If `filter` specified as `showAll`, return all known swap offers.
       "status_string": "completed",
       "time_created": "2020.02.18 17:15:59",
       "time_expired": "2020.02.18 18:00:45",
-      "tx_id": "28d8c5606f4d4edc88007bd85f70da3f"
+      "txId": "28d8c5606f4d4edc88007bd85f70da3f"
     }
   ]
 }
@@ -133,7 +133,7 @@ If `filter` specified as `showAll`, return all known swap offers.
       "status_string": "completed",
       "time_created": "2020.02.18 17:26:56",
       "time_expired": "2020.02.18 18:08:45",
-      "tx_id": "4bd57ab417cc4752b3281afdce2e816c"
+      "txId": "4bd57ab417cc4752b3281afdce2e816c"
     },
     {
       "receive_amount": 200000000,
@@ -144,7 +144,7 @@ If `filter` specified as `showAll`, return all known swap offers.
       "status_string": "completed",
       "time_created": "2020.02.18 17:15:59",
       "time_expired": "2020.02.18 18:00:45",
-      "tx_id": "28d8c5606f4d4edc88007bd85f70da3f"
+      "txId": "28d8c5606f4d4edc88007bd85f70da3f"
     }
   ]
 }
@@ -214,7 +214,7 @@ Shows offer status
     "time_created": "2020.02.19 11:29:19",
     "time_expired": "2020.02.19 12:01:05",
     "token": "TJeBeBjF48BdyxTDJg8gjogn9eDKQUx1Nm18iHPw53YoFipxKKkutNUV5AkVnFyLohpSrWsrnFNLGyBakVGY4Y2URdSQ52cDACHGDuHjYVpjMz8KN7q6rJrWGEXah2wJXHxrARYbAh7dTizdtQxaNVj34dfr8wKkfPFC7vmk",
-    "tx_id": "062757f5ea62448589d977aa05c5782f"
+    "txId": "062757f5ea62448589d977aa05c5782f"
   }
 }
 ```
@@ -250,7 +250,7 @@ Publicates offer on a board
     "time_created": "2020.02.19 11:29:19",
     "time_expired": "2020.02.19 12:03:20",
     "token": "TJeBeBjF48BdyxTDJg8gjogn9eDKQUx1Nm18iHPw53YoFipxKKkutNUV5AkVnFyLohpSrWsrnFNLGyBakVGY4Y2URdSQ52cDACHGDuHjYVpjMz8KN7q6rJrWGEXah2wJXHxrARYbAh7dTizdtQxaNVj34dfr8wKkfPFC7vmk",
-    "tx_id": "062757f5ea62448589d977aa05c5782f"
+    "txId": "062757f5ea62448589d977aa05c5782f"
   }
 }
 ```
@@ -290,7 +290,7 @@ Starts the swap offer published on a board or received directly from other side
     "status_string": "in progress",
     "time_created": "2020.02.19 11:20:50",
     "time_expired": "2020.02.19 12:06:45",
-    "tx_id": "f87b06cf752040cdaefbf99831bc3e80"
+    "txId": "f87b06cf752040cdaefbf99831bc3e80"
   }
 }
 ```
@@ -323,7 +323,7 @@ Cancel swap offer
     "status_string": "canceled",
     "time_created": "2020.02.19 11:29:19",
     "time_expired": "2020.02.19 12:09:26",
-    "tx_id": "062757f5ea62448589d977aa05c5782f"
+    "txId": "062757f5ea62448589d977aa05c5782f"
   }
 }
 ```
