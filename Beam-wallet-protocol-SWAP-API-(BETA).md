@@ -177,6 +177,7 @@ Creates swap offer that can be published on a board or sent directly to other si
   "id": 1236,
   "jsonrpc": "2.0",
   "result": {
+    "txId": "062757f5ea62448589d977aa05c5782f",
     "token": "TJeBeBjF48BdyxTDJg8gjogn9eDKQUx1Nm18iHPw53YoFipxKKkutNUV5AkVnFyLohpSrWsrnFNLGyBakVGY4Y2URdSQ52cDACHGDuHjYVpjMz8KN7q6rJrWGEXah2wJXHxrARYbAh7dTizdtQxaNVj34dfr8wKkfPFC7vmk"
   }
 }
