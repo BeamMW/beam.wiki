@@ -296,7 +296,7 @@ Starts the swap offer published on a board or received directly from other side
 ```
 
 ## swap_cancel_offer
-Cancel swap offer
+Cancel swap offer (cancels running transaction, return true if successfully canceled or error with the reason)
 
 `-->`
 ```json
@@ -305,7 +305,7 @@ Cancel swap offer
     "id": 126,
     "method": "swap_cancel_offer",
     "params": {
-        "token": "TJeBeBjF48BdyxTDJg8gjogn9eDKQUx1Nm18iHPw53YoFipxKKkutNUV5AkVnFyLohpSrWsrnFNLGyBakVGY4Y2URdSQ52cDACHGDuHjYVpjMz8KN7q6rJrWGEXah2wJXHxrARYbAh7dTizdtQxaNVj34dfr8wKkfPFC7vmk"
+        "txId" : "a13525181c0d45b0a4c5c1a697c8a7b8"
     }
 }
 ```
@@ -314,17 +314,7 @@ Cancel swap offer
 {
   "id": 126,
   "jsonrpc": "2.0",
-  "result": {
-    "receive_amount": 2000000000,
-    "receive_currency": "BTC",
-    "send_amount": 44000000000,
-    "send_currency": "BEAM",
-    "status": 3,
-    "status_string": "canceled",
-    "time_created": "2020.02.19 11:29:19",
-    "time_expired": "2020.02.19 12:09:26",
-    "txId": "062757f5ea62448589d977aa05c5782f"
-  }
+  "result": true
 }
 ```
 ### Swap offers statuses description
