@@ -7,6 +7,7 @@ requires: configured swap settings in `wallet.db` (by CLI or UI)
 API will include the following methods:
 
 - [swap_offers_list](#swap_offers_list)
+- [swap_offers_board](#swap_offers_board)
 - [swap_create_offer](#swap_create_offer)
 - [swap_offer_status](#swap_offer_status)
 - [swap_publish_offer](#swap_publish_offer)
@@ -14,8 +15,7 @@ API will include the following methods:
 - [swap_cancel_offer](#swap_cancel_offer)
 
 ## swap_offers_list
-Get all swap offers with specified `status`, if `status` not specified return only `pending` offers.
-If `filter` specified as `showAll`, return all known swap offers.
+Get all own swap offers with specified `status` and `swapCoin`. if `filter` not specified return all own swap offers.
 
 `-->`
 ```json
@@ -24,40 +24,6 @@ If `filter` specified as `showAll`, return all known swap offers.
     "id": 1236,
     "method": "swap_offers_list",
     "params": {}
-}
-```
-`<--`
-```json
-{
-  "id": 1236,
-  "jsonrpc": "2.0",
-  "result": [
-    {
-      "is_my_offer": false,
-      "is_public": true,
-      "receive_amount": 100000000,
-      "receive_currency": "BTC",
-      "send_amount": 1200000000,
-      "send_currency": "BEAM",
-      "status": 0,
-      "status_string": "pending",
-      "time_created": "2020.02.19 11:20:50",
-      "time_expired": "2020.02.19 11:51:02",
-      "token": "6xfTV5NF6JWbcZLupbhTHNEQqnGjHQEL5L5VsT4XhAkMw9GqTzMowAVQVhpUWSAvg8cqtfV1s6BKSa75zk8vCMK7mVP7xNjATJ2pPCNcu3U8UYz4rce4gRuTBuYNDbyY7zFEEzMZL2RKKjGCtEN2bpCif8GuGUekzRc8hiL",
-      "txId": "f87b06cf752040cdaefbf99831bc3e80"
-    }
-  ]
-}
-```
-`-->`
-```json
-{
-    "jsonrpc": "2.0",
-    "id": 1236,
-    "method": "swap_offers_list",
-    "params": {
-        "filter" : "showAll"
-    }
 }
 ```
 `<--`
@@ -146,6 +112,44 @@ If `filter` specified as `showAll`, return all known swap offers.
       "time_expired": "2020.02.18 18:00:45",
       "txId": "28d8c5606f4d4edc88007bd85f70da3f"
     }
+  ]
+}
+```
+
+## swap_offers_board
+Get all swap offers from offers board with specified `swapCoin`. if `swapCoin` not specified return all known swap offers.
+
+
+`-->`
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1236,
+    "method": "swap_offers_board",
+    "params": {}
+}
+```
+`<--`
+```json
+{
+  "id": 1236,
+  "jsonrpc": "2.0",
+  "result": [
+    {
+      "is_my_offer": false,
+      "is_public": true,
+      "receive_amount": 100000000,
+      "receive_currency": "BTC",
+      "send_amount": 1200000000,
+      "send_currency": "BEAM",
+      "status": 0,
+      "status_string": "pending",
+      "time_created": "2020.02.19 11:20:50",
+      "time_expired": "2020.02.19 11:52:45",
+      "token": "6xfTV5NF6JWbcZLupbhTHNEQqnGjHQEL5L5VsT4XhAkMw9GqTzMowAVQVhpUWSAvg8cqtfV1s6BKSa75zk8vCMK7mVP7xNjATJ2pPCNcu3U8UYz4rce4gRuTBuYNDbyY7zFEEzMZL2RKKjGCtEN2bpCif8GuGUekzRc8hiL",
+      "txId": "f87b06cf752040cdaefbf99831bc3e80"
+    },
+
   ]
 }
 ```
