@@ -25,6 +25,8 @@ TLS protocol options:
   --use_tls arg (=0)                use TLS protocol
   --tls_cert arg (=wallet_api.crt)  path to TLS certificate
   --tls_key arg (=wallet_api.key)   path to TLS private key
+  --tls_request_cert (=false)       request client's certificate for verification for client authentication
+  --tls_reject_unauthorized (=true) server will reject any connection which is not authorized with the list of supplied CAs
 ```
 
 `./wallet-api --node_addr=172.104.249.212:8101 --pass=123` for example.
