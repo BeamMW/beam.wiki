@@ -295,12 +295,8 @@ Starts the swap offer published on a board or received directly from other side
     "id": 1236,
     "method": "swap_accept_offer",
     "params": {
-        "receive_amount": 100000000,
-        "receive_currency": "btc",
-        "send_amount": 1200000000,
-        "send_currency": "beam",
         "beam_fee": 100,
-        "btc_fee_rate": 90000,
+        "fee_rate": 90000,
         "comment": "API-accept",
         "token" : "6xfTV5NF6JWbcZLupbhTHNEQqnGjHQEL5L5VsT4XhAkMw9GqTzMowAVQVhpUWSAvg8cqtfV1s6BKSa75zk8vCMK7mVP7xNjATJ2pPCNcu3U8UYz4rce4gRuTBuYNDbyY7zFEEzMZL2RKKjGCtEN2bpCif8GuGUekzRc8hiL"
     }
