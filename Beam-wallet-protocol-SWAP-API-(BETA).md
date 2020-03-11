@@ -10,6 +10,7 @@ API will include the following methods:
 - [swap_offers_board](#swap_offers_board)
 - [swap_create_offer](#swap_create_offer)
 - [swap_offer_status](#swap_offer_status)
+- [swap_decode_token](#swap_decode_token)
 - [swap_publish_offer](#swap_publish_offer)
 - [swap_accept_offer](#swap_accept_offer)
 - [swap_cancel_offer](#swap_cancel_offer)
@@ -197,29 +198,54 @@ Shows offer status
     "id": 126,
     "method": "swap_offer_status",
     "params": {
-        "token": "TJeBeBjF48BdyxTDJg8gjogn9eDKQUx1Nm18iHPw53YoFipxKKkutNUV5AkVnFyLohpSrWsrnFNLGyBakVGY4Y2URdSQ52cDACHGDuHjYVpjMz8KN7q6rJrWGEXah2wJXHxrARYbAh7dTizdtQxaNVj34dfr8wKkfPFC7vmk"
+        "tx_id": "f859fe65bd434522af16cfc7d31c43db"
     }
 }
 ```
 `<--`
 ```json
 {
-  "id": 126,
-  "jsonrpc": "2.0",
-  "result": {
-    "is_my_offer": true,
-    "is_public": false,
-    "receive_amount": 2000000000,
-    "receive_currency": "BTC",
-    "send_amount": 44000000000,
-    "send_currency": "BEAM",
-    "status": 0,
-    "status_string": "pending",
-    "time_created": "2020.02.19 11:29:19",
-    "time_expired": "2020.02.19 12:01:05",
-    "token": "TJeBeBjF48BdyxTDJg8gjogn9eDKQUx1Nm18iHPw53YoFipxKKkutNUV5AkVnFyLohpSrWsrnFNLGyBakVGY4Y2URdSQ52cDACHGDuHjYVpjMz8KN7q6rJrWGEXah2wJXHxrARYbAh7dTizdtQxaNVj34dfr8wKkfPFC7vmk",
-    "txId": "062757f5ea62448589d977aa05c5782f"
-  }
+    "id": 126,
+    "jsonrpc": "2.0",
+    "result": {
+        "status": 4,
+        "status_string": "expired",
+        "time_created": "2020.03.11 10:14:16",
+        "time_expired": "2020.03.11 10:52:30",
+        "tx_id": "f859fe65bd434522af16cfc7d31c43db"
+    }
+}
+```
+
+## swap_decode_token
+Decode swap token
+
+`-->`
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1236,
+    "method": "swap_decode_token",
+    "params": {
+        "token" : "6xfNAUemTbmp7KRCRydiGStMZe6oRh59LzS7uk1V4eTrUX1mKcCGY7jdtMtSs4XLt6Ug8jWnepMEZCrqSUw7PeKRDZ8yyVZu1WHXzootpybBjX3nVxxHRSdk4ncBGDh1cssmiJhswZC9PfsaJmRKqXJM3x9tcX7EZn5Vjg8"
+    }
+}
+```
+`<--`
+```json
+{
+    "id": 1236,
+    "jsonrpc": "2.0",
+    "result": {
+        "beam_amount": 200000000,
+        "is_beam_side": false,
+        "min_height": 123398,
+        "peer_response_height": 30,
+        "swap_amount": 100000000,
+        "swap_coin": "BTC",
+        "time_created": "2020.03.04 16:37:44",
+        "tx_id": "d218356770b34fe4aeab01fb12c6074c"
+    }
 }
 ```
 
