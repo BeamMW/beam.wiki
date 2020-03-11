@@ -189,7 +189,7 @@ Creates swap offer that can be published on a board or sent directly to other si
 ```
 
 ## swap_offer_status
-Shows offer status
+Shows your offer status or swap transaction in which you are participating
 
 `-->`
 ```json
