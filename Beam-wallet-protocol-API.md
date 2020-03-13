@@ -365,6 +365,8 @@ Let's say you need to do a payout to a 1000 people, each with different amount. 
 
 `coins` and `fee` are in Groth
 
+`txId` you can provide your own transaction ID.
+
 ## wallet_status
 Get current wallet status `height/hash/available/...`
 
