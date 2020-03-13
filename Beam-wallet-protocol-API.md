@@ -247,7 +247,7 @@ Edit specific address in the wallet, you can change the `comment` or expiration 
 ```
 
 ## tx_send
-Sends transactions with specific value to a given address.
+Sends transactions with a specific value to a given address.
 
 `-->`
 ```json
@@ -267,11 +267,13 @@ Sends transactions with specific value to a given address.
 ```
 `value` and `fee` are in Groth
 
-`from` address can be ommited, new own address will be generated and registered in this case.
+`from` address can be omitted, new own address will be generated and registered in this case.
 
 `fee` and `comment` can be omitted.
 
-You can laso preselect specific UTXOs for a transaction by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
+`txId` you can provide your own transaction ID.
+
+You can also preselect specific UTXOs for a transaction by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
 
 `<--`
 ```json
@@ -639,7 +641,7 @@ Verifies the `payment_proof`.
 `is_valid` is `true` if signature is valid,
 `sender`   is a sender's SBBS address
 `receiver` is a receiver's SBBS address, is it is used to verify the signature 
-`amount`   amount sent by this transaction
+`amount`   amount sent by this transaction in Groth
 `kernel`   id of the kernel of this transaction
 
 ## IP whitelistening
