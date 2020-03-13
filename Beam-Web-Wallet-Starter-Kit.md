@@ -1,4 +1,5 @@
 
+
 # Beam Web Wallet Starter Kit [working draft]
 
 Web wallet starter allows you easily integrate Beam with your service, create a bunch of wallets and manage them... (TODO)
@@ -115,28 +116,7 @@ Here is an example:
 
                 if(data.result)     console.log(`Wallet is successfully created, your ID: ${data.result}`)
                 else if(data.error) console.log(`error occured, code:${data.error.code} text:${data.error.data}`)
-                else
-                {
-                    function result(id, result) {
-                        connection.send(JSON.stringify({
-                            jsonrpc:'2.0',
-                            id: id,
-                            result: JSON.parse(result)
-                        }))
-                    }
-
-                    // here we handle requests from the Wallet Service 
-                    // (TODO: move it to the wasm-key-keeper.js), user shouldn't see it
-                    let = 
-                    {
-                        get_kdf:       () => result(data.id, keykeeper.get_Kdf(data.params.root, data.params.child_key_num)),
-                        get_slots:     () => result(data.id, keykeeper.get_NumSlots()),
-                        create_output: () => result(data.id, keykeeper.CreateOutput(data.params.scheme, data.params.id)),
-                        sign_receiver: () => result(data.id, keykeeper.SignReceiver(data.params.inputs, data.params.outputs, data.params.kernel, data.params.non_conv, data.params.peer_id, data.params.my_id_key)),
-                        sign_sender:   () => result(data.id, keykeeper.SignSender(data.params.inputs, data.params.outputs, data.params.kernel, data.params.non_conv, data.params.peer_id, data.params.my_id_key, data.params.slot, data.params.agreement, data.params.my_id, data.params.payment_proof_sig)),
-                        sign_split:    () => result(data.id, keykeeper.SignSplit(data.params.inputs, data.params.outputs, data.params.kernel, data.params.non_conv)),
-                    }[data.method]()
-                }
+                else if(data.method) connection.send(keykeeper.invokeServiceMethod(e.data))
             }
 
             let walletPassword = '12345678'
