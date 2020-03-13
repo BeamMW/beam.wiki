@@ -97,6 +97,7 @@ API will include the following methods:
 - [tx_cancel](#tx_cancel)
 - [wallet_status](#wallet_status)
 - [get_utxo](#get_utxo)
+- [generate_tx_id](#generate_tx_id)
 - [export_payment_proof](#export_payment_proof)
 - [verify_payment_proof](#verify_payment_proof)
 
@@ -555,6 +556,26 @@ Cancels running transaction, return `true` if successfully canceled or error wit
 }
 ```
 
+## generate_tx_id
+Generates ID for a transaction.
+
+`-->`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 2,
+	"method":"generate_tx_id"
+}
+```
+`<--`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 2,
+	"result":"10c4b760c842433cb58339a0fafef3db"
+}
+```
+
 ## export_payment_proof
 Exports payment proof for given `txId`.
 
@@ -640,6 +661,7 @@ tx_cancel           - write access
 get_utxo            - read access
 tx_list             - read access
 wallet_status       - read access
+generate_tx_id      - read access
 export_payment_proof- read access
 verify_payment_proof- read access
 ```
