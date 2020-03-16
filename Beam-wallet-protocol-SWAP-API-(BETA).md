@@ -366,7 +366,7 @@ Cancel swap offer (cancels running transaction, return true if successfully canc
     "id": 126,
     "jsonrpc": "2.0",
     "result": {
-        "avaible": 129899985060
+        "available": 129899985060
     }
 }
 ```
