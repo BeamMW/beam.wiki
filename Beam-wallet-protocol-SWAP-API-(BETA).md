@@ -238,12 +238,14 @@ Decode swap token
     "id": 1236,
     "jsonrpc": "2.0",
     "result": {
-        "beam_amount": 200000000,
-        "is_beam_side": false,
+        "height_expired": 123428,
+        "is_my_offer": false,
+        "is_public": false,
         "min_height": 123398,
-        "peer_response_height": 30,
-        "swap_amount": 100000000,
-        "swap_coin": "BTC",
+        "receive_amount": 200000000,
+        "receive_currency": "BEAM",
+        "send_amount": 100000000,
+        "send_currency": "BTC",
         "time_created": "2020.03.04 16:37:44",
         "tx_id": "d218356770b34fe4aeab01fb12c6074c"
     }
