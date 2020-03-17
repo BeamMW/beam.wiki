@@ -142,14 +142,15 @@ Get all swap offers from offers board with specified `swapCoin`. if `swapCoin` n
     {
       "is_my_offer": false,
       "is_public": true,
+      "height_expired": 103173,
+      "min_height": 103143,
       "receive_amount": 100000000,
       "receive_currency": "BTC",
       "send_amount": 1200000000,
       "send_currency": "BEAM",
       "status": 0,
       "status_string": "pending",
-      "time_created": "2020.02.19 11:20:50",
-      "time_expired": "2020.02.19 11:52:45",
+      "time_created": "2020.03.04 16:37:44",
       "token": "6xfTV5NF6JWbcZLupbhTHNEQqnGjHQEL5L5VsT4XhAkMw9GqTzMowAVQVhpUWSAvg8cqtfV1s6BKSa75zk8vCMK7mVP7xNjATJ2pPCNcu3U8UYz4rce4gRuTBuYNDbyY7zFEEzMZL2RKKjGCtEN2bpCif8GuGUekzRc8hiL",
       "txId": "f87b06cf752040cdaefbf99831bc3e80"
     },
