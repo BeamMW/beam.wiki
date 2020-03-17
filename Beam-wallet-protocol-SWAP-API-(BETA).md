@@ -101,32 +101,22 @@ Get all own swap offers with specified `status` and `swapCoin`. if `filter` not 
 `<--`
 ```json
 {
-  "id": 1236,
-  "jsonrpc": "2.0",
-  "result": [
-    {
-      "receive_amount": 2500000000,
-      "receive_currency": "BTC",
-      "send_amount": 2500000000,
-      "send_currency": "BEAM",
-      "status": 2,
-      "status_string": "completed",
-      "time_created": "2020.02.18 17:26:56",
-      "time_expired": "2020.02.18 18:08:45",
-      "txId": "4bd57ab417cc4752b3281afdce2e816c"
-    },
-    {
-      "receive_amount": 200000000,
-      "receive_currency": "BTC",
-      "send_amount": 200000000,
-      "send_currency": "BEAM",
-      "status": 2,
-      "status_string": "completed",
-      "time_created": "2020.02.18 17:15:59",
-      "time_expired": "2020.02.18 18:00:45",
-      "txId": "28d8c5606f4d4edc88007bd85f70da3f"
-    }
-  ]
+    "id": 1236,
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "height_expired": 123428,
+            "min_height": 123398,
+            "receive_amount": 200000000,
+            "receive_currency": "BEAM",
+            "send_amount": 100000000,
+            "send_currency": "BTC",
+            "status": 2,
+            "status_string": "completed",
+            "time_created": "2020.03.04 16:37:44",
+            "txId": "d218356770b34fe4aeab01fb12c6074c"
+        }
+    ]
 }
 ```
 
