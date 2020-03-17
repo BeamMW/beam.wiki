@@ -202,7 +202,7 @@ Shows your offer status or swap transaction in which you are participating
     "id": 126,
     "method": "swap_offer_status",
     "params": {
-        "tx_id": "f859fe65bd434522af16cfc7d31c43db"
+        "tx_id": "b35fd69030694009b8bf849140d9319e"
     }
 }
 ```
@@ -212,11 +212,12 @@ Shows your offer status or swap transaction in which you are participating
     "id": 126,
     "jsonrpc": "2.0",
     "result": {
+        "height_expired": 140726,
+        "min_height": 140696,
         "status": 4,
         "status_string": "expired",
-        "time_created": "2020.03.11 10:14:16",
-        "time_expired": "2020.03.11 10:52:30",
-        "tx_id": "f859fe65bd434522af16cfc7d31c43db"
+        "time_created": "2020.03.16 17:22:12",
+        "tx_id": "b35fd69030694009b8bf849140d9319e"
     }
 }
 ```
