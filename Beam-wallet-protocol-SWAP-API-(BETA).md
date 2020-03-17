@@ -278,6 +278,8 @@ Publicates offer on a board
   "result": {
     "is_my_offer": true,
     "is_public": true,
+    "height_expired": 103173,
+    "min_height": 103143
     "receive_amount": 2000000000,
     "receive_currency": "BTC",
     "send_amount": 44000000000,
@@ -285,7 +287,6 @@ Publicates offer on a board
     "status": 0,
     "status_string": "pending",
     "time_created": "2020.02.19 11:29:19",
-    "time_expired": "2020.02.19 12:03:20",
     "token": "TJeBeBjF48BdyxTDJg8gjogn9eDKQUx1Nm18iHPw53YoFipxKKkutNUV5AkVnFyLohpSrWsrnFNLGyBakVGY4Y2URdSQ52cDACHGDuHjYVpjMz8KN7q6rJrWGEXah2wJXHxrARYbAh7dTizdtQxaNVj34dfr8wKkfPFC7vmk",
     "txId": "062757f5ea62448589d977aa05c5782f"
   }
@@ -315,6 +316,8 @@ Starts the swap offer published on a board or received directly from other side
   "id": 1236,
   "jsonrpc": "2.0",
   "result": {
+    "height_expired": 103173,
+    "min_height": 103143,
     "receive_amount": 100000000,
     "receive_currency": "BTC",
     "send_amount": 1200000000,
@@ -322,7 +325,6 @@ Starts the swap offer published on a board or received directly from other side
     "status": 1,
     "status_string": "in progress",
     "time_created": "2020.02.19 11:20:50",
-    "time_expired": "2020.02.19 12:06:45",
     "txId": "f87b06cf752040cdaefbf99831bc3e80"
   }
 }
