@@ -31,46 +31,58 @@ Get all own swap offers with specified `status` and `swapCoin`. if `filter` not 
 `<--`
 ```json
 {
-  "id": 1236,
-  "jsonrpc": "2.0",
-  "result": [
-    {
-      "is_my_offer": false,
-      "is_public": true,
-      "receive_amount": 100000000,
-      "receive_currency": "BTC",
-      "send_amount": 1200000000,
-      "send_currency": "BEAM",
-      "status": 0,
-      "status_string": "pending",
-      "time_created": "2020.02.19 11:20:50",
-      "time_expired": "2020.02.19 11:52:45",
-      "token": "6xfTV5NF6JWbcZLupbhTHNEQqnGjHQEL5L5VsT4XhAkMw9GqTzMowAVQVhpUWSAvg8cqtfV1s6BKSa75zk8vCMK7mVP7xNjATJ2pPCNcu3U8UYz4rce4gRuTBuYNDbyY7zFEEzMZL2RKKjGCtEN2bpCif8GuGUekzRc8hiL",
-      "txId": "f87b06cf752040cdaefbf99831bc3e80"
-    },
-    {
-      "receive_amount": 2500000000,
-      "receive_currency": "BTC",
-      "send_amount": 2500000000,
-      "send_currency": "BEAM",
-      "status": 2,
-      "status_string": "completed",
-      "time_created": "2020.02.18 17:26:56",
-      "time_expired": "2020.02.18 18:08:45",
-      "txId": "4bd57ab417cc4752b3281afdce2e816c"
-    },
-    {
-      "receive_amount": 200000000,
-      "receive_currency": "BTC",
-      "send_amount": 200000000,
-      "send_currency": "BEAM",
-      "status": 2,
-      "status_string": "completed",
-      "time_created": "2020.02.18 17:15:59",
-      "time_expired": "2020.02.18 18:00:45",
-      "txId": "28d8c5606f4d4edc88007bd85f70da3f"
-    }
-  ]
+    "id": 1236,
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "height_expired": 140726,
+            "min_height": 140696,
+            "receive_amount": 2000000000,
+            "receive_currency": "BEAM",
+            "send_amount": 100000000,
+            "send_currency": "BTC",
+            "status": 4,
+            "status_string": "expired",
+            "time_created": "2020.03.16 17:22:12",
+            "txId": "b35fd69030694009b8bf849140d9319e"
+        },
+        {
+            "height_expired": 136300,
+            "min_height": 136270,
+            "receive_amount": 2000000000,
+            "receive_currency": "BEAM",
+            "send_amount": 100000000,
+            "send_currency": "BTC",
+            "status": 4,
+            "status_string": "expired",
+            "time_created": "2020.03.13 15:16:07",
+            "txId": "0d36d9db06f14071b18e1fdf4c429a14"
+        },
+        {
+            "height_expired": 133125,
+            "min_height": 133095,
+            "receive_amount": 2000000000,
+            "receive_currency": "BEAM",
+            "send_amount": 100000000,
+            "send_currency": "BTC",
+            "status": 4,
+            "status_string": "expired",
+            "time_created": "2020.03.11 10:14:16",
+            "txId": "f859fe65bd434522af16cfc7d31c43db"
+        },
+        {
+            "height_expired": 123428,
+            "min_height": 123398,
+            "receive_amount": 200000000,
+            "receive_currency": "BEAM",
+            "send_amount": 100000000,
+            "send_currency": "BTC",
+            "status": 2,
+            "status_string": "completed",
+            "time_created": "2020.03.04 16:37:44",
+            "txId": "d218356770b34fe4aeab01fb12c6074c"
+        }
+    ]
 }
 ```
 `-->`
