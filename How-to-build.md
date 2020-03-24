@@ -2,7 +2,7 @@
 1. Install Visual Studio >= 2017 with CMake support.
 1. Download and install Boost prebuilt binaries https://sourceforge.net/projects/boost/files/boost-binaries/1.68.0/boost_1_68_0-msvc-14.1-64.exe, also add `BOOST_ROOT` to the _Environment Variables_.
 1. Download and install OpenSSL prebuilt binaries https://slproweb.com/products/Win32OpenSSL.html (`Win64 OpenSSL v1.1.0h` for example) and add `OPENSSL_ROOT_DIR` to the _Environment Variables_.
-1. Download and install QT 5.11 http://master.qt.io/archive/qt/5.11/5.11.0/qt-opensource-windows-x86-5.11.0.exe and add `QT5_ROOT_DIR` to the _Environment Variables_ (usually it looks like `.../5.11.0/msvc2017_64`), also add `QML_IMPORT_PATH` (it should look like `%QT5_ROOT_DIR%\qml`). BTW disabling system antivirus on Windows makes QT installing process much faster.
+1. Download and install QT 5.11 http://master.qt.io/new_archive/qt/5.11/5.11.0/qt-opensource-windows-x86-5.11.0.exe and add `QT5_ROOT_DIR` to the _Environment Variables_ (usually it looks like `.../5.11.0/msvc2017_64`), also add `QML_IMPORT_PATH` (it should look like `%QT5_ROOT_DIR%\qml`). BTW disabling system antivirus on Windows makes QT installing process much faster.
 1. Add `.../qt511/5.11.1/msvc2017_64/bin` and `.../boost_1_68_0/lib64-msvc-14.1` to the _System Path_.
 1. Open project folder in Visual Studio, select your target (`Release-x64` for example, if you downloaded 64bit Boost and OpenSSL) and select `CMake -> Build All`.
 1. Go to `CMake -> Cache -> Open Cache Folder -> beam` (you'll find binaries in `beam/...`, `wallet/...`, `ui/...`, `explorer/...` subfolders).
@@ -234,11 +234,46 @@ cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
 ```
 
 # Mac
-1. Install Brew Package Manager.
-1. Installed necessary packages using `brew install openssl boost cmake` command.
-1. Download and install QT5.11 from the official website https://download.qt.io/official_releases/qt/5.11/5.11.0/qt-opensource-mac-x64-5.11.0.dmg.mirrorlist
-1. Add `export OPENSSL_ROOT_DIR="/usr/local/opt/openssl"` and `export PATH=/Users/<username>/Qt5.11.0/5.11.0/clang_64/bin:$PATH` to the _Environment Variables_.
-1. Go to Beam project folder and call `cmake -DCMAKE_BUILD_TYPE=Release . && make -j4`.
-1. You'll find binaries in `beam/...`, `wallet/...`, `ui/...`, `explorer/...` subfolders.
+1. Download the source code by using: 
+```
+git clone https://github.com/BeamMW/beam.git
+```
+this will give you a master branch which is developer's version of Beam. To get _mainnet_ or _testnet_ use 
+```
+git clone --branch mainnet https://github.com/BeamMW/beam.git
+```
+or 
+```
+git clone --branch testnet https://github.com/BeamMW/beam.git
+```
+
+2. Install Brew Package Manager.
+3. Install necessary packages using:
+```
+brew install openssl cmake
+```
+4. Remove any existing brew installations of qt and boost:
+```
+brew uninstall --ignore-dependencies qt boost
+```
+5. Download and install a compatible version of boost:
+```
+curl -O https://raw.githubusercontent.com/Homebrew/homebrew-core/5da5895add2f6b9320d654dd844d4827f6876c8b/Formula/boost.rb
+brew install ./boost.rb
+```
+6. Download and install QT5.11 from the official website http://master.qt.io/new_archive/qt/5.11/5.11.0/qt-opensource-mac-x64-5.11.0.dmg
+7. Set your Environment Variables by using the following:
+```
+- export OPENSSL_ROOT_DIR="/usr/local/opt/openssl@1.1"
+- export PATH=/Users/<username>/Qt5.11.0/5.11.0/clang_64/bin:$PATH
+- export QT5_ROOT_DIR=/Users/<username>/Qt5.11.0/5.11.0/
+- export QML_IMPORT_PATH="/Users/<username>/Qt5.11.0/5.11.0/qml"
+```
+8. Go to Beam project folder and call
+```
+cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
+```
+9. Use `cpack` to get .dmg file
+10. You'll find binaries in `beam/wallet`, `beam/ui`, and `beam/explorer` subfolders.
 
 If you don't want to build UI don't install QT5 and add `-DBEAM_NO_QT_UI_WALLET=On` command line parameter when you are calling `cmake`.
