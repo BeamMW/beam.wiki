@@ -40,9 +40,11 @@ _Example:_ `--msg_type 'update' --upd_ver '1.8.9' --upd_type 'desktop'` will say
 
 `--exch_rate` - exchange rate value in fixed point format (100,000,000 = 1 unit)
 
-Unit of exchange rate value is United States Dollar by default.
+`--exch_unit` - second currency name which states unit of exchange rate value ('btc', 'usd' - default)
 
-_Example:_ `--msg_type 'exchange' --exch_curr 'beam' --exch_rate '789654123'` will say 1 Beam = 7.89654123 $
+_Example 1:_ `--msg_type 'exchange' --exch_curr 'beam' --exch_rate '789654123'` will say 1 Beam = 7.89654123 USD
+
+_Example 2:_ `--msg_type 'exchange' --exch_curr 'beam' --exch_rate '123456789' --exch_unit 'btc'` will say 1 Beam = 1.23456789 BTC
 
 _Common example:_
 `./broadcaster.exe -n "eu-node02.masternet.beam.mw:8100" --key "f70c36f2d8342b66e3081ea4d87543566d6ad242c6e61dbf926d57ff42de0c59" --msg_type 'update' --upd_ver '1.8.9' --upd_type 'desktop'`
