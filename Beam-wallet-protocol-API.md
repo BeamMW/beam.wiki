@@ -190,11 +190,19 @@ Get all the addresses in the wallet. Use `own=true` to get all the own addresses
 			"duration": 1520,
 			"expired": true,
 			"comment": "",
-			"own": true 
+			"own": true,
+                        "ownIDBase64": "MjM=",
+                        "identity": "2d8738b0424ad50631e902fab655e7e1795fbb8d92d47c4c8df7336870fcadf5"
 		}
 	] 
 }
 ```
+`ownIDBase64` index used to generate given address
+
+`identity` identity linked to given address.
+
+### Identity
+Starting from version 4.2 we introduce an additional entity in order to make transfer more reliable. It is called `identity`. The main goal of `identity` is to proof and ensure that transaction performs between claimed participants also it could be done using untrusted 3rd parties. The main scenario is _hardware wallet_ when host machine could be compromised, since it has ability to generate SBBS addresses, it can sign payment proof or accept transaction without need to ask hardware wallet about any secret, but if we give our identity to the other side (in addition to SBBS address), and this identity can be generated using hardware wallet only, then only hardware wallet can sign or approve transaction.
 
 ## delete_address
 Delete specific address from the wallet.
@@ -269,6 +277,8 @@ Sends transactions with a specific value to a given address.
 
 `from` address can be omitted, new own address will be generated and registered in this case.
 
+`address` receiver's SBBS address or token.
+
 `fee` and `comment` can be omitted.
 
 `txId` you can provide your own transaction ID.
@@ -287,6 +297,9 @@ You can also preselect specific UTXOs for a transaction by adding `coins` array 
 }
 ```
 Returns transaction id or error code.
+
+### Token
+Token is an extension of SBBS address. It is a _base58_ encoded byte buffer which contains serialized parameters of a transaction. At least it contains SBBS `address` and `identity`.  
 
 ## tx_status
 Checks status of existing transaction. Status can be `Pending(0)`, `InProgress(1)`, `Cancelled(2)`, `Completed(3)`, `Failed(4)`, `Registering(5)`. More info here [TX statuses description](#tx-statuses-description).
@@ -324,11 +337,16 @@ Checks status of existing transaction. Status can be `Pending(0)`, `InProgress(1
 		"height" : 1055,
 		"confirmations" : 3,
 		"create_time" : 1551100217,
-		"income" : false
+		"income" : false,
+                "sender_identity": "a0a1ebbfeed5c312b309e32715c159e6b4548a6c6c3af25d0dbc16f37a1e9dd6",
+                "receiver_identity": "2d8738b0424ad50631e902fab655e7e1795fbb8d92d47c4c8df7336870fcadf5",
+                "token": "44pE7ySjZYjbLqwnTJANvr4BudMk1RdvWvaZnBvoCTwFnigfaTSza75bvw7x2GCa377Z4CSRRYZon44Ss9G9joSicNRAgts4u3pL6yV6jDQ6gAVJD9Scyr"
 	} 
 }
 ```
 `height` and `confirmations` will be absent if transaction isn't in chain.
+`sender_identity` and `receiver_identity` are present iff both participants provided them.
+`token` returned iff given transaction was started using token.
 
 ## tx_split
 Creates a specific set of outputs with given set of values and session.
@@ -500,7 +518,8 @@ To do a pagination use `count/skip` parameters:
 			"height" : 1055,
 			"confirmations" : 0,
 			"create_time" : 1551100217,
-			"income" : false
+			"income" : false,
+                        "token": "44pE7ySjZYjbLqwnTJANvr4BudMk1RdvWvaZnBvoCTwFnigfaTSza75bvw7x2GCa377Z4CSRRYZon44Ss9G9joSicNRAgts4u3pL6yV6jDQ6gAVJD9Scyr"
 		},
 		{ 
 			"txId" : "10c4b760c842433cb58339a0fafef3db",
@@ -521,6 +540,8 @@ To do a pagination use `count/skip` parameters:
 	]
 }
 ```
+`token` is retuned only in case when transaction was started with token
+
 ### TX statuses description
 ```
 Pending (0)     - initial state, a transaction is created, but not sent nowhere
