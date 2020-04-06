@@ -549,7 +549,7 @@ To do a pagination use `count/skip` parameters:
 ```
 `token` is retuned only in case when transaction was started with token
 
-`assetid` is returned starting from v5.0, for BEAM transactions it is always 0 and for asset transactions it is an asset id. For asset info transaction it might be 0 if transaction is failed. In this case valid meta parameter would be provided.
+`assetid` is returned starting from v5.0, for BEAM transactions it is always 0 and for asset transactions it is an asset id. For asset info transaction it might be 0 if transaction was started with asset meta and there was no such asset on chain.
 
 ### TX statuses description
 ```
@@ -580,7 +580,7 @@ asset info (6) - asset info transaction, receive full asset information from blo
 
 `height` and `confirmations` will be absent if a transaction isn't in chain.
 
-`meta` is an asset metadata string. Returned only for asset info transactions starting from v5.0.
+`meta` is an asset metadata string. Returned only for asset info transactions starting from v5.0. Might be empty if transaction was started with assetid and there was no such asset on chain.
 
 N.B. This method does not return swap, asset register, asset unregister transactions
 
