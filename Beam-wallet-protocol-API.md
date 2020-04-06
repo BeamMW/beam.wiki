@@ -540,7 +540,9 @@ To do a pagination use `count/skip` parameters:
 			"height" : 1055,
 			"confirmations" : 2,
 			"create_time" : 1551100217,
-			"income" : false
+			"income" : false,
+                        "txtype": 0,
+                        "txtype_string": "simple"
 		}
 	]
 }
@@ -558,10 +560,24 @@ Completed (3)   - a transaction is completed
 Failed (4)      - failed for some reason
 Registering (5) - a transaction is taken care by the blockchain, some miner needs to PoW and to add it to a block, the block should be added to the blockchain
 ```
+
 `status_string` is a string representation of `status` parameter.
 
-`height` and `confirmations` will be absent if a transaction isn't in chain.
+`txtype` is returned starting from v5.0
 
+### TX types description
+```
+simple (0) - simple transaction, send/receive BEAM or asset
+reserved (1) - currently not returned 
+asset issue (2) - issue new asset units
+asset consume (3) - consume asset units
+asset register (4) - register/list new asset on chain
+asset unregister (5) - unregister/unlist asset
+```
+
+`txtype_string` is a string representation of txtype parameter. Returned starting from v5.0.
+
+`height` and `confirmations` will be absent if a transaction isn't in chain.
 
 ## tx_cancel
 Cancels running transaction, return `true` if successfully canceled or error with the reason.
