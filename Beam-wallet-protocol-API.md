@@ -284,7 +284,7 @@ Sends transactions with a specific value to a given address.
 
 `txId` you can provide your own transaction ID.
 
-`assetid` asset id to send. Omit for BEAM transaction. Can be used only after Fork 2.
+`assetid` asset id to send. Omit for BEAM transaction. Present starting from v5.0 and can be used only after Fork 2.
 
 You can also preselect specific UTXOs for a transaction by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
 
@@ -508,6 +508,7 @@ To do a pagination use `count/skip` parameters:
 	"result":
 	[
 		{ 
+                        "assetid": 0,
 			"txId" : "10c4b760c842433cb58339a0fafef3db",
 			"comment": "",
 			"fee": 0,
@@ -524,7 +525,8 @@ To do a pagination use `count/skip` parameters:
 			"income" : false,
                         "token": "44pE7ySjZYjbLqwnTJANvr4BudMk1RdvWvaZnBvoCTwFnigfaTSza75bvw7x2GCa377Z4CSRRYZon44Ss9G9joSicNRAgts4u3pL6yV6jDQ6gAVJD9Scyr"
 		},
-		{ 
+		{   
+                        "assetid": 0,
 			"txId" : "10c4b760c842433cb58339a0fafef3db",
 			"comment": "",
 			"fee": 0,
@@ -544,6 +546,7 @@ To do a pagination use `count/skip` parameters:
 }
 ```
 `token` is retuned only in case when transaction was started with token
+`assetid` is returned starting from v5.0, for BEAM transactions it is always 0 and for asset transactions it is a valied asset id
 
 ### TX statuses description
 ```
