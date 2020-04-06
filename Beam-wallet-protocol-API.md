@@ -547,7 +547,7 @@ To do a pagination use `count/skip` parameters:
 ```
 `token` is retuned only in case when transaction was started with token
 
-`assetid` is returned starting from v5.0, for BEAM transactions it is always 0 and for asset transactions it is a valied asset id
+`assetid` is returned starting from v5.0, for BEAM transactions it is always 0 and for asset transactions it is a valid asset id
 
 ### TX statuses description
 ```
