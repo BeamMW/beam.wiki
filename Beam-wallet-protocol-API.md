@@ -580,7 +580,7 @@ asset info (6) - asset info transaction, receive full asset information from blo
 
 `height` and `confirmations` will be absent if a transaction isn't in chain.
 
-`meta` is an asset metadata string. Returned only for asset info transactions starting from v5.0. Might be empty if transaction was started with assetid and there was no such asset on chain.
+`assetmeta` is an asset metadata string. Returned only for asset info transactions starting from v5.0. Might be empty if transaction was started with assetid and there was no such asset on chain.
 
 N.B. This method does not return swap, asset register, asset unregister transactions
 
