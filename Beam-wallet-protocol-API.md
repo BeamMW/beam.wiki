@@ -579,6 +579,8 @@ asset unregister (5) - unregister/unlist asset
 
 `height` and `confirmations` will be absent if a transaction isn't in chain.
 
+`meta` is an asset metadata string. Returned only for asset register & asset unregister transactions starting from v5.0.
+
 ## tx_cancel
 Cancels running transaction, return `true` if successfully canceled or error with the reason.
 
