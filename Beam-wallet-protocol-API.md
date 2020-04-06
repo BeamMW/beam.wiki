@@ -549,7 +549,7 @@ To do a pagination use `count/skip` parameters:
 ```
 `token` is retuned only in case when transaction was started with token
 
-`assetid` is returned starting from v5.0, for BEAM transactions it is always 0 and for asset transactions it is a valid asset id
+`assetid` is returned starting from v5.0, for BEAM transactions it is always 0 and for asset transactions it is an asset id. For asset info transaction it might be 0 if transaction is failed. In this case valid meta parameter would be provided.
 
 ### TX statuses description
 ```
@@ -571,15 +571,18 @@ simple (0) - simple transaction, send/receive BEAM or asset
 reserved (1) - currently not returned 
 asset issue (2) - issue new asset units
 asset consume (3) - consume asset units
-asset register (4) - register/list new asset on chain
-asset unregister (5) - unregister/unlist asset
+reserved (4) - currently not returned 
+reserved (5) - currently not returned 
+asset info (6) - asset info transaction, receive full asset information from blockchain
 ```
 
 `txtype_string` is a string representation of txtype parameter. Returned starting from v5.0.
 
 `height` and `confirmations` will be absent if a transaction isn't in chain.
 
-`meta` is an asset metadata string. Returned only for asset register & asset unregister transactions starting from v5.0.
+`meta` is an asset metadata string. Returned only for asset info transactions starting from v5.0.
+
+N.B. This method does not return swap, asset register, asset unregister transactions
 
 ## tx_cancel
 Cancels running transaction, return `true` if successfully canceled or error with the reason.
