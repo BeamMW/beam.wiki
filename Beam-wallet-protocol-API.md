@@ -269,7 +269,8 @@ Sends transactions with a specific value to a given address.
 		"fee" : 2,
 		"from" : "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
 		"address" : "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
-		"comment" : "thank you!"
+		"comment" : "thank you!",
+                "assetid" : 1,
 	}
 }
 ```
@@ -282,6 +283,8 @@ Sends transactions with a specific value to a given address.
 `fee` and `comment` can be omitted.
 
 `txId` you can provide your own transaction ID.
+
+`assetid`_fork2_ asset id to send. Omit or set to 0 for BEAM transaction
 
 You can also preselect specific UTXOs for a transaction by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
 
