@@ -629,7 +629,15 @@ Cancels running transaction, return `true` if successfully canceled or error wit
 	{
 		"value": 6,
                 "asset_id": 1
-                OR
+	}
+},
+{
+	"jsonrpc":"2.0", 
+	"id": 2,
+	"method":"tx_asset_issue", 
+	"params":
+	{
+		"value": 6,
                 "asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth"
 	}
 }
