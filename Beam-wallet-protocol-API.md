@@ -549,8 +549,6 @@ To do a pagination use `count/skip` parameters:
 ```
 `token` is retuned only in case when transaction was started with token
 
-`assetid` is returned starting from v5.0, for BEAM transactions it is always 0 and for asset transactions it is an asset id. For asset info transaction it might be 0 if transaction was started with asset meta and there was no such asset on chain.
-
 ### TX statuses description
 ```
 Pending (0)     - initial state, a transaction is created, but not sent nowhere
@@ -580,9 +578,11 @@ asset info (6) - asset info transaction, receive full asset information from blo
 
 `height` and `confirmations` will be absent if a transaction isn't in chain.
 
-`assetmeta` is an asset metadata string. Returned only for asset info transactions starting from v5.0. Might be empty if transaction was started with assetid and there was no such asset on chain.
+`asset_id` is always returned starting from v5.0. For BEAM transactions it is always 0, for transactions that involve assets (including send/receive) it is an asset id. Can be 0 for asset info transaction if transaction was started with asset_meta and asset has been not found.
 
-N.B. This method does not return swap, asset register, asset unregister transactions
+`asset_meta` is an asset metadata string. Returned starting from v5.0. Always present for asset issue & consume transactions. Can be empty for asset info transaction if it was started with asset_id and asset was not found.
+
+N.B. tx_list does not return swap, asset register, asset unregister transactions. Transactions are sorted by height in a descending order.
 
 ## tx_cancel
 Cancels running transaction, return `true` if successfully canceled or error with the reason.
