@@ -721,6 +721,49 @@ You can preselect specific UTXOs for a transaction by adding `coins` array param
 ```
 Returns transaction id or error code. 
 
+## tx_asset_consume
+
+Available from v5.0, can be used after Fork2.
+
+Retrieve full info about any registered asset. If asset has been unregistered transaction would fail.
+
+`-->`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 2,
+	"method": "tx_asset_info",
+        "params": {
+        	"asset_id": 1
+        }
+},
+{
+	"jsonrpc":"2.0", 
+	"id": 2,
+	"method": "tx_asset_info",
+        "params": {
+        	"asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth"
+        }
+}
+```
+
+`asset_id` asset id to retrieve info about. Can be used for any asset, even if you don't own it.
+
+`asset_meta` asset metadata to retrieve info about. You can query info via meta only for assets you own.
+
+`<--`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 2,
+	"result":
+	{
+		"txId" : "10c4b760c842433cb58339a0fafef3db"
+	}
+}
+```
+Returns transaction id or error code. 
+
 ## generate_tx_id
 Generates ID for a transaction.
 
