@@ -621,7 +621,7 @@ Cancels running transaction, return `true` if successfully canceled or error wit
 
 Available from v5.0, can be used after Fork2.
 
-Creates/mints new asset coins. You must own the asset and info about the asset should be in a local database. Use tx_asset_info to retrieve the latest asset info if necessary. Asset coins minting is absolutely free. You need to pay only regular transaction fee.
+Creates/mints new asset coins. You must own the asset and info about the asset should be in a local database. Use [tx_asset_info](#tx_asset_info) to retrieve the latest asset info if necessary. Asset coins minting is absolutely free. You need to pay only regular transaction fee.
 
 `-->`
 ```json
@@ -673,7 +673,7 @@ Returns transaction id or error code.
 
 Available from v5.0, can be used after Fork2.
 
-Burns existing asset coins. You must own the asset itself and asset coins to burn them. You cannot burn asset coins that belong to another person. Info about the asset should be in a local database. Use tx_asset_info to retrieve the latest asset info if necessary. Asset coins burning is absolutely free. You need to pay only regular transaction fee.
+Burns existing asset coins. You must own the asset itself and asset coins to burn them. You cannot burn asset coins that belong to another person. Info about the asset should be in a local database. Use [tx_asset_info](#tx_asset_info) to retrieve the latest asset info if necessary. Asset coins burning is absolutely free. You need to pay only regular transaction fee.
 
 `-->`
 ```json
@@ -725,7 +725,7 @@ Returns transaction id or error code.
 
 Available from v5.0, can be used after Fork2.
 
-Retrieve full info about any registered asset and save in a local database. If asset has been unregistered transaction would fail. After transaction is completed you can use (get_asset_info)[#get_asset_info] to view/get asset info from local database.
+Retrieve full info about any registered asset and save in a local database. If asset has been unregistered transaction would fail. After transaction is completed you can use [get_asset_info](#get_asset_info) to view/get asset info from local database.
 
 `-->`
 ```json
