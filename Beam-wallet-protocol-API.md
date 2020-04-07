@@ -617,6 +617,49 @@ Cancels running transaction, return `true` if successfully canceled or error wit
 }
 ```
 
+## tx_asset_issue
+
+`-->`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 2,
+	"method":"tx_asset_issue", 
+	"params":
+	{
+		"value": 6,
+                "asset_id": 1
+                OR
+                "asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth"
+	}
+}
+```
+`value` how much asset to mint, in Groth
+
+`fee` in Groth. Asset emission is free, so this is only transaction fee. Can be omitted to use default fee.
+
+`asset_id` OR `asset_meta` id/meta of asset to mint. You must own the asset and info about the asset should be in a local database. Use tx_asset_info to retrieve the latest asset info.
+
+You can provide your own transaction ID using `txId` parameter.
+
+You can preselect specific UTXOs for a transaction by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
+
+`<--`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 2,
+	"result":
+	{
+		"txId" : "10c4b760c842433cb58339a0fafef3db"
+	}
+}
+```
+Returns transaction id or error code.
+
+### Token
+Token is an extension of SBBS address. It is a _base58_ encoded byte buffer which contains serialized parameters of a transaction. At least it contains SBBS `address` and `identity`.  
+
 ## generate_tx_id
 Generates ID for a transaction.
 
