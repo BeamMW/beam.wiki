@@ -619,6 +619,8 @@ Cancels running transaction, return `true` if successfully canceled or error wit
 
 ## tx_asset_issue
 
+Available from v5.0, can be used after Fork2.
+
 Creates/mints new asset coins. You must own the asset and info about the asset should be in a local database. Use tx_asset_info to retrieve the latest asset info if necessary.
 
 `-->`
