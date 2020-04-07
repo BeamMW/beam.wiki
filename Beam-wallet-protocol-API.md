@@ -284,7 +284,7 @@ Sends transactions with a specific value to a given address.
 
 `txId` you can provide your own transaction ID.
 
-`assetid` asset id to send. Omit for BEAM transaction. Present starting from v5.0 and can be used only after Fork 2.
+`asset_id` asset id to send. Omit for BEAM transaction. Present starting from v5.0 and can be used only after Fork 2. Assets can be sent only by `asset_id`. It is not allowed to use `asset_meta` to send assets.
 
 You can also preselect specific UTXOs for a transaction by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
 
