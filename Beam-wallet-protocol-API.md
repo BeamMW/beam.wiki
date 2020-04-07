@@ -621,7 +621,7 @@ Cancels running transaction, return `true` if successfully canceled or error wit
 
 Available from v5.0, can be used after Fork2.
 
-Creates/mints new asset coins. You must own the asset and info about the asset should be in a local database. Use tx_asset_info to retrieve the latest asset info if necessary.
+Creates/mints new asset coins. You must own the asset and info about the asset should be in a local database. Use tx_asset_info to retrieve the latest asset info if necessary. Asset coins minting is absolutely free. You need to pay only regular transaction fee.
 
 `-->`
 ```json
@@ -648,7 +648,59 @@ Creates/mints new asset coins. You must own the asset and info about the asset s
 ```
 `value` how much asset to mint, in asset groth.
 
-`fee` in groth. Asset emission is free so this is only transaction fee. Can be omitted to use default fee.
+`fee` transaction fee in BEAM groth
+
+`asset_id` OR `asset_meta` id/meta of asset to mint. 
+
+You can provide your own transaction ID using `txId` parameter.
+
+You can preselect specific UTXOs for a transaction by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
+
+`<--`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 2,
+	"result":
+	{
+		"txId" : "10c4b760c842433cb58339a0fafef3db"
+	}
+}
+```
+Returns transaction id or error code. 
+
+## tx_asset_consume
+
+Available from v5.0, can be used after Fork2.
+
+Burns existing asset coins. You must own the asset itself and asset coins to burn it. You cannot burn asset coins that belong to another person Info about the asset should be in a local database. Use tx_asset_info to retrieve the latest asset info if necessary. Asset coins burning is absolutely free. You need to pay only regular transaction fee.
+
+`-->`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 2,
+	"method":"tx_asset_consume", 
+	"params":
+	{
+		"value": 6,
+                "asset_id": 1
+	}
+},
+{
+	"jsonrpc":"2.0", 
+	"id": 2,
+	"method":"tx_asset_consume", 
+	"params":
+	{
+		"value": 6,
+                "asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth"
+	}
+}
+```
+`value` how much asset to burn, in asset groth.
+
+`fee` transaction fee in BEAM groth
 
 `asset_id` OR `asset_meta` id/meta of asset to mint. 
 
