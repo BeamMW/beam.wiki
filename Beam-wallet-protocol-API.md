@@ -663,10 +663,7 @@ You can preselect specific UTXOs for a transaction by adding `coins` array param
 	}
 }
 ```
-Returns transaction id or error code.
-
-### Token
-Token is an extension of SBBS address. It is a _base58_ encoded byte buffer which contains serialized parameters of a transaction. At least it contains SBBS `address` and `identity`.  
+Returns transaction id or error code. 
 
 ## generate_tx_id
 Generates ID for a transaction.
