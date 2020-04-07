@@ -721,11 +721,11 @@ You can preselect specific UTXOs for a transaction by adding `coins` array param
 ```
 Returns transaction id or error code. 
 
-## tx_asset_consume
+## tx_asset_info
 
 Available from v5.0, can be used after Fork2.
 
-Retrieve full info about any registered asset. If asset has been unregistered transaction would fail.
+Retrieve full info about any registered asset and save in a local database. If asset has been unregistered transaction would fail. After transaction is completed you can use (get_asset_info)[#get_asset_info] to view/get asset info from local database.
 
 `-->`
 ```json
