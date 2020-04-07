@@ -504,9 +504,9 @@ Read asset info from local database.
 }
 ```
 
-asset_id asset id to retrieve info about. Can be used for any asset, even if you don't own it.
+`asset_id` asset id to retrieve info about. Can be used for any asset, even if you don't own it.
 
-asset_meta asset metadata to retrieve info about. You can query info via meta only for assets you own.
+`asset_meta` asset metadata to retrieve info about. You can query info via meta only for assets you own.
 
 `<--`
 ```json
