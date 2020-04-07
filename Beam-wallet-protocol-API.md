@@ -642,7 +642,7 @@ Cancels running transaction, return `true` if successfully canceled or error wit
 	}
 }
 ```
-`value` how much asset to mint, in Groth
+`value` how much asset to mint, in asset groth.
 
 `fee` in Groth. Asset emission is free, so this is only transaction fee. Can be omitted to use default fee.
 
