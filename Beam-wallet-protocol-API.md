@@ -673,7 +673,7 @@ Returns transaction id or error code.
 
 Available from v5.0, can be used after Fork2.
 
-Burns existing asset coins. You must own the asset itself and asset coins to burn it. You cannot burn asset coins that belong to another person Info about the asset should be in a local database. Use tx_asset_info to retrieve the latest asset info if necessary. Asset coins burning is absolutely free. You need to pay only regular transaction fee.
+Burns existing asset coins. You must own the asset itself and asset coins to burn them. You cannot burn asset coins that belong to another person. Info about the asset should be in a local database. Use tx_asset_info to retrieve the latest asset info if necessary. Asset coins burning is absolutely free. You need to pay only regular transaction fee.
 
 `-->`
 ```json
