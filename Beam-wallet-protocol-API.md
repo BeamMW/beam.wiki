@@ -270,7 +270,7 @@ Sends transactions with a specific value to a given address.
 		"from" : "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
 		"address" : "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
 		"comment" : "thank you!",
-                "assetid" : 1,
+                "asset_id" : 1,
 	}
 }
 ```
@@ -510,7 +510,7 @@ To do a pagination use `count/skip` parameters:
 	"result":
 	[
 		{ 
-                        "assetid": 0,
+                        "asset_id": 0,
 			"txId" : "10c4b760c842433cb58339a0fafef3db",
 			"comment": "",
 			"fee": 0,
@@ -528,7 +528,7 @@ To do a pagination use `count/skip` parameters:
                         "token": "44pE7ySjZYjbLqwnTJANvr4BudMk1RdvWvaZnBvoCTwFnigfaTSza75bvw7x2GCa377Z4CSRRYZon44Ss9G9joSicNRAgts4u3pL6yV6jDQ6gAVJD9Scyr"
 		},
 		{   
-                        "assetid": 0,
+                        "asset_id": 0,
 			"txId" : "10c4b760c842433cb58339a0fafef3db",
 			"comment": "",
 			"fee": 0,
@@ -543,8 +543,8 @@ To do a pagination use `count/skip` parameters:
 			"confirmations" : 2,
 			"create_time" : 1551100217,
 			"income" : false,
-                        "txtype": 0,
-                        "txtype_string": "simple"
+                        "tx_type": 0,
+                        "tx_type_string": "simple"
 		}
 	]
 }
@@ -563,7 +563,7 @@ Registering (5) - a transaction is taken care by the blockchain, some miner need
 
 `status_string` is a string representation of `status` parameter.
 
-`txtype` is returned starting from v5.0
+`tx_type` is returned starting from v5.0
 
 ### TX types description
 ```
@@ -576,7 +576,7 @@ reserved (5) - currently not returned
 asset info (6) - asset info transaction, receive full asset information from blockchain
 ```
 
-`txtype_string` is a string representation of txtype parameter. Returned starting from v5.0.
+`tx_type_string` is a string representation of tx_type parameter. Returned starting from v5.0.
 
 `height` and `confirmations` will be absent if a transaction isn't in chain.
 
