@@ -478,6 +478,62 @@ To do a pagination use `count/skip` parameters:
 
 `status` can be `Unavailable (0)`, `Available (1)`, `Maturing (2)`, `Outgoing (3)`, `Incoming (4)`, `Spent (6)`
 
+## get_asset_info
+
+Read asset info from local database.
+
+`-->`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 6,
+	"method": "get_asset_info",
+	"params" :
+	{
+		"asset_id": 1
+	}
+},
+{
+	"jsonrpc":"2.0", 
+	"id": 6,
+	"method": "get_asset_info",
+	"params" :
+	{
+                "asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth"
+	}
+}
+```
+
+asset_id asset id to retrieve info about. Can be used for any asset, even if you don't own it.
+
+asset_meta asset metadata to retrieve info about. You can query info via meta only for assets you own.
+
+`<--`
+```json
+{
+  "id": 1236,
+  "jsonrpc": "2.0",
+  "result": {
+    "assetId": 1,
+    "isOwned": 1,
+    "lockHeight": 2872,
+    "metadata": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth",
+    "ownerId": "1938e8656b6b1616dca74c6278b898dee51ec2e1c98507631a6c464aaeb9ff3e",
+    "refreshHeight": 3308,
+    "value": 200000000
+  }
+},
+{
+  "error": {
+    "code": -32603,
+    "data": "Asset not found in a local database. Update asset info (tx_asset_info) and try again.",
+    "message": "Internal JSON-RPC error."
+  },
+  "id": 1236,
+  "jsonrpc": "2.0"
+}
+```
+Returns full asset info or error code.
 
 ## tx_list
 Get all the transactions with specified `status` or `height (means height when a transaction was registered in the chain, so it works with status Completed(3) only)`.
