@@ -582,6 +582,8 @@ asset info (6) - asset info transaction, receive full asset information from blo
 
 `asset_meta` is an asset metadata string. Returned starting from v5.0. Always present for asset issue & consume transactions. Can be empty for asset info transaction if it was started with asset_id and asset was not found.
 
+`kernel` is not returned for asset info transactions. These transactions do not have any kernel and only query node for information.
+
 N.B. tx_list does not return swap, asset register, asset unregister transactions. Transactions are sorted by height in a descending order.
 
 ## tx_cancel
