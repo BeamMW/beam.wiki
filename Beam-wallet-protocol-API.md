@@ -351,6 +351,8 @@ Checks status of existing transaction. Status can be `Pending(0)`, `InProgress(1
 `sender_identity` and `receiver_identity` are present iff both participants provided them.
 `token` returned iff given transaction was started using token.
 
+Consult [tx_list](#tx_list) method description for details on `asset_id`, `asset_meta`, `tx_type` & `tx_type_string` values.
+
 ## tx_split
 Creates a specific set of outputs with given set of values and session.
 
