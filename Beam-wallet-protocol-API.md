@@ -619,6 +619,8 @@ Cancels running transaction, return `true` if successfully canceled or error wit
 
 ## tx_asset_issue
 
+Creates/mints new asset coins. You must own the asset and info about the asset should be in a local database. Use tx_asset_info to retrieve the latest asset info if necessary.
+
 `-->`
 ```json
 {
@@ -644,9 +646,9 @@ Cancels running transaction, return `true` if successfully canceled or error wit
 ```
 `value` how much asset to mint, in asset groth.
 
-`fee` in Groth. Asset emission is free, so this is only transaction fee. Can be omitted to use default fee.
+`fee` in groth. Asset emission is free so this is only transaction fee. Can be omitted to use default fee.
 
-`asset_id` OR `asset_meta` id/meta of asset to mint. You must own the asset and info about the asset should be in a local database. Use tx_asset_info to retrieve the latest asset info.
+`asset_id` OR `asset_meta` id/meta of asset to mint. 
 
 You can provide your own transaction ID using `txId` parameter.
 
