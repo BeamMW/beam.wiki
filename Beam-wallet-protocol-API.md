@@ -477,6 +477,43 @@ To do a pagination use `count/skip` parameters:
 	]
 }
 ```
+
+`-->`
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1236,
+    "method": "get_utxo",
+    "params": {
+         "filter" : {
+             "asset_id": 1
+         }
+    }
+}
+```
+
+`<--`
+```json
+{
+  "id": 1236,
+  "jsonrpc": "2.0",
+  "result": [
+    {
+      "amount": 500000000,
+      "asset_id": 1,
+      "createTxId": "fd705ce6f8c345309c865dc93de9fec5",
+      "id": "0000000183ed2de4d94e6bd56e6f726d01000000000000001dcd6500",
+      "maturity": 19,
+      "session": 0,
+      "spentTxId": "",
+      "status": 1,
+      "status_string": "available",
+      "type": "norm"
+    }
+  ]
+}
+```
+
 `type` can be `fees`, `mine`, `norm`, `chng`, `...`
 
 `status` can be `Unavailable (0)`, `Available (1)`, `Maturing (2)`, `Outgoing (3)`, `Incoming (4)`, `Spent (6)`, `Consumed (7)`. `Consumed` status is returned only for asset coins starting from v5.0. It means that the coin has been burned (consumed).
