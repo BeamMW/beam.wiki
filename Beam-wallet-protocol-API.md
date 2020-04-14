@@ -440,6 +440,8 @@ To do a pagination use `count/skip` parameters:
 
 `skip` - number of UTXO to skip, default is `0`.
 
+`filter.asset_id` - return only asset coins with given asset id, 0 for BEAM coins. Available starting from v5.0.
+
 `-->`
 ```json
 {
