@@ -288,7 +288,7 @@ Sends transactions with a specific value to a given address.
 
 `txId` you can provide your own transaction ID.
 
-`asset_id` asset id to send. Omit for BEAM transaction. Present starting from v5.0 and can be used only after Fork 2. Assets can be sent only by `asset_id`. It is not allowed to use `asset_meta` to send assets.
+`asset_id` asset id to send. Omit or 0 for BEAM transaction. Present starting from v5.0 and can be used only after Fork 2. Assets can be sent only by `asset_id`. It is not allowed to use `asset_meta` to send assets.
 
 You can also preselect specific UTXOs for a transaction by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
 
@@ -373,7 +373,8 @@ Let's say you need to do a payout to a 1000 people, each with different amount. 
 	"params":
 	{
 		"coins" : [11, 12, 13, 50000000],
-		"fee" : 3
+		"fee" : 100,
+                "asset_id": 1
 	}
 }
 ```
@@ -393,6 +394,8 @@ Let's say you need to do a payout to a 1000 people, each with different amount. 
 `coins` and `fee` are in Groth
 
 `txId` you can provide your own transaction ID.
+
+`asset_id` asset id to split. Omit or 0 to use BEAM coins. Present starting from v5.0 and can be used only after Fork 2. Asset coins can be split only by `asset_id`. It is not allowed to use `asset_meta` to split asset coins.
 
 ## wallet_status
 Get current wallet status `height/hash/available/...`
