@@ -440,7 +440,7 @@ To do a pagination use `count/skip` parameters:
 
 `skip` - number of UTXO to skip, default is `0`.
 
-`filter.asset_id` - return only asset coins with given asset id, 0 for BEAM coins. Available starting from v5.0.
+`filter.asset_id` - return only asset coins with given asset id, 0 for BEAM coins. Present starting from v5.0.
 
 `-->`
 ```json
@@ -479,7 +479,7 @@ To do a pagination use `count/skip` parameters:
 ```
 `type` can be `fees`, `mine`, `norm`, `chng`, `...`
 
-`status` can be `Unavailable (0)`, `Available (1)`, `Maturing (2)`, `Outgoing (3)`, `Incoming (4)`, `Spent (6)`, `Consumed (7)`. `Consumed` status is returned only for asset coins starting from v5.0. It means that coin hase been burned (consumed).
+`status` can be `Unavailable (0)`, `Available (1)`, `Maturing (2)`, `Outgoing (3)`, `Incoming (4)`, `Spent (6)`, `Consumed (7)`. `Consumed` status is returned only for asset coins starting from v5.0. It means that the coin has been burned (consumed).
 
 `asset_id` asset id of the coin if coin belongs to and asset and 0 for BEAM coins. Present starting from v5.0.
 
