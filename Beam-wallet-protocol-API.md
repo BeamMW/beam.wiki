@@ -518,7 +518,7 @@ To do a pagination use `count/skip` parameters:
 
 `status` can be `Unavailable (0)`, `Available (1)`, `Maturing (2)`, `Outgoing (3)`, `Incoming (4)`, `Spent (6)`, `Consumed (7)`. `Consumed` status is returned only for asset coins starting from v5.0. It means that the coin has been burned (consumed).
 
-`asset_id` asset id of the coin if coin belongs to and asset and 0 for BEAM coins. Present starting from v5.0.
+`asset_id` asset id of the coin if coin belongs to and asset and 0 for BEAM coins. If `asset_id` filter is not specified all BEAM and asset coins would be returned. Present starting from v5.0.
 
 ## get_asset_info
 
