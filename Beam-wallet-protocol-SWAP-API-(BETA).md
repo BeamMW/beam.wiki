@@ -174,7 +174,7 @@ Creates swap offer that can be published on a board or sent directly to other si
         "receive_amount": 2000000000,
         "receive_currency": "btc",
         "beam_fee": 100,
-        "btc_fee_rate": 90000,
+        "fee_rate": 90000,
         "offer_expires": 30,
         "comment": "API"
     }
