@@ -463,6 +463,7 @@ To do a pagination use `count/skip` parameters:
 	[
 		{
 			"id" : 123,
+                        "asset_id": 0,
 			"amount" : 12345,
 			"maturity" : 60,
 			"type" : "mine",
@@ -476,7 +477,9 @@ To do a pagination use `count/skip` parameters:
 ```
 `type` can be `fees`, `mine`, `norm`, `chng`, `...`
 
-`status` can be `Unavailable (0)`, `Available (1)`, `Maturing (2)`, `Outgoing (3)`, `Incoming (4)`, `Spent (6)`
+`status` can be `Unavailable (0)`, `Available (1)`, `Maturing (2)`, `Outgoing (3)`, `Incoming (4)`, `Spent (6)`, `Consumed (7)`. `Consumed` status is returned only for asset coins starting from v5.0. It means that coin hase been burned (consumed).
+
+`asset_id` asset id of the coin if coin belongs to asset and 0 for BEAM coins. Present starting from v5.0.
 
 ## get_asset_info
 
