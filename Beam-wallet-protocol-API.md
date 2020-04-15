@@ -700,6 +700,97 @@ Generates ID for a transaction.
 }
 ```
 
+## wallet_status
+Get current wallet status.
+
+`-->`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 6,
+	"method":"wallet_status"
+}
+```
+
+`<--`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 6,
+	"result":
+	{
+	    "current_height" : 1055,
+	    "current_state_hash" : "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
+	    "prev_state_hash" : "bd39333a66a8b7cb3804b5978d42312c841dbfa03a1c31fc2f0627eeed6e43f2",
+	    "available": 100500,
+	    "receiving": 123,
+	    "sending": 0,
+	    "maturing": 50,
+	    "locked": 30,
+	    "difficulty": 2.93914,
+	}
+}
+```
+`available` - a sum of available UTXOs you can spend  
+`sending/receiving` - a sum of UTXOs currently sending/receiving  
+`maturing` - a sum of UTXOs currently maturing  
+`locked` - not currently using, ignore it  
+`difficulty` - the latest blockchain PoW difficulty
+
+Starting from v5.0 assets support has been added. This significantly changes API response. By default even in v5.0 response has the old format described above. To get extended wallet status specify params.assets = true in request.
+
+`-->`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 6,
+	"method":"wallet_status",
+        "params": {
+              "assets" : true
+        }
+}
+```
+
+`<--`
+```json
+{
+  "id": 1236,
+  "jsonrpc": "2.0",
+  "result": {
+    "current_height": 112,
+    "current_state_hash": "b9e8b868de60f28e553a1499a569f481991e4cff9fe2191d09d71a03c7708296",
+    "difficulty": 378.36236572265625,
+    "prev_state_hash": "3f84da0b0390deaca908603b6061867def987575a1af9311248ffb01503a0f02",
+    "totals": [
+      {
+        "asset_id": 0,
+        "available": 432000000000,
+        "maturing": 0,
+        "receiving": 0,
+        "sending": 0
+      },
+      {
+        "asset_id": 1,
+        "available": 400000000,
+        "maturing": 0,
+        "receiving": 0,
+        "sending": 0
+      },
+      {
+        "asset_id": 2,
+        "available": 0,
+        "maturing": 0,
+        "receiving": 0,
+        "sending": 0
+      }
+    ]
+  }
+}
+```
+
+`totals` is an array of totals per asset. `asset_id` denotes asset type. For BEAM `asset_id` is always 0.
+
+
 ## export_payment_proof
 Exports payment proof for given `txId`.
 
@@ -875,95 +966,7 @@ Read asset info from local database.
 ```
 Returns full asset info or error code.
 
-## wallet_status
-Get current wallet status.
 
-`-->`
-```json
-{
-	"jsonrpc":"2.0", 
-	"id": 6,
-	"method":"wallet_status"
-}
-```
-
-`<--`
-```json
-{
-	"jsonrpc":"2.0", 
-	"id": 6,
-	"result":
-	{
-	    "current_height" : 1055,
-	    "current_state_hash" : "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
-	    "prev_state_hash" : "bd39333a66a8b7cb3804b5978d42312c841dbfa03a1c31fc2f0627eeed6e43f2",
-	    "available": 100500,
-	    "receiving": 123,
-	    "sending": 0,
-	    "maturing": 50,
-	    "locked": 30,
-	    "difficulty": 2.93914,
-	}
-}
-```
-`available` - a sum of available UTXOs you can spend  
-`sending/receiving` - a sum of UTXOs currently sending/receiving  
-`maturing` - a sum of UTXOs currently maturing  
-`locked` - not currently using, ignore it  
-`difficulty` - the latest blockchain PoW difficulty
-
-Starting from v5.0 assets support has been added. This significantly changes API response. By default even in v5.0 response has the old format described above. To get extended wallet status specify params.assets = true in request.
-
-`-->`
-```json
-{
-	"jsonrpc":"2.0", 
-	"id": 6,
-	"method":"wallet_status",
-        "params": {
-              "assets" : true
-        }
-}
-```
-
-`<--`
-```json
-{
-  "id": 1236,
-  "jsonrpc": "2.0",
-  "result": {
-    "current_height": 112,
-    "current_state_hash": "b9e8b868de60f28e553a1499a569f481991e4cff9fe2191d09d71a03c7708296",
-    "difficulty": 378.36236572265625,
-    "prev_state_hash": "3f84da0b0390deaca908603b6061867def987575a1af9311248ffb01503a0f02",
-    "totals": [
-      {
-        "asset_id": 0,
-        "available": 432000000000,
-        "maturing": 0,
-        "receiving": 0,
-        "sending": 0
-      },
-      {
-        "asset_id": 1,
-        "available": 400000000,
-        "maturing": 0,
-        "receiving": 0,
-        "sending": 0
-      },
-      {
-        "asset_id": 2,
-        "available": 0,
-        "maturing": 0,
-        "receiving": 0,
-        "sending": 0
-      }
-    ]
-  }
-}
-```
-
-`totals` is an array of totals per asset. `asset_id` denotes asset type. For BEAM `asset_id` is always 0.
 
 ## verify_payment_proof
 Verifies the `payment_proof`.
