@@ -339,6 +339,8 @@ Checks status of existing transaction. Status can be `Pending(0)`, `InProgress(1
 		"sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
 		"status": 4,
                 "status_string" : "Failed",
+                "tx_type": 0,
+                "tx_type_string": "simple",
                 "failure_reason" : "No inputs",
 		"value": 12342342,
 		"height" : 1055,
