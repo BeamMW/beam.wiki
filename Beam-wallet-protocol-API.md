@@ -802,8 +802,7 @@ Get list of all unlocked UTXOs.
     "params" :
     {
         "count": 10,
-        "skip": 0,
-        "assets": false
+        "skip": 0
     }
 }
 ```
@@ -838,6 +837,7 @@ If `assets` is set to false and `filter.asset_id` is non-zero `assets` param ove
 }
 ```
 
+Assets example
 `-->`
 ```json
 {
