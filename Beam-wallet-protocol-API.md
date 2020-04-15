@@ -91,10 +91,10 @@ API will include the following methods:
 - [edit_address](#edit_address)
 - [tx_send](#tx_send)
 - [tx_split](#tx_split)
-- [tx_cancel](#tx_cancel)
 - [tx_asset_issue](#tx_asset_issue)
 - [tx_asset_consume](#tx_asset_consume)
 - [tx_asset_info](#tx_asset_info)
+- [tx_cancel](#tx_cancel)
 - [tx_status](#tx_status)
 - [tx_list](#tx_list)
 - [wallet_status](#wallet_status)
@@ -492,30 +492,6 @@ Read asset info from local database.
 ```
 Returns full asset info or error code.
 
-## tx_cancel
-Cancels running transaction, return `true` if successfully canceled or error with the reason.
-
-`-->`
-```json
-{
-	"jsonrpc":"2.0", 
-	"id": 4,
-	"method":"tx_cancel", 
-	"params":
-	{
-		"txId" : "a13525181c0d45b0a4c5c1a697c8a7b8"
-	}
-}
-```
-
-`<--`
-```json
-{
-	"jsonrpc":"2.0", 
-	"id": 4,
-	"result": true
-}
-```
 
 ## tx_asset_issue
 
@@ -663,6 +639,31 @@ Retrieve full info about any registered asset and save in a local database. If a
 }
 ```
 Returns transaction id or error code. 
+
+## tx_cancel
+Cancels running transaction, return `true` if successfully canceled or error with the reason.
+
+`-->`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 4,
+	"method":"tx_cancel", 
+	"params":
+	{
+		"txId" : "a13525181c0d45b0a4c5c1a697c8a7b8"
+	}
+}
+```
+
+`<--`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 4,
+	"result": true
+}
+```
 
 ## tx_status
 
