@@ -110,7 +110,7 @@ API has the following methods:
 
 
 ## create_address
-Creates a new receiver address with given comment and expiration (`expired/never/24h`).
+Creates a new receiver address with given comment and expiration.
 
 `-->`
 ```json
@@ -126,8 +126,8 @@ Creates a new receiver address with given comment and expiration (`expired/never
 }
 ```
 
-* `expiration` and `comment` are optional. By default address expires in 24 hours.
-
+* `expiration` optional, can be `expired/never/24h`. By default address expires in 24 hours.
+* `comment` any string, optional.
 
 `<--`
 ```json
