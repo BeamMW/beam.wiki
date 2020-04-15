@@ -679,12 +679,12 @@ Get transactions list.
 * `kernel` is not returned for asset info transactions. These transactions do not have any kernel and only query node for information.
 
 ### TX statuses
-* pending (0)     - `pending` initial state, transaction is created, but not sent nowhere
-* in progress (1) - `self sending`/`waiting for sender`/`waiting for receiver`. For simple transactions indicates that sender or receiver should come online to initiate the transaction. For asset issue/consume/info transactions indicates that transaction is being assembled.
+* pending (0)     - `pending` initial state, transaction is created, but not sent yet
+* in progress (1) - `self sending`/`waiting for sender`/`waiting for receiver`. For simple transactions indicates that sender or receiver should come online to initiate the transaction. For asset issue/consume/info transactions indicates that transaction is being assembled. For asset info transaction means waiting for node response.
 * canceled (2)    - `cancelled` by sender or due to rollback
 * completed (3)   - transaction is `completed`/`received`/`sent`/`asset issued`/`asset consumed`/`asset confirmed`
 * failed (4)      - `failed` for some reason or `expired`
-* Registering (5) - transaction is taken care by the blockchain, miners needs to PoW and to add it to a block, then block should be added to the blockchain. For asset info transaction means waiting for asset info response.
+* registering (5) - `self sending`/`receiving`/`sending` transaction is taken care by the blockchain, miners needs to PoW and to add it to a block, then block should be added to the blockchain. 
 
 
 ### TX types
@@ -695,9 +695,8 @@ Get transactions list.
 * reserved (4) - currently not returned 
 * reserved (5) - currently not returned 
 * asset info (6) - asset info transaction, receive full asset information from blockchain
-```
 
-N.B. tx_list does not return swap, asset register, asset unregister transactions. Transactions are sorted by height in a descending order.
+**N.B.** tx_list does not return swap, asset register & asset unregister transactions. Transactions are sorted by height in a descending order.
 
 
 ## wallet_status
@@ -737,7 +736,7 @@ Get current wallet status.
 `locked` - not currently using, ignore it  
 `difficulty` - the latest blockchain PoW difficulty
 
-Starting from v5.0 assets support has been added. This significantly changes API response. By default even in v5.0 response has the old format described above. To get extended wallet status specify params.assets = true in request.
+Starting from v5.0 assets support has been added. This significantly changes API response. By default even in v5.0 response has the old format described above. To get extended wallet status specify `params.assets = true` in  the request.
 
 `-->`
 ```json
@@ -794,47 +793,41 @@ Starting from v5.0 assets support has been added. This significantly changes API
 ## get_utxo
 Get list of all unlocked UTXOs.
 
-To do a pagination use `count/skip` parameters:
-
-`count` - number of UTXO to get, all the UTXO will be returned by default.
-
-`skip` - number of UTXO to skip, default is `0`.
-
-`filter.asset_id` - return only asset coins with given asset id, 0 for BEAM coins. Present starting from v5.0.
-
 `-->`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 6,
-	"method":"get_utxo",
-	"params" :
-	{
-		"count" : 10,
-		"skip" : 0
-	}
+    "jsonrpc":"2.0", 
+    "id": 6,
+    "method":"get_utxo",
+    "params" :
+    {
+        "count": 10,
+        "skip": 0
+    }
 }
 ```
+
+* `count` number of UTXO to get, by default all the UTXOs are returned.
+* `skip` number of UTXO to skip, default is `0`.
+* `filter.asset_id` return only asset coins with given asset id, 0 for BEAM coins. Present starting from v5.0.
 
 `<--`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 6,
-	"result":
-	[
-		{
-			"id" : 123,
-                        "asset_id": 0,
-			"amount" : 12345,
-			"maturity" : 60,
-			"type" : "mine",
-			"createTxId" : "10c4b760c842433cb58339a0fafef3db",
-			"spentTxId" : "",
-			"status" : 2,
-			"status_string" : "maturing"
-		}
-	]
+    "jsonrpc": "2.0", 
+    "id": 6,
+    "result":
+    [{
+        "id": 123,
+        "asset_id": 0,
+        "amount": 12345,
+        "maturity": 60,
+        "type": "mine",
+        "createTxId": "10c4b760c842433cb58339a0fafef3db",
+        "spentTxId": "",
+        "status": 2,
+        "status_string": "maturing"
+    }]
 }
 ```
 
@@ -845,9 +838,9 @@ To do a pagination use `count/skip` parameters:
     "id": 1236,
     "method": "get_utxo",
     "params": {
-         "filter" : {
-             "asset_id": 1
-         }
+        "filter": {
+            "asset_id": 1
+        }
     }
 }
 ```
@@ -874,11 +867,9 @@ To do a pagination use `count/skip` parameters:
 }
 ```
 
-`type` can be `fees`, `mine`, `norm`, `chng`, `...`
-
-`status` can be `Unavailable (0)`, `Available (1)`, `Maturing (2)`, `Outgoing (3)`, `Incoming (4)`, `Spent (6)`, `Consumed (7)`. `Consumed` status is returned only for asset coins starting from v5.0. It means that the coin has been burned (consumed).
-
-`asset_id` asset id of the coin if coin belongs to and asset and 0 for BEAM coins. If `asset_id` filter is not specified all BEAM and asset coins would be returned. Present starting from v5.0.
+* `type` can be `fees`, `mine`, `norm`, `chng`
+* `status` can be `unavailable (0)`, `available (1)`, `maturing (2)`, `outgoing (3)`, `incoming (4)`, `spent (6)`, `consumed (7)`. `consumed` status is returned only for asset coins starting from v5.0. It means that the coin has been burned (consumed).
+* `asset_id` asset id of the coin if coin belongs to and asset and 0 for BEAM coins. If `asset_id` filter is not specified all BEAM and asset coins would be returned. Present starting from v5.0.
 
 ## get_asset_info
 
@@ -887,52 +878,48 @@ Read asset info from local database.
 `-->`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 6,
-	"method": "get_asset_info",
-	"params" :
-	{
-		"asset_id": 1
-	}
-},
+    "jsonrpc":"2.0", 
+    "id": 6,
+    "method": "get_asset_info",
+    "params" :
+    {
+        "asset_id": 1
+    }
+}
+```
+OR
+
+`-->`
+```json
 {
-	"jsonrpc":"2.0", 
-	"id": 6,
-	"method": "get_asset_info",
-	"params" :
-	{
-                "asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth"
-	}
+    "jsonrpc":"2.0", 
+    "id": 6,
+    "method": "get_asset_info",
+    "params" :
+    {
+        "asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth"
+    }
 }
 ```
 
-`asset_id` asset id to retrieve info about. Can be used for any asset, even if you don't own it.
-
-`asset_meta` asset metadata to retrieve info about. You can query info via meta only for assets you own.
+* `asset_id` asset id to retrieve info about. Can be used for any asset, even if you don't own it.
+* `asset_meta` asset metadata to retrieve info about. You can query info via meta only for assets you own.
 
 `<--`
 ```json
 {
-  "id": 1236,
-  "jsonrpc": "2.0",
-  "result": {
-    "assetId": 1,
-    "isOwned": 1,
-    "lockHeight": 2872,
-    "metadata": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth",
-    "ownerId": "1938e8656b6b1616dca74c6278b898dee51ec2e1c98507631a6c464aaeb9ff3e",
-    "refreshHeight": 3308,
-    "value": 200000000
-  }
-},
-{
-  "error": {
-    "code": -32603,
-    "data": "Asset not found in a local database. Update asset info (tx_asset_info) and try again.",
-    "message": "Internal JSON-RPC error."
-  },
-  "id": 1236,
-  "jsonrpc": "2.0"
+    "id": 1236,
+    "jsonrpc": "2.0",
+    "result": 
+    {
+        "assetId": 1,
+        "isOwned": 1,
+        "lockHeight": 2872,
+        "metadata": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth",
+        "ownerId": "1938e8656b6b1616dca74c6278b898dee51ec2e1c98507631a6c464aaeb9ff3e",
+        "refreshHeight": 3308,
+        "value": 200000000
+    }
 }
 ```
 Returns full asset info or error code.
@@ -943,17 +930,18 @@ Generates ID for a transaction.
 `-->`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 2,
-	"method":"generate_tx_id"
+    "jsonrpc":"2.0", 
+    "id": 2,
+    "method":"generate_tx_id"
 }
 ```
+
 `<--`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 2,
-	"result":"10c4b760c842433cb58339a0fafef3db"
+    "jsonrpc":"2.0", 
+    "id": 2,
+    "result":"10c4b760c842433cb58339a0fafef3db"
 }
 ```
 
@@ -963,28 +951,29 @@ Exports payment proof for given `txId`.
 `-->`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 4,
-	"method":"export_payment_proof", 
-	"params":
-	{
-		"txId" : "a13525181c0d45b0a4c5c1a697c8a7b8"
-	}
+    "jsonrpc":"2.0", 
+    "id": 4,
+    "method": "export_payment_proof", 
+    "params":
+    {
+        "txId" : "a13525181c0d45b0a4c5c1a697c8a7b8"
+    }
 }
 ```
 
 `<--`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 4,
-	"result": 
-        {
-            "payment_proof": "8009f28991ef543253c8b6a2caf15cf99e23fb9c2b4ca30dc463c8ceb354d7979e80ef7d4255dd5e885200648abe5826d8e0ba0157d3e8cf9c42dcc8258b036986e50400371789ee82afc25ee29c9c57bcb1018b725a3a94c0ceb1fa7984ea13de4982553e0d78d925a362982182a971e654857b8e407e7ad2e9cb72b2b8228812f8ec50435351000c94e2c85996e9527d9b0c90a1843205a7ec8f99fa534083e5f1d055d9f53894"
-        }
+    "jsonrpc":"2.0", 
+    "id": 4,
+    "result": 
+    {
+        "payment_proof": "8009f28991ef543253c8b6a2caf15cf99e23fb9c2b4ca30dc463c8ceb354d7979e80ef7d4255dd5e885200648abe5826d8e0ba0157d3e8cf9c42dcc8258b036986e50400371789ee82afc25ee29c9c57bcb1018b725a3a94c0ceb1fa7984ea13de4982553e0d78d925a362982182a971e654857b8e407e7ad2e9cb72b2b8228812f8ec50435351000c94e2c85996e9527d9b0c90a1843205a7ec8f99fa534083e5f1d055d9f53894"
+    }
+}
 ```
 
-`payment_proof` is a hex-encoded byte buffer which contains information about sender, receiver, amount and kernel, signed with receiver's private key. This info could be unpacked and verified using `verify_payment_proof` method by the third party. Receiver creates a payment proof in order give receiver an ability to proof that actual payment was made. Sender does not sign transaction if receiver does not provide him this evidence.
+* `payment_proof` is a hex-encoded byte buffer which contains information about sender, receiver, amount and kernel, signed with receiver's private key. This info could be unpacked and verified using (verify_payment_proof)[#verify_payment_proof] method by the third party. Receiver creates a payment proof in order give receiver an ability to proof that actual payment was made. Sender does not sign transaction if receiver does not provide him this evidence.
 
 ## verify_payment_proof
 Verifies the `payment_proof`.
