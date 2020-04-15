@@ -1,4 +1,3 @@
-
 # Beam wallet protocol API (BETA)
 
 Wallet API has the same structure as Node Stratum API protocol (JSON RPC 2.0 over TCP connection) and should have an online connection to the node. However, it can work over HTTP if you will use `--api_use_http=1` option, send POST requests to `http://x.x.x.x:port/api/wallet` in this case.
@@ -92,8 +91,8 @@ API will include the following methods:
 - [edit_address](#edit_address)
 - [tx_send](#tx_send)
 - [tx_status](#tx_status)
-- [tx_split](#tx_split)
 - [tx_list](#tx_list)
+- [tx_split](#tx_split)
 - [tx_cancel](#tx_cancel)
 - [tx_asset_issue](#tx_asset_issue)
 - [tx_asset_consume](#tx_asset_consume)
@@ -309,7 +308,7 @@ Returns transaction id or error code.
 
 ## tx_status
 
-Get status & extend information about a single transaction. Example below is given for a simple transaction. Different transaction types have different status records. Consult [tx_list](#tx_list) method description for details.
+Get status & extend information about a single transaction by transaction id. Example below is given for a simple transaction. Different transaction types have different status records. Consult [tx_list](#tx_list) method description for details.
  
 `-->`
 ```json
@@ -355,6 +354,120 @@ Get status & extend information about a single transaction. Example below is giv
 }
 ```
 
+## tx_list
+Get all the transactions with specified `status` or `height (means height when a transaction was registered in the chain, so it works with status Completed(3) only)`.
+
+To do a pagination use `count/skip` parameters:
+
+`count` - number of transactions to get, all the transactions will be returned by default.
+
+`skip` - number of transactions to skip, default is `0`.
+
+`-->`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 8,
+	"method":"tx_list",
+	"params":
+	{
+		"filter" : 
+		{
+			"status":4,
+			"height":1055,
+		},
+		"skip" : 0,
+		"count" : 10
+	}
+}
+```
+`<--`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 8,
+	"result":
+	[
+		{ 
+                        "asset_id": 0,
+			"txId" : "10c4b760c842433cb58339a0fafef3db",
+			"comment": "",
+			"fee": 0,
+			"kernel": "0000000000000000000000000000000000000000000000000000000000000000",
+			"receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
+			"sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
+			"status": 4,
+			"status_string" : "Failed",
+			"failure_reason" : "No inputs",
+			"value": 12342342,
+			"height" : 1055,
+			"confirmations" : 0,
+			"create_time" : 1551100217,
+			"income" : false,
+                        "token": "44pE7ySjZYjbLqwnTJANvr4BudMk1RdvWvaZnBvoCTwFnigfaTSza75bvw7x2GCa377Z4CSRRYZon44Ss9G9joSicNRAgts4u3pL6yV6jDQ6gAVJD9Scyr"
+		},
+		{   
+                        "asset_id": 0,
+			"txId" : "10c4b760c842433cb58339a0fafef3db",
+			"comment": "",
+			"fee": 0,
+			"kernel": "0000000000000000000000000000000000000000000000000000000000000000",
+			"receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
+			"sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
+			"status": 4,
+			"status_string" : "Failed",
+			"failure_reason" : "No inputs",
+			"value": 12342342,
+			"height" : 1055,
+			"confirmations" : 2,
+			"create_time" : 1551100217,
+			"income" : false,
+                        "tx_type": 0,
+                        "tx_type_string": "simple"
+		}
+	]
+}
+```
+`token` is retuned only in case when transaction was started with token
+
+### TX statuses description
+```
+Pending (0)     - initial state, a transaction is created, but not sent nowhere
+InProgress (1)  - "Waiting for Sender/Waiting for Receiver" - to indicate that sender or receiver should come online to initiate the transaction
+Canceled (2)    - "Cancelled" (by Sender, due to Rollback)
+Completed (3)   - a transaction is completed
+Failed (4)      - failed for some reason
+Registering (5) - a transaction is taken care by the blockchain, some miner needs to PoW and to add it to a block, the block should be added to the blockchain
+```
+
+`status_string` is a string representation of `status` parameter.
+
+`tx_type` is returned starting from v5.0
+
+### TX types description
+```
+simple (0) - simple transaction, send/receive BEAM or asset
+reserved (1) - currently not returned 
+asset issue (2) - issue new asset units
+asset consume (3) - consume asset units
+reserved (4) - currently not returned 
+reserved (5) - currently not returned 
+asset info (6) - asset info transaction, receive full asset information from blockchain
+```
+
+`tx_type_string` is a string representation of tx_type parameter. Returned starting from v5.0.
+
+`height` and `confirmations` will be absent if a transaction isn't in chain.
+
+`asset_id` is always returned starting from v5.0. For BEAM transactions it is always 0, for transactions that involve assets (including send/receive) it is an asset id. Can be 0 for asset info transaction if transaction was started with asset_meta and asset has been not found.
+
+`asset_meta` is an asset metadata string. Returned starting from v5.0. Always present for asset issue & consume transactions. Can be empty for asset info transaction if it was started with asset_id and asset was not found.
+
+`kernel` is not returned for asset info transactions. These transactions do not have any kernel and only query node for information.
+
+N.B. tx_list does not return swap, asset register, asset unregister transactions. Transactions are sorted by height in a descending order.
+
+
 ## tx_split
 Creates a specific set of outputs with given set of values and session.
 
@@ -393,98 +506,7 @@ Let's say you need to do a payout to a 1000 people, each with different amount. 
 
 `txId` you can provide your own transaction ID.
 
-`asset_id` asset id to split. Omit or 0 to use BEAM coins. Present starting from v5.0 and can be used only after Fork 2. Asset coins can be split only by `asset_id`. It is not allowed to use `asset_meta` to split asset coins.
-
-## wallet_status
-Get current wallet status `height/hash/available/...`
-
-`-->`
-```json
-{
-	"jsonrpc":"2.0", 
-	"id": 6,
-	"method":"wallet_status"
-}
-```
-
-`<--`
-```json
-{
-	"jsonrpc":"2.0", 
-	"id": 6,
-	"result":
-	{
-	    "current_height" : 1055,
-	    "current_state_hash" : "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
-	    "prev_state_hash" : "bd39333a66a8b7cb3804b5978d42312c841dbfa03a1c31fc2f0627eeed6e43f2",
-	    "available": 100500,
-	    "receiving": 123,
-	    "sending": 0,
-	    "maturing": 50,
-	    "locked": 30,
-	    "difficulty": 2.93914,
-	}
-}
-```
-`available` - a sum of available UTXOs you can spend  
-`sending/receiving` - a sum of UTXOs currently sending/receiving  
-`maturing` - a sum of UTXOs currently maturing  
-`locked` - not currently using, ignore it  
-`difficulty` - the latest blockchain PoW difficulty
-
-Starting from v5.0 assets support added. This significantly changes API response. By default even in v5.0 response has the old format described above. To get extended wallet status specify params.assets = true in request.
-
-`-->`
-```json
-{
-	"jsonrpc":"2.0", 
-	"id": 6,
-	"method":"wallet_status",
-        "params": {
-              "assets" : true
-        }
-}
-```
-
-`<--`
-```json
-{
-  "id": 1236,
-  "jsonrpc": "2.0",
-  "result": {
-    "current_height": 112,
-    "current_state_hash": "b9e8b868de60f28e553a1499a569f481991e4cff9fe2191d09d71a03c7708296",
-    "difficulty": 378.36236572265625,
-    "prev_state_hash": "3f84da0b0390deaca908603b6061867def987575a1af9311248ffb01503a0f02",
-    "totals": [
-      {
-        "asset_id": 0,
-        "available": 432000000000,
-        "maturing": 0,
-        "receiving": 0,
-        "sending": 0
-      },
-      {
-        "asset_id": 1,
-        "available": 400000000,
-        "maturing": 0,
-        "receiving": 0,
-        "sending": 0
-      },
-      {
-        "asset_id": 2,
-        "available": 0,
-        "maturing": 0,
-        "receiving": 0,
-        "sending": 0
-      }
-    ]
-  }
-}
-```
-
-`totals` - array of totals per asset. `asset_id` denotes asset type. For BEAM `asset_id` is always 0.
-
+`asset_id` asset id to split. Omit or set to 0 to use BEAM coins. Present starting from v5.0 and can be used only after Fork 2. Asset coins can be split only by `asset_id`. It is not allowed to use `asset_meta` to split asset coins.
 
 ## get_utxo
 Get list of all unlocked UTXOs.
@@ -631,119 +653,6 @@ Read asset info from local database.
 }
 ```
 Returns full asset info or error code.
-
-## tx_list
-Get all the transactions with specified `status` or `height (means height when a transaction was registered in the chain, so it works with status Completed(3) only)`.
-
-To do a pagination use `count/skip` parameters:
-
-`count` - number of transactions to get, all the transactions will be returned by default.
-
-`skip` - number of transactions to skip, default is `0`.
-
-`-->`
-```json
-{
-	"jsonrpc":"2.0", 
-	"id": 8,
-	"method":"tx_list",
-	"params":
-	{
-		"filter" : 
-		{
-			"status":4,
-			"height":1055,
-		},
-		"skip" : 0,
-		"count" : 10
-	}
-}
-```
-`<--`
-```json
-{
-	"jsonrpc":"2.0", 
-	"id": 8,
-	"result":
-	[
-		{ 
-                        "asset_id": 0,
-			"txId" : "10c4b760c842433cb58339a0fafef3db",
-			"comment": "",
-			"fee": 0,
-			"kernel": "0000000000000000000000000000000000000000000000000000000000000000",
-			"receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
-			"sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
-			"status": 4,
-			"status_string" : "Failed",
-			"failure_reason" : "No inputs",
-			"value": 12342342,
-			"height" : 1055,
-			"confirmations" : 0,
-			"create_time" : 1551100217,
-			"income" : false,
-                        "token": "44pE7ySjZYjbLqwnTJANvr4BudMk1RdvWvaZnBvoCTwFnigfaTSza75bvw7x2GCa377Z4CSRRYZon44Ss9G9joSicNRAgts4u3pL6yV6jDQ6gAVJD9Scyr"
-		},
-		{   
-                        "asset_id": 0,
-			"txId" : "10c4b760c842433cb58339a0fafef3db",
-			"comment": "",
-			"fee": 0,
-			"kernel": "0000000000000000000000000000000000000000000000000000000000000000",
-			"receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
-			"sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
-			"status": 4,
-			"status_string" : "Failed",
-			"failure_reason" : "No inputs",
-			"value": 12342342,
-			"height" : 1055,
-			"confirmations" : 2,
-			"create_time" : 1551100217,
-			"income" : false,
-                        "tx_type": 0,
-                        "tx_type_string": "simple"
-		}
-	]
-}
-```
-`token` is retuned only in case when transaction was started with token
-
-### TX statuses description
-```
-Pending (0)     - initial state, a transaction is created, but not sent nowhere
-InProgress (1)  - "Waiting for Sender/Waiting for Receiver" - to indicate that sender or receiver should come online to initiate the transaction
-Canceled (2)    - "Cancelled" (by Sender, due to Rollback)
-Completed (3)   - a transaction is completed
-Failed (4)      - failed for some reason
-Registering (5) - a transaction is taken care by the blockchain, some miner needs to PoW and to add it to a block, the block should be added to the blockchain
-```
-
-`status_string` is a string representation of `status` parameter.
-
-`tx_type` is returned starting from v5.0
-
-### TX types description
-```
-simple (0) - simple transaction, send/receive BEAM or asset
-reserved (1) - currently not returned 
-asset issue (2) - issue new asset units
-asset consume (3) - consume asset units
-reserved (4) - currently not returned 
-reserved (5) - currently not returned 
-asset info (6) - asset info transaction, receive full asset information from blockchain
-```
-
-`tx_type_string` is a string representation of tx_type parameter. Returned starting from v5.0.
-
-`height` and `confirmations` will be absent if a transaction isn't in chain.
-
-`asset_id` is always returned starting from v5.0. For BEAM transactions it is always 0, for transactions that involve assets (including send/receive) it is an asset id. Can be 0 for asset info transaction if transaction was started with asset_meta and asset has been not found.
-
-`asset_meta` is an asset metadata string. Returned starting from v5.0. Always present for asset issue & consume transactions. Can be empty for asset info transaction if it was started with asset_id and asset was not found.
-
-`kernel` is not returned for asset info transactions. These transactions do not have any kernel and only query node for information.
-
-N.B. tx_list does not return swap, asset register, asset unregister transactions. Transactions are sorted by height in a descending order.
 
 ## tx_cancel
 Cancels running transaction, return `true` if successfully canceled or error with the reason.
@@ -965,6 +874,96 @@ Exports payment proof for given `txId`.
 ```
 
 `payment_proof` is a hex-encoded byte buffer which contains information about sender, receiver, amount and kernel, signed with receiver's private key. This info could be unpacked and verified using `verify_payment_proof` method by the third party. Receiver creates a payment proof in order give receiver an ability to proof that actual payment was made. Sender does not sign transaction if receiver does not provide him this evidence.
+
+## wallet_status
+Get current wallet status.
+
+`-->`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 6,
+	"method":"wallet_status"
+}
+```
+
+`<--`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 6,
+	"result":
+	{
+	    "current_height" : 1055,
+	    "current_state_hash" : "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
+	    "prev_state_hash" : "bd39333a66a8b7cb3804b5978d42312c841dbfa03a1c31fc2f0627eeed6e43f2",
+	    "available": 100500,
+	    "receiving": 123,
+	    "sending": 0,
+	    "maturing": 50,
+	    "locked": 30,
+	    "difficulty": 2.93914,
+	}
+}
+```
+`available` - a sum of available UTXOs you can spend  
+`sending/receiving` - a sum of UTXOs currently sending/receiving  
+`maturing` - a sum of UTXOs currently maturing  
+`locked` - not currently using, ignore it  
+`difficulty` - the latest blockchain PoW difficulty
+
+Starting from v5.0 assets support has been added. This significantly changes API response. By default even in v5.0 response has the old format described above. To get extended wallet status specify params.assets = true in request.
+
+`-->`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 6,
+	"method":"wallet_status",
+        "params": {
+              "assets" : true
+        }
+}
+```
+
+`<--`
+```json
+{
+  "id": 1236,
+  "jsonrpc": "2.0",
+  "result": {
+    "current_height": 112,
+    "current_state_hash": "b9e8b868de60f28e553a1499a569f481991e4cff9fe2191d09d71a03c7708296",
+    "difficulty": 378.36236572265625,
+    "prev_state_hash": "3f84da0b0390deaca908603b6061867def987575a1af9311248ffb01503a0f02",
+    "totals": [
+      {
+        "asset_id": 0,
+        "available": 432000000000,
+        "maturing": 0,
+        "receiving": 0,
+        "sending": 0
+      },
+      {
+        "asset_id": 1,
+        "available": 400000000,
+        "maturing": 0,
+        "receiving": 0,
+        "sending": 0
+      },
+      {
+        "asset_id": 2,
+        "available": 0,
+        "maturing": 0,
+        "receiving": 0,
+        "sending": 0
+      }
+    ]
+  }
+}
+```
+
+`totals` is an array of totals per asset. `asset_id` denotes asset type. For BEAM `asset_id` is always 0.
 
 ## verify_payment_proof
 Verifies the `payment_proof`.
