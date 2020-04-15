@@ -830,6 +830,8 @@ Get list of all unlocked UTXOs.
 }
 ```
 
+* `asset_id` asset id if coin belongs to an asset and 0 for BEAM coins.
+
 By default method returns only BEAM coins. To get asset coins use 
 
 * `assets` bool, false by default. If true all BEAM & assets coins are returned. Present starting from v5.0. 
@@ -875,8 +877,7 @@ By default method returns only BEAM coins. To get asset coins use
 ```
 
 * `type` can be `fees`, `mine`, `norm`, `chng`
-* `status` can be `unavailable (0)`, `available (1)`, `maturing (2)`, `outgoing (3)`, `incoming (4)`, `spent (6)`, `consumed (7)`. `consumed` status is returned only for asset coins starting from v5.0. It means that the coin has been burned (consumed).
-* `asset_id` asset id of the coin if coin belongs to and asset and 0 for BEAM coins. 
+* `status` can be `unavailable (0)`, `available (1)`, `maturing (2)`, `outgoing (3)`, `incoming (4)`, `spent (6)`, `consumed (7)`. `consumed` status is returned only for asset coins starting from v5.0. It means that the coin has been burned (consumed). 
 
 ## get_asset_info
 
