@@ -78,6 +78,12 @@ Here is an example to get current *wallet status*.
 curl -d '{"jsonrpc":"2.0","id":1,"method":"wallet_status"}' -H "Content-Type: application/json" -X POST http://x.x.x.x:port/api/wallet
 ```
 
+## Assets Support
+
+v5.0 API implements confidential assets support. To ensure backward compatibility by default we do not return asset coins and asset transactions. You should enable assets support via corresponding request parameter (`"assets": true`) or by providing non-zero `asset_id`. In some cases enabling assets support would significantly change method's response. If you do not enable assets support your old code should be able to use new v5.0 API without any changes.
+
+However in most responses additional `asset_id` field is returned by default even if assets support is not enabled in the request. It is always 0 for BEAM and can be safely ignored.
+
 ## API
 
 API has the following methods:
