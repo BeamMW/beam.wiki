@@ -1,10 +1,10 @@
 # Beam wallet protocol API (BETA)
 
-Wallet API has the same structure as Node Stratum API protocol (JSON RPC 2.0 over TCP connection) and should have an online connection to the node. However, it can work over HTTP if you will use `--api_use_http=1` option, send POST requests to `http://x.x.x.x:port/api/wallet` in this case.
+Wallet API has the same structure as Node Stratum API protocol (JSON RPC 2.0 over TCP connection) and should have an online connection to node. However it can work over HTTP if using `--api_use_http=1` option, send POST requests to `http://x.x.x.x:port/api/wallet` in this case.
 
 ## How to use
 
-Find `wallet-api` binary in the `wallet` subdirectory, place it near your `wallet.db` file and run with the following arguments:
+Place `wallet-api` binary located in the `wallet` folder near your `wallet.db` file and run with the following arguments:
 
 ```
 Wallet API general options:
@@ -28,10 +28,10 @@ TLS protocol options:
   --tls_reject_unauthorized (=true) server will reject any connection which is not authorized with the list of supplied CAs
 ```
 
-`./wallet-api --node_addr=172.104.249.212:8101 --pass=123` for example.
+For example `./wallet-api --node_addr=172.104.249.212:8101 --pass=123` 
 
 ### Demo code
-Here is a code on NodeJS to get all the UTXOs, for example:
+Here is an example NodeJS code to get all the UTXOs:
 
 ```js
 var net = require('net');
@@ -70,9 +70,7 @@ client.on('close', function() {
 ```
 
 ### Curl POST example
-If you use JSONRPC over HTTP you can do POST requests using CURL. 
-
-You will need to specify 'use_http=1' in wallet-api.cfg to enable HTTP mode
+If you use JSONRPC over HTTP you can perform POST requests using CURL. Specify 'use_http=1' in wallet-api.cfg to enable HTTP mode.
 
 Here is an example to get current *wallet status*.
 
@@ -82,7 +80,7 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"wallet_status"}' -H "Content-Type: ap
 
 ## API
 
-API will include the following methods:
+API has the following methods:
 
 - [create_address](#create_address)
 - [validate_address](#validate_address)
@@ -111,18 +109,18 @@ Creates a new receiver address with given comment and expiration (`expired/never
 `-->`
 ```json
 {
-	"jsonrpc" : "2.0", 
-	"id" : 1,
-	"method" : "create_address", 
-	"params" :
-	{
-		"expiration" : "24h",
-		"comment" : "John Smith"
-	}
+    "jsonrpc" : "2.0", 
+    "id" : 1,
+    "method" : "create_address", 
+    "params" :
+    {
+        "expiration" : "24h",
+        "comment" : "John Smith"
+    }
 }
 ```
 
-`expiration` and `comment` can be omitted.
+`expiration` and `comment` are optional. By default address expires in 24 hours.
 
 
 `<--`
