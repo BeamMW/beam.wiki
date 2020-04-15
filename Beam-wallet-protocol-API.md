@@ -278,17 +278,19 @@ Sends transactions with a specific value to a given address.
 	}
 }
 ```
-`value` and `fee` are in Groth
+`value` - how much BEAM (or asset) to send in groth (or asset groth).
 
-`from` address can be omitted, new own address will be generated and registered in this case.
+`fee` - always in BEAM groth. Can be omitted, default fee would be used in this case which is 100 groth at the moment.
 
-`address` receiver's SBBS address or token.
+`from` - own address. Can be omitted, new own address will be generated and registered in this case.
 
-`fee` and `comment` can be omitted.
+`address` - receiver's SBBS address or token.
 
-`txId` you can provide your own transaction ID.
+`comment` - transaction comment, optional. 
 
-`asset_id` asset id to send. Omit or 0 for BEAM transaction. Present starting from v5.0 and can be used only after Fork 2. Assets can be sent only by `asset_id`. It is not allowed to use `asset_meta` to send assets.
+`txId` - you can provide your own transaction ID.
+
+`asset_id` - asset id to send. Present starting from v5.0 and can be used only after Fork 2. Omit or set to 0 for BEAM transaction. Assets can be sent only by `asset_id`. It is not allowed to use `asset_meta` to send assets.
 
 You can also preselect specific UTXOs for a transaction by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
 
