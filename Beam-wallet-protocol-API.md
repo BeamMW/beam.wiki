@@ -260,7 +260,7 @@ Edit specific address. You can change the `comment` and/or `expiration` to `expi
 ```
 
 ## tx_send
-Send BEAM (or asset) to a given address.
+Send BEAM or asset to a given address.
 
 `-->`
 ```json
@@ -279,11 +279,11 @@ Send BEAM (or asset) to a given address.
     }
 }
 ```
-`value` how much BEAM (or asset) to send in groth (or asset groth).
+`value` how much BEAM or asset to send in groth or asset groth.
 
-`fee` is always in BEAM groth. Can be omitted, default fee would be used in this case which is 100 groth at the moment.
+`fee` is always in BEAM groth, optional. If omitted default fee would be used in this case which is 100 groth at the moment.
 
-`from` is own address. Can be omitted, new own address will be generated and registered in this case.
+`from` is own address, optional. If omitted new own address will be generated and registered in this case.
 
 `address` is receiver's SBBS address or token. Token is an extension of SBBS address. It is a _base58_ encoded byte buffer which contains serialized parameters of a transaction. At least it contains SBBS `address` and `identity`.
 
@@ -291,9 +291,9 @@ Send BEAM (or asset) to a given address.
 
 `txId` you can provide your own transaction ID.
 
-`asset_id` asset id to send. Present starting from v5.0 and can be used only after Fork 2. Omit or set to 0 for BEAM transaction. Assets can be sent only by `asset_id`. It is not allowed to use `asset_meta` to send assets.
+`asset_id` asset id to send. Present starting from v5.0 and can be used only after Fork 2. Omit or set to 0 for BEAM transaction. 
 
-You can also preselect specific UTXOs for a transaction by adding `coins` array parameter like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
+You can also preselect specific UTXOs for a transaction and fee by adding `coins` array parameter like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`. In case of asset transaction you can specify both asset coins (to send) and non-asset coins (to pay fee) in this array.
 
 `<--`
 ```json
