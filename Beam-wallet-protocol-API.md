@@ -594,7 +594,8 @@ Get transactions list.
             "height":1055,
         },
         "skip" : 0,
-        "count" : 10
+        "count" : 10,
+        "assets": true
     }
 }
 ```
@@ -602,6 +603,13 @@ Get transactions list.
 * `filter.height` optional, filter transactions by height. For simple, asset issue and asset consume transactions denotes height when transaction was registered in the chain. For asset asset info transaction means height at which asset confirmation was received. Works only for transactions with status Completed(3). 
 * `count` optional, number of transactions to get. By default all transactions are returned.
 * `skip` number of transactions to skip, 0 by default.
+
+By default method returns only simple BEAM transactions. To get asset transactions use
+
+* `assets` bool, false by default. If true all BEAM & assets transactions (simple, asset issue, asset consume, asset info) are returned. Present starting from v5.0.
+* `filter.asset_id` return only asset transactions with given asset id. Present starting from v5.0.
+
+If `assets` is set to false and `filter.asset_id` is non-zero `assets` param overrides `filter.asset_id` and no transactions returned. Please note also that asset_id might be 0 for failed asset_info transactions. 
 
 `<--`
 ```json
