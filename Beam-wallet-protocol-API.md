@@ -284,7 +284,7 @@ Sends transactions with a specific value to a given address.
 
 `from` - own address. Can be omitted, new own address will be generated and registered in this case.
 
-`address` - receiver's SBBS address or token.
+`address` - receiver's SBBS address or token. Token is an extension of SBBS address. It is a _base58_ encoded byte buffer which contains serialized parameters of a transaction. At least it contains SBBS `address` and `identity`.
 
 `comment` - transaction comment, optional. 
 
@@ -306,9 +306,6 @@ You can also preselect specific UTXOs for a transaction by adding `coins` array 
 }
 ```
 Returns transaction id or error code.
-
-### Token
-Token is an extension of SBBS address. It is a _base58_ encoded byte buffer which contains serialized parameters of a transaction. At least it contains SBBS `address` and `identity`.  
 
 ## tx_status
 Checks status of existing transaction. Status can be `Pending(0)`, `InProgress(1)`, `Cancelled(2)`, `Completed(3)`, `Failed(4)`, `Registering(5)`. More info here [TX statuses description](#tx-statuses-description).
@@ -355,9 +352,16 @@ Checks status of existing transaction. Status can be `Pending(0)`, `InProgress(1
 }
 ```
 `height` and `confirmations` will be absent if transaction isn't in chain.
+
 `sender_identity` and `receiver_identity` are present iff both participants provided them.
-`token` returned iff given transaction was started using token.
-`asset_id` asset id. Present from v5.0. For BEAM transactions is always 0.
+
+`token` returned if given transaction was started using token.
+
+`asset_id` is present from v5.0. For BEAM transactions is always 0.
+
+`asset_meta` is an asset metadata string. Present from v5.0.
+
+`tx_type` & `tx_type_string` are present from v5.0.
 
 Consult [tx_list](#tx_list) method description for details on `asset_id`, `asset_meta`, `tx_type` & `tx_type_string` values.
 
