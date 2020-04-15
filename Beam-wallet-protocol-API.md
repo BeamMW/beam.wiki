@@ -281,7 +281,7 @@ Send BEAM or asset to a given address.
 ```
 `value` how much BEAM or asset to send in groth or asset groth.
 
-`fee` is always in BEAM groth, optional. If omitted default fee would be used in this case which is 100 groth at the moment.
+`fee` is always in BEAM groth, optional. If omitted default fee would be used which is 100 BEAM groth at the moment.
 
 `from` is own address, optional. If omitted new own address will be generated and registered in this case.
 
@@ -293,7 +293,11 @@ Send BEAM or asset to a given address.
 
 `asset_id` asset id to send. Present starting from v5.0 and can be used only after Fork 2. Omit or set to 0 for BEAM transaction. 
 
-You can also preselect specific UTXOs for a transaction and fee by adding `coins` array parameter like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`. In case of asset transaction you can specify both asset coins (to send) and non-asset coins (to pay fee) in this array.
+You can preselect specific UTXOs for a transaction and fee via optional `coins` array paramete 
+```json
+"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`. 
+```
+In case of asset transaction you can specify both asset coins (to send) and non-asset coins (to pay fee) in this array.
 
 `<--`
 ```json
