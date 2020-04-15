@@ -204,7 +204,7 @@ Get all the addresses in the wallet. Use `own=true` to get only own addresses
 ```
 
 * `ownIDBase64` index used to generate given address
-* `identity` identity linked to given address.
+* `identity` identity linked to the given address.
 
 ### Identity
 Starting from version 4.2 we introduce an additional entity in order to make transfer more reliable. It is called `identity`. The main goal of `identity` is to proof and ensure that transaction performs between claimed participants also it could be done using untrusted 3rd parties. The main scenario is _hardware wallet_ when host machine could be compromised, since it has ability to generate SBBS addresses, it can sign payment proof or accept transaction without need to ask hardware wallet about any secret, but if we give our identity to the other side (in addition to SBBS address), and this identity can be generated using hardware wallet only, then only hardware wallet can sign or approve transaction.
@@ -279,19 +279,13 @@ Send BEAM or asset to a given address.
     }
 }
 ```
-`value` how much BEAM or asset to send in groth or asset groth.
-
-`fee` is always in BEAM groth, optional. If omitted default fee would be used which is 100 BEAM groth at the moment.
-
-`from` is own address, optional. If omitted new own address will be generated and registered in this case.
-
-`address` is receiver's SBBS address or token. Token is an extension of SBBS address. It is a _base58_ encoded byte buffer which contains serialized parameters of a transaction. At least it contains SBBS `address` and `identity`.
-
-`comment` transaction comment, optional. 
-
-`txId` you can provide your own transaction ID.
-
-`asset_id` asset id to send. Present starting from v5.0 and can be used only after Fork 2. Omit or set to 0 for BEAM transaction. 
+* `value` how much BEAM or asset to send in groth or asset groth.
+* `fee` is always in BEAM groth, optional. If omitted default fee would be used which is 100 BEAM groth at the moment.
+* `from` is own address, optional. If omitted new own address will be generated and registered in this case.
+* `address` is receiver's SBBS address or token. Token is an extension of SBBS address. It is a _base58_ encoded byte buffer which contains serialized parameters of a transaction. At least it contains SBBS `address` and `identity`.
+* `comment` transaction comment, optional. 
+* `txId` you can provide your own transaction ID.
+* `asset_id` asset id to send. Present starting from v5.0 and can be used only after Fork 2. Omit or set to 0 for BEAM transaction. 
 
 You can preselect specific UTXOs for a transaction and fee via optional `coins` array parameter like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`. In case of asset transaction you can specify both asset coins (to send) and non-asset coins (to pay fee) in this array.
 
