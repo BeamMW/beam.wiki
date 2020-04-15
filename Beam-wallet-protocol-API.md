@@ -485,7 +485,7 @@ Starting from v5.0 assets support added. This significantly changes API response
 }
 ```
 
-`totals` - array of totals per asset. asset_id denotes asset type. For BEAM asset_id is always 0.
+`totals` - array of totals per asset. `asset_id` denotes asset type. For BEAM `asset_id` is always 0.
 
 
 ## get_utxo
