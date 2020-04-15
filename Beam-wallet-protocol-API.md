@@ -434,6 +434,60 @@ Get current wallet status `height/hash/available/...`
 `locked` - not currently using, ignore it  
 `difficulty` - the latest blockchain PoW difficulty
 
+Starting from v5.0 assets support added. This significantly changes API response. By default even in v5.0 response has the old format described above. To get extended wallet status specify params.assets = true in request.
+
+`-->`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 6,
+	"method":"wallet_status",
+        "params": {
+              "assets" : true
+        }
+}
+```
+
+`<--`
+```json
+{
+  "id": 1236,
+  "jsonrpc": "2.0",
+  "result": {
+    "current_height": 112,
+    "current_state_hash": "b9e8b868de60f28e553a1499a569f481991e4cff9fe2191d09d71a03c7708296",
+    "difficulty": 378.36236572265625,
+    "prev_state_hash": "3f84da0b0390deaca908603b6061867def987575a1af9311248ffb01503a0f02",
+    "totals": [
+      {
+        "asset_id": 0,
+        "available": 432000000000,
+        "maturing": 0,
+        "receiving": 0,
+        "sending": 0
+      },
+      {
+        "asset_id": 1,
+        "available": 400000000,
+        "maturing": 0,
+        "receiving": 0,
+        "sending": 0
+      },
+      {
+        "asset_id": 2,
+        "available": 0,
+        "maturing": 0,
+        "receiving": 0,
+        "sending": 0
+      }
+    ]
+  }
+}
+```
+
+`totals` - array of totals per asset. asset_id denotes asset type. For BEAM asset_id is always 0.
+
+
 ## get_utxo
 Get list of all unlocked UTXOs.
 
