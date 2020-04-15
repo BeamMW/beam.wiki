@@ -308,8 +308,9 @@ You can also preselect specific UTXOs for a transaction by adding `coins` array 
 Returns transaction id or error code.
 
 ## tx_status
-Checks status of existing transaction. Status can be `Pending(0)`, `InProgress(1)`, `Cancelled(2)`, `Completed(3)`, `Failed(4)`, `Registering(5)`. More info here [TX statuses description](#tx-statuses-description).
 
+Get status & extend information about a single transaction. Example below is given for a simple transaction. Different transaction types have different status records. Consult [tx_list](#tx_list) method description for details.
+ 
 `-->`
 ```json
 {
@@ -353,19 +354,6 @@ Checks status of existing transaction. Status can be `Pending(0)`, `InProgress(1
 	} 
 }
 ```
-`height` and `confirmations` will be absent if transaction isn't in chain.
-
-`sender_identity` and `receiver_identity` are present iff both participants provided them.
-
-`token` returned if given transaction was started using token.
-
-`asset_id` is present from v5.0. For BEAM transactions is always 0.
-
-`asset_meta` is an asset metadata string. Present from v5.0.
-
-`tx_type` & `tx_type_string` are present from v5.0.
-
-Consult [tx_list](#tx_list) method description for details on `asset_id`, `asset_meta`, `tx_type` & `tx_type_string` values.
 
 ## tx_split
 Creates a specific set of outputs with given set of values and session.
