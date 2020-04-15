@@ -126,7 +126,7 @@ Creates a new receiver address with given comment and expiration.
 }
 ```
 
-* `expiration` optional, can be `expired/never/24h`. By default address expires in 24 hours.
+* `expiration` can be `expired/never/24h`. Optional, by default address expires in 24 hours.
 * `comment` any string, optional.
 
 `<--`
