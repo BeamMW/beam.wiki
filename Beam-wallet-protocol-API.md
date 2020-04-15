@@ -126,76 +126,74 @@ Creates a new receiver address with given comment and expiration (`expired/never
 `<--`
 ```json
 {
-	"jsonrpc" : "2.0", 
-	"id" : 1,
-	"result" : "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67"
+    "jsonrpc" : "2.0", 
+    "id" : 1,
+    "result" : "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67"
 }
 ```
 
 ## validate_address
-Just base check, validates if the address isn't garbage and belongs our elliptic curve. Also returns `is_mine == true` if address is found in the wallet DB.
+
+Just a simple check, validates if the address isn't garbage and belongs to our elliptic curve. Also returns `is_mine == true` if address is found in the local wallet DB.
 
 `-->`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 1,
-	"method":"validate_address", 
-	"params":
-	{
-		"address" : "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67"
-	}
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "method":"validate_address", 
+    "params":
+    {
+        "address" : "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67"
+    }
 }
 ```
 
 `<--`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 1,
-	"result" : 
-	{
-		"is_valid" : true,
-		"is_mine" : false,
-	}
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "result" : 
+    {
+        "is_valid" : true,
+        "is_mine" : false,
+    }
 }
 ```
 
 ## addr_list
-Get all the addresses in the wallet. Use `own=true` to get all the own addresses
+Get all the addresses in the wallet. Use `own=true` to get only own addresses
 
 `-->`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 8,
-	"method":"addr_list",
-	"params":
-	{
-		"own" : true
-	}
+    "jsonrpc":"2.0", 
+    "id": 8,
+    "method":"addr_list",
+    "params":
+    {
+        "own" : true
+    }
 }
 ```
 `<--`
 ```json
 {
-	"id": 8,
-	"jsonrpc": "2.0",
-	"result":
-	[
-		{
-			"address":
-			"29510b33fac0cb20695fd3b836d835451e600c4224d8fb335dc1a68271deb9b6b5b",
-			"category": "",
-			"create_time": 1553174321,
-			"duration": 1520,
-			"expired": true,
-			"comment": "",
-			"own": true,
-                        "ownIDBase64": "MjM=",
-                        "identity": "2d8738b0424ad50631e902fab655e7e1795fbb8d92d47c4c8df7336870fcadf5"
-		}
-	] 
+    "id": 8,
+    "jsonrpc": "2.0",
+    "result":
+    [{
+        "address": "29510b33fac0cb20695fd3b836d835451e600c4224d8fb335dc1a68271deb9b6b5b",
+        "category": "",
+        "create_time": 1553174321,
+        "duration": 1520,
+        "expired": true,
+        "comment": "",
+        "own": true,
+        "ownIDBase64": "MjM=",
+        "identity": "2d8738b0424ad50631e902fab655e7e1795fbb8d92d47c4c8df7336870fcadf5"
+    }] 
 }
 ```
 `ownIDBase64` index used to generate given address
@@ -211,95 +209,95 @@ Delete specific address from the wallet.
 `-->`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 8,
-	"method":"delete_address",
-	"params":
-	{
-		"address" : "29510b33fac0cb20695fd3b836d835451e600c4224d8fb335dc1a68271deb9b6b5b"
-	}
+    "jsonrpc":"2.0", 
+    "id": 8,
+    "method":"delete_address",
+    "params":
+    {
+        "address" : "29510b33fac0cb20695fd3b836d835451e600c4224d8fb335dc1a68271deb9b6b5b"
+    }
 }
 ```
 `<--`
 ```json
 {
-	"id": 8,
-	"jsonrpc": "2.0",
-	"result": "done"
+    "id": 8,
+    "jsonrpc": "2.0",
+    "result": "done"
 }
 ```
 
 ## edit_address
-Edit specific address in the wallet, you can change the `comment` or expiration to `expired/never/24h` or do both things at the same time.
+Edit specific address. You can change the `comment` or `expiration` to `expired/never/24h`.
 
 `-->`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 8,
-	"method":"edit_address",
-	"params":
-	{
-		"address" : "29510b33fac0cb20695fd3b836d835451e600c4224d8fb335dc1a68271deb9b6b5b",
-		"comment" : "John Smith",
-		"expiration" : "expired"
-	}
+    "jsonrpc":"2.0", 
+    "id": 8,
+    "method":"edit_address",
+    "params":
+    {
+        "address" : "29510b33fac0cb20695fd3b836d835451e600c4224d8fb335dc1a68271deb9b6b5b",
+        "comment" : "John Smith",
+        "expiration" : "expired"
+    }
 }
 ```
 `<--`
 ```json
 {
-	"id": 8,
-	"jsonrpc": "2.0",
-	"result": "done"
+    "id": 8,
+    "jsonrpc": "2.0",
+    "result": "done"
 }
 ```
 
 ## tx_send
-Sends transactions with a specific value to a given address.
+Send BEAM (or asset) to a given address.
 
 `-->`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 2,
-	"method":"tx_send", 
-	"params":
-	{
-		"value" : 12342342,
-		"fee" : 2,
-		"from" : "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
-		"address" : "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
-		"comment" : "thank you!",
-                "asset_id" : 1
-	}
+    "jsonrpc":"2.0", 
+    "id": 2,
+    "method":"tx_send", 
+    "params":
+    {
+        "value": 12342342,
+        "fee": 2,
+        "from": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
+        "address": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
+        "comment": "thank you!",
+        "asset_id": 1
+    }
 }
 ```
-`value` - how much BEAM (or asset) to send in groth (or asset groth).
+`value` how much BEAM (or asset) to send in groth (or asset groth).
 
-`fee` - always in BEAM groth. Can be omitted, default fee would be used in this case which is 100 groth at the moment.
+`fee` is always in BEAM groth. Can be omitted, default fee would be used in this case which is 100 groth at the moment.
 
-`from` - own address. Can be omitted, new own address will be generated and registered in this case.
+`from` is own address. Can be omitted, new own address will be generated and registered in this case.
 
-`address` - receiver's SBBS address or token. Token is an extension of SBBS address. It is a _base58_ encoded byte buffer which contains serialized parameters of a transaction. At least it contains SBBS `address` and `identity`.
+`address` is receiver's SBBS address or token. Token is an extension of SBBS address. It is a _base58_ encoded byte buffer which contains serialized parameters of a transaction. At least it contains SBBS `address` and `identity`.
 
-`comment` - transaction comment, optional. 
+`comment` transaction comment, optional. 
 
-`txId` - you can provide your own transaction ID.
+`txId` you can provide your own transaction ID.
 
-`asset_id` - asset id to send. Present starting from v5.0 and can be used only after Fork 2. Omit or set to 0 for BEAM transaction. Assets can be sent only by `asset_id`. It is not allowed to use `asset_meta` to send assets.
+`asset_id` asset id to send. Present starting from v5.0 and can be used only after Fork 2. Omit or set to 0 for BEAM transaction. Assets can be sent only by `asset_id`. It is not allowed to use `asset_meta` to send assets.
 
-You can also preselect specific UTXOs for a transaction by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
+You can also preselect specific UTXOs for a transaction by adding `coins` array parameter like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
 
 `<--`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 2,
-	"result":
-	{
-		"txId" : "10c4b760c842433cb58339a0fafef3db"
-	}
+    "jsonrpc":"2.0", 
+    "id": 2,
+    "result":
+    {
+        "txId" : "10c4b760c842433cb58339a0fafef3db"
+    }
 }
 ```
 Returns transaction id or error code.
@@ -314,164 +312,179 @@ Let's say you need to do a payout to a 1000 people, each with different amount. 
 `-->`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 5,
-	"method":"tx_split", 
-	"params":
-	{
-		"coins" : [11, 12, 13, 50000000],
-		"fee" : 100,
-                "asset_id": 1
-	}
+    "jsonrpc":"2.0", 
+    "id": 5,
+    "method":"tx_split", 
+    "params":
+    {
+        "coins" : [11, 12, 13, 50000000],
+        "fee" : 100,
+        "asset_id": 1
+    }
 }
 ```
 
 `<--`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 5,
-	"result":
-	{
-		"txId" : "10c4b760c842433cb58339a0fafef3db"
-	}
+    "jsonrpc":"2.0", 
+    "id": 5,
+    "result":
+    {
+        "txId" : "10c4b760c842433cb58339a0fafef3db"
+    }
 }
 ```
 
-`coins` and `fee` are in Groth
+`fee` is always in BEAM groth. Can be omitted, default fee would be used in this case which is 100 groth at the moment.
 
-`txId` you can provide your own transaction ID.
+`coins` should belong to the specified asset if asset_id is specified or be BEAM coins otherwise.
 
-`asset_id` asset id to split. Omit or set to 0 to use BEAM coins. Present starting from v5.0 and can be used only after Fork 2. Asset coins can be split only by `asset_id`. It is not allowed to use `asset_meta` to split asset coins.
+`txId` optional, provide your own transaction ID.
+
+`asset_id` asset id to split. Omit or set to 0 to splt BEAM coins. Present starting from v5.0 and can be used only after Fork 2.
 
 
 ## tx_asset_issue
 
 Available from v5.0, can be used after Fork2.
 
-Creates/mints new asset coins. You must own the asset and info about the asset should be in a local database. Use [tx_asset_info](#tx_asset_info) to retrieve the latest asset info if necessary. Asset coins minting is absolutely free. You need to pay only regular transaction fee.
+Creates/mints new asset coins. You must own the asset and info about the asset should be in a local database. Use [tx_asset_info](#tx_asset_info) to retrieve the latest asset info if necessary. Asset minting is absolutely free. You need to pay only regular transaction fee.
 
 `-->`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 2,
-	"method":"tx_asset_issue", 
-	"params":
-	{
-		"value": 6,
-                "asset_id": 1
-	}
-},
+    "jsonrpc":"2.0", 
+    "id": 2,
+    "method":"tx_asset_issue", 
+    "params":
+    {
+        "value": 6,
+        "asset_id": 1
+    }
+}
+```
+OR
+`-->`
+```json
 {
-	"jsonrpc":"2.0", 
-	"id": 2,
-	"method":"tx_asset_issue", 
-	"params":
-	{
-		"value": 6,
-                "asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth"
-	}
+    "jsonrpc":"2.0", 
+    "id": 2,
+    "method":"tx_asset_issue", 
+    "params":
+    {
+        "value": 6,
+        "asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth"
+    }
 }
 ```
 `value` how much asset to mint, in asset groth.
 
-`fee` transaction fee in BEAM groth
+`fee` transaction fee in BEAM groth. Omit to use default fee.
 
 `asset_id` OR `asset_meta` id/meta of asset to mint. 
 
 You can provide your own transaction ID using `txId` parameter.
 
-You can preselect specific UTXOs for a transaction by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
+You can preselect specific UTXOs for a transaction fee by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
 
 `<--`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 2,
-	"result":
-	{
-		"txId" : "10c4b760c842433cb58339a0fafef3db"
-	}
+    "jsonrpc":"2.0", 
+    "id": 2,
+    "result":
+    {
+        "txId" : "10c4b760c842433cb58339a0fafef3db"
+    }
 }
 ```
 Returns transaction id or error code. 
 
 ## tx_asset_consume
 
-Available from v5.0, can be used after Fork2.
+Available from v5.0 and can be used after Fork2.
 
-Burns existing asset coins. You must own the asset itself and asset coins to burn them. You cannot burn asset coins that belong to another person. Info about the asset should be in a local database. Use [tx_asset_info](#tx_asset_info) to retrieve the latest asset info if necessary. Asset coins burning is absolutely free. You need to pay only regular transaction fee.
+Burns existing asset coins. You must own the asset itself as well as asset coins to burn them. You cannot burn asset coins that belong to another wallet. Info about the asset should be in a local database. Use [tx_asset_info](#tx_asset_info) to retrieve the latest asset info if necessary. Asset coins burning is absolutely free. You need to pay only regular transaction fee.
 
 `-->`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 2,
-	"method":"tx_asset_consume", 
-	"params":
-	{
-		"value": 6,
-                "asset_id": 1
-	}
-},
+    "jsonrpc":"2.0", 
+    "id": 2,
+    "method":"tx_asset_consume", 
+    "params":
+    {
+        "value": 6,
+        "asset_id": 1
+    }
+}
+```
+OR
+`-->`
+```json
 {
-	"jsonrpc":"2.0", 
-	"id": 2,
-	"method":"tx_asset_consume", 
-	"params":
-	{
-		"value": 6,
-                "asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth"
-	}
+    "jsonrpc": "2.0", 
+    "id": 2,
+    "method": "tx_asset_consume", 
+    "params":
+    {
+        "value": 6,
+        "asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth"
+    }
 }
 ```
 `value` how much asset to burn, in asset groth.
 
-`fee` transaction fee in BEAM groth
+`fee` transaction fee in BEAM groth, omit for a default fee.
 
 `asset_id` OR `asset_meta` id/meta of asset to mint. 
 
 You can provide your own transaction ID using `txId` parameter.
 
-You can preselect specific UTXOs for a transaction by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
+You can preselect specific UTXOs to burn and to pay fee by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`. Both asset and BEAM coins are accepted in a single array.
 
 `<--`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 2,
-	"result":
-	{
-		"txId" : "10c4b760c842433cb58339a0fafef3db"
-	}
+    "jsonrpc":"2.0", 
+    "id": 2,
+    "result":
+    {
+        "txId" : "10c4b760c842433cb58339a0fafef3db"
+    }
 }
 ```
 Returns transaction id or error code. 
 
 ## tx_asset_info
 
-Available from v5.0, can be used after Fork2.
+Available from v5.0 and can be used after Fork2.
 
-Retrieve full info about any registered asset and save in a local database. If asset has been unregistered transaction would fail. After transaction is completed you can use [get_asset_info](#get_asset_info) to view/get asset info from local database.
+Retrieve full info about any registered asset and save in a local database. If asset has been unregistered or has been never registered transaction would fail. After transaction is completed you can use [get_asset_info](#get_asset_info) to read/get asset info from the local database.
 
 `-->`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 2,
-	"method": "tx_asset_info",
-        "params": {
-        	"asset_id": 1
-        }
-},
+    "jsonrpc":"2.0", 
+    "id": 2,
+    "method": "tx_asset_info",
+    "params": 
+    {
+        "asset_id": 1
+    }
+}
+```
+OR
+```json
 {
-	"jsonrpc":"2.0", 
-	"id": 2,
-	"method": "tx_asset_info",
-        "params": {
-        	"asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth"
-        }
+    "jsonrpc":"2.0", 
+    "id": 2,
+    "method": "tx_asset_info",
+    "params": 
+    {
+        "asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth"
+    }
 }
 ```
 
@@ -482,12 +495,12 @@ Retrieve full info about any registered asset and save in a local database. If a
 `<--`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 2,
-	"result":
-	{
-		"txId" : "10c4b760c842433cb58339a0fafef3db"
-	}
+    "jsonrpc":"2.0", 
+    "id": 2,
+    "result":
+    {
+        "txId" : "10c4b760c842433cb58339a0fafef3db"
+    }
 }
 ```
 Returns transaction id or error code. 
@@ -498,22 +511,22 @@ Cancels running transaction, return `true` if successfully canceled or error wit
 `-->`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 4,
-	"method":"tx_cancel", 
-	"params":
-	{
-		"txId" : "a13525181c0d45b0a4c5c1a697c8a7b8"
-	}
+    "jsonrpc":"2.0", 
+    "id": 4,
+    "method":"tx_cancel", 
+    "params":
+    {
+        "txId" : "a13525181c0d45b0a4c5c1a697c8a7b8"
+    }
 }
 ```
 
 `<--`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 4,
-	"result": true
+    "jsonrpc":"2.0", 
+    "id": 4,
+    "result": true
 }
 ```
 
