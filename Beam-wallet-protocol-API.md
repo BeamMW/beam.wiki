@@ -380,22 +380,12 @@ OR
 * `asset_id` OR `asset_meta` id/meta of asset to mint. 
 * `txId` optional,  provide your own transaction ID.
 
-### Asset Meta
-
-Asset meta should be in standard format:
-* `STD:` mandatory prefix
-* `N=` long coin name (e.g. Dollar Coin)
-* `SN=` short coin name/coin code (e.g. DLR)
-* `UN=` coin unit name (e.g. Dollar)
-* `NTHUN=` smallest coin unit name (e.g Cent)  
-The fields specified above should be always present. You can include additional custom fields.
-
-You can preselect specific UTXOs for a transaction fee by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
+You can preselect specific BEAM UTXOs for a transaction fee by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
 
 `<--`
 ```json
 {
-    "jsonrpc":"2.0", 
+    "jsonrpc": "2.0", 
     "id": 2,
     "result":
     {
@@ -438,15 +428,12 @@ OR
     }
 }
 ```
-`value` how much asset to burn, in asset groth.
+* `value` how much asset to burn, in asset groth.
+* `fee` transaction fee in BEAM groth, omit for a default fee.
+* `asset_id` OR `asset_meta` id/meta of asset to mint. 
+* `txId` optional, provide your own transaction ID
 
-`fee` transaction fee in BEAM groth, omit for a default fee.
-
-`asset_id` OR `asset_meta` id/meta of asset to mint. 
-
-You can provide your own transaction ID using `txId` parameter.
-
-You can preselect specific UTXOs to burn and to pay fee by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`. Both asset and BEAM coins are accepted in a single array.
+You can preselect specific UTXOs to burn and to pay fee by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`. Both asset coins (to burn) and BEAM coins (to pay fee) can be in this array.
 
 `<--`
 ```json
@@ -492,9 +479,9 @@ OR
 }
 ```
 
-`asset_id` asset id to retrieve info about. Can be used for any asset, even if you don't own it.
-
-`asset_meta` asset metadata to retrieve info about. You can query info via meta only for assets you own.
+* `asset_id` asset id to retrieve info about. Can be used for any asset, even if you don't own it.
+* `asset_meta` asset metadata to retrieve info about. You can query info via meta only for assets you own.
+* `txId` optional, provide your own transaction ID
 
 `<--`
 ```json
@@ -524,6 +511,7 @@ Cancels running transaction, return `true` if successfully canceled or error wit
     }
 }
 ```
+* `txId` transaction id to cancel.
 
 `<--`
 ```json
@@ -541,122 +529,121 @@ Get status & extend information about a single transaction by transaction id. Ex
 `-->`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 4,
-	"method":"tx_status", 
-	"params":
-	{
-		"txId" : "10c4b760c842433cb58339a0fafef3db" 
-	}
+    "jsonrpc":"2.0", 
+    "id": 4,
+    "method":"tx_status", 
+    "params":
+    {
+        "txId" : "10c4b760c842433cb58339a0fafef3db" 
+    }
 }
 ```
 
 `<--`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 4,
-	"result":
-	{ 
-		"txId" : "10c4b760c842433cb58339a0fafef3db",
-                "asset_id": 0,
-		"comment": "",
-		"fee": 100,
-		"kernel": "0000000000000000000000000000000000000000000000000000000000000000",
-		"receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
-		"sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
-		"status": 4,
-                "status_string" : "Failed",
-                "tx_type": 0,
-                "tx_type_string": "simple",
-                "failure_reason" : "No inputs",
-		"value": 12342342,
-		"height" : 1055,
-		"confirmations" : 3,
-		"create_time" : 1551100217,
-		"income" : false,
-                "sender_identity": "a0a1ebbfeed5c312b309e32715c159e6b4548a6c6c3af25d0dbc16f37a1e9dd6",
-                "receiver_identity": "2d8738b0424ad50631e902fab655e7e1795fbb8d92d47c4c8df7336870fcadf5",
-                "token": "44pE7ySjZYjbLqwnTJANvr4BudMk1RdvWvaZnBvoCTwFnigfaTSza75bvw7x2GCa377Z4CSRRYZon44Ss9G9joSicNRAgts4u3pL6yV6jDQ6gAVJD9Scyr"
-	} 
+    "jsonrpc":"2.0", 
+    "id": 4,
+    "result":
+    { 
+        "txId" : "10c4b760c842433cb58339a0fafef3db",
+        "asset_id": 0,
+        "comment": "",
+        "fee": 100,
+        "kernel": "0000000000000000000000000000000000000000000000000000000000000000",
+        "receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
+        "sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
+        "status": 4,
+        "status_string" : "Failed",
+        "tx_type": 0,
+        "tx_type_string": "simple",
+        "failure_reason" : "No inputs",
+        "value": 12342342,
+        "height" : 1055,
+        "confirmations" : 3,
+        "create_time" : 1551100217,
+        "income" : false,
+        "sender_identity": "a0a1ebbfeed5c312b309e32715c159e6b4548a6c6c3af25d0dbc16f37a1e9dd6",
+        "receiver_identity": "2d8738b0424ad50631e902fab655e7e1795fbb8d92d47c4c8df7336870fcadf5",
+        "token": "44pE7ySjZYjbLqwnTJANvr4BudMk1RdvWvaZnBvoCTwFnigfaTSza75bvw7x2GCa377Z4CSRRYZon44Ss9G9joSicNRAgts4u3pL6yV6jDQ6gAVJD9Scyr"
+    } 
 }
 ```
 
 ## tx_list
-Get all the transactions with specified `status` or `height (means height when a transaction was registered in the chain, so it works with status Completed(3) only)`.
 
-To do a pagination use `count/skip` parameters:
-
-`count` - number of transactions to get, all the transactions will be returned by default.
-
-`skip` - number of transactions to skip, default is `0`.
+Get transactions list.
 
 `-->`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 8,
-	"method":"tx_list",
-	"params":
-	{
-		"filter" : 
-		{
-			"status":4,
-			"height":1055,
-		},
-		"skip" : 0,
-		"count" : 10
-	}
+    "jsonrpc":"2.0", 
+    "id": 8,
+    "method":"tx_list",
+    "params":
+    {
+        "filter" : 
+        {
+            "status":4,
+            "height":1055,
+        },
+        "skip" : 0,
+        "count" : 10
+    }
 }
 ```
+* `filter.status` optional, filter transactions by status
+* `filter.height` optional, filter transactions by height. For simple, asset issue and asset consume transactions denotes height when a transaction was registered in the chain. For asset asset info transaction means height at which confirmation received. So it works only for transactions with status Completed(3). 
+* `count` optional, number of transactions to get. By default all transactions are returned.
+* `skip` number of transactions to skip, 0 by default.
+
 `<--`
 ```json
 {
-	"jsonrpc":"2.0", 
-	"id": 8,
-	"result":
-	[
-		{ 
-                        "asset_id": 0,
-			"txId" : "10c4b760c842433cb58339a0fafef3db",
-			"comment": "",
-			"fee": 0,
-			"kernel": "0000000000000000000000000000000000000000000000000000000000000000",
-			"receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
-			"sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
-			"status": 4,
-			"status_string" : "Failed",
-			"failure_reason" : "No inputs",
-			"value": 12342342,
-			"height" : 1055,
-			"confirmations" : 0,
-			"create_time" : 1551100217,
-			"income" : false,
-                        "token": "44pE7ySjZYjbLqwnTJANvr4BudMk1RdvWvaZnBvoCTwFnigfaTSza75bvw7x2GCa377Z4CSRRYZon44Ss9G9joSicNRAgts4u3pL6yV6jDQ6gAVJD9Scyr"
-		},
-		{   
-                        "asset_id": 0,
-			"txId" : "10c4b760c842433cb58339a0fafef3db",
-			"comment": "",
-			"fee": 0,
-			"kernel": "0000000000000000000000000000000000000000000000000000000000000000",
-			"receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
-			"sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
-			"status": 4,
-			"status_string" : "Failed",
-			"failure_reason" : "No inputs",
-			"value": 12342342,
-			"height" : 1055,
-			"confirmations" : 2,
-			"create_time" : 1551100217,
-			"income" : false,
-                        "tx_type": 0,
-                        "tx_type_string": "simple"
-		}
-	]
+    "jsonrpc":"2.0", 
+    "id": 8,
+    "result":
+    [{ 
+        "asset_id": 0,
+        "txId" : "10c4b760c842433cb58339a0fafef3db",
+        "comment": "",
+        "fee": 0,
+        "kernel": "0000000000000000000000000000000000000000000000000000000000000000",
+        "receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
+        "sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
+        "status": 4,
+        "status_string" : "Failed",
+        "failure_reason" : "No inputs",
+        "value": 12342342,
+        "height" : 1055,
+        "confirmations" : 0,
+        "create_time" : 1551100217,
+        "income" : false,
+        "token": "44pE7ySjZYjbLqwnTJANvr4BudMk1RdvWvaZnBvoCTwFnigfaTSza75bvw7x2GCa377Z4CSRRYZon44Ss9G9joSicNRAgts4u3pL6yV6jDQ6gAVJD9Scyr"
+    },
+    {   
+        "asset_id": 0,
+        "txId" : "10c4b760c842433cb58339a0fafef3db",
+        "comment": "",
+        "fee": 0,
+        "kernel": "0000000000000000000000000000000000000000000000000000000000000000",
+        "receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
+        "sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
+        "status": 4,
+        "status_string" : "Failed",
+        "failure_reason" : "No inputs",
+        "value": 12342342,
+        "height" : 1055,
+        "confirmations" : 2,
+        "create_time" : 1551100217,
+        "income" : false,
+        "tx_type": 0,
+        "tx_type_string": "simple"
+    }]
 }
 ```
-`token` is retuned only in case when transaction was started with token
+* `token` retuned only in case if transaction was started with token
+
 
 ### TX statuses description
 ```
