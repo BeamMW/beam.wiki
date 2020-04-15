@@ -346,152 +346,6 @@ Let's say you need to do a payout to a 1000 people, each with different amount. 
 
 `asset_id` asset id to split. Omit or set to 0 to use BEAM coins. Present starting from v5.0 and can be used only after Fork 2. Asset coins can be split only by `asset_id`. It is not allowed to use `asset_meta` to split asset coins.
 
-## get_utxo
-Get list of all unlocked UTXOs.
-
-To do a pagination use `count/skip` parameters:
-
-`count` - number of UTXO to get, all the UTXO will be returned by default.
-
-`skip` - number of UTXO to skip, default is `0`.
-
-`filter.asset_id` - return only asset coins with given asset id, 0 for BEAM coins. Present starting from v5.0.
-
-`-->`
-```json
-{
-	"jsonrpc":"2.0", 
-	"id": 6,
-	"method":"get_utxo",
-	"params" :
-	{
-		"count" : 10,
-		"skip" : 0
-	}
-}
-```
-
-`<--`
-```json
-{
-	"jsonrpc":"2.0", 
-	"id": 6,
-	"result":
-	[
-		{
-			"id" : 123,
-                        "asset_id": 0,
-			"amount" : 12345,
-			"maturity" : 60,
-			"type" : "mine",
-			"createTxId" : "10c4b760c842433cb58339a0fafef3db",
-			"spentTxId" : "",
-			"status" : 2,
-			"status_string" : "maturing"
-		}
-	]
-}
-```
-
-`-->`
-```json
-{
-    "jsonrpc": "2.0",
-    "id": 1236,
-    "method": "get_utxo",
-    "params": {
-         "filter" : {
-             "asset_id": 1
-         }
-    }
-}
-```
-
-`<--`
-```json
-{
-  "id": 1236,
-  "jsonrpc": "2.0",
-  "result": [
-    {
-      "amount": 500000000,
-      "asset_id": 1,
-      "createTxId": "fd705ce6f8c345309c865dc93de9fec5",
-      "id": "0000000183ed2de4d94e6bd56e6f726d01000000000000001dcd6500",
-      "maturity": 19,
-      "session": 0,
-      "spentTxId": "",
-      "status": 1,
-      "status_string": "available",
-      "type": "norm"
-    }
-  ]
-}
-```
-
-`type` can be `fees`, `mine`, `norm`, `chng`, `...`
-
-`status` can be `Unavailable (0)`, `Available (1)`, `Maturing (2)`, `Outgoing (3)`, `Incoming (4)`, `Spent (6)`, `Consumed (7)`. `Consumed` status is returned only for asset coins starting from v5.0. It means that the coin has been burned (consumed).
-
-`asset_id` asset id of the coin if coin belongs to and asset and 0 for BEAM coins. If `asset_id` filter is not specified all BEAM and asset coins would be returned. Present starting from v5.0.
-
-## get_asset_info
-
-Read asset info from local database.
-
-`-->`
-```json
-{
-	"jsonrpc":"2.0", 
-	"id": 6,
-	"method": "get_asset_info",
-	"params" :
-	{
-		"asset_id": 1
-	}
-},
-{
-	"jsonrpc":"2.0", 
-	"id": 6,
-	"method": "get_asset_info",
-	"params" :
-	{
-                "asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth"
-	}
-}
-```
-
-`asset_id` asset id to retrieve info about. Can be used for any asset, even if you don't own it.
-
-`asset_meta` asset metadata to retrieve info about. You can query info via meta only for assets you own.
-
-`<--`
-```json
-{
-  "id": 1236,
-  "jsonrpc": "2.0",
-  "result": {
-    "assetId": 1,
-    "isOwned": 1,
-    "lockHeight": 2872,
-    "metadata": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth",
-    "ownerId": "1938e8656b6b1616dca74c6278b898dee51ec2e1c98507631a6c464aaeb9ff3e",
-    "refreshHeight": 3308,
-    "value": 200000000
-  }
-},
-{
-  "error": {
-    "code": -32603,
-    "data": "Asset not found in a local database. Update asset info (tx_asset_info) and try again.",
-    "message": "Internal JSON-RPC error."
-  },
-  "id": 1236,
-  "jsonrpc": "2.0"
-}
-```
-Returns full asset info or error code.
-
 
 ## tx_asset_issue
 
@@ -874,6 +728,152 @@ Exports payment proof for given `txId`.
 ```
 
 `payment_proof` is a hex-encoded byte buffer which contains information about sender, receiver, amount and kernel, signed with receiver's private key. This info could be unpacked and verified using `verify_payment_proof` method by the third party. Receiver creates a payment proof in order give receiver an ability to proof that actual payment was made. Sender does not sign transaction if receiver does not provide him this evidence.
+
+## get_utxo
+Get list of all unlocked UTXOs.
+
+To do a pagination use `count/skip` parameters:
+
+`count` - number of UTXO to get, all the UTXO will be returned by default.
+
+`skip` - number of UTXO to skip, default is `0`.
+
+`filter.asset_id` - return only asset coins with given asset id, 0 for BEAM coins. Present starting from v5.0.
+
+`-->`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 6,
+	"method":"get_utxo",
+	"params" :
+	{
+		"count" : 10,
+		"skip" : 0
+	}
+}
+```
+
+`<--`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 6,
+	"result":
+	[
+		{
+			"id" : 123,
+                        "asset_id": 0,
+			"amount" : 12345,
+			"maturity" : 60,
+			"type" : "mine",
+			"createTxId" : "10c4b760c842433cb58339a0fafef3db",
+			"spentTxId" : "",
+			"status" : 2,
+			"status_string" : "maturing"
+		}
+	]
+}
+```
+
+`-->`
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1236,
+    "method": "get_utxo",
+    "params": {
+         "filter" : {
+             "asset_id": 1
+         }
+    }
+}
+```
+
+`<--`
+```json
+{
+  "id": 1236,
+  "jsonrpc": "2.0",
+  "result": [
+    {
+      "amount": 500000000,
+      "asset_id": 1,
+      "createTxId": "fd705ce6f8c345309c865dc93de9fec5",
+      "id": "0000000183ed2de4d94e6bd56e6f726d01000000000000001dcd6500",
+      "maturity": 19,
+      "session": 0,
+      "spentTxId": "",
+      "status": 1,
+      "status_string": "available",
+      "type": "norm"
+    }
+  ]
+}
+```
+
+`type` can be `fees`, `mine`, `norm`, `chng`, `...`
+
+`status` can be `Unavailable (0)`, `Available (1)`, `Maturing (2)`, `Outgoing (3)`, `Incoming (4)`, `Spent (6)`, `Consumed (7)`. `Consumed` status is returned only for asset coins starting from v5.0. It means that the coin has been burned (consumed).
+
+`asset_id` asset id of the coin if coin belongs to and asset and 0 for BEAM coins. If `asset_id` filter is not specified all BEAM and asset coins would be returned. Present starting from v5.0.
+
+## get_asset_info
+
+Read asset info from local database.
+
+`-->`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 6,
+	"method": "get_asset_info",
+	"params" :
+	{
+		"asset_id": 1
+	}
+},
+{
+	"jsonrpc":"2.0", 
+	"id": 6,
+	"method": "get_asset_info",
+	"params" :
+	{
+                "asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth"
+	}
+}
+```
+
+`asset_id` asset id to retrieve info about. Can be used for any asset, even if you don't own it.
+
+`asset_meta` asset metadata to retrieve info about. You can query info via meta only for assets you own.
+
+`<--`
+```json
+{
+  "id": 1236,
+  "jsonrpc": "2.0",
+  "result": {
+    "assetId": 1,
+    "isOwned": 1,
+    "lockHeight": 2872,
+    "metadata": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth",
+    "ownerId": "1938e8656b6b1616dca74c6278b898dee51ec2e1c98507631a6c464aaeb9ff3e",
+    "refreshHeight": 3308,
+    "value": 200000000
+  }
+},
+{
+  "error": {
+    "code": -32603,
+    "data": "Asset not found in a local database. Update asset info (tx_asset_info) and try again.",
+    "message": "Internal JSON-RPC error."
+  },
+  "id": 1236,
+  "jsonrpc": "2.0"
+}
+```
+Returns full asset info or error code.
 
 ## wallet_status
 Get current wallet status.
