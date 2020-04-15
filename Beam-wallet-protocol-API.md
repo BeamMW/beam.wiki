@@ -730,11 +730,11 @@ Get current wallet status.
 	}
 }
 ```
-* `available` - a sum of available UTXOs you can spend  
-* `sending/receiving` - a sum of UTXOs currently sending/receiving  
-* `maturing` - a sum of UTXOs currently maturing
-* `locked` - not currently using, ignore it
-* `difficulty` - the latest blockchain PoW difficulty
+* `available` sum of available UTXOs you can spend  
+* `sending/receiving` sum of UTXOs currently sending/receiving  
+* `maturing` sum of UTXOs currently maturing
+* `locked` not used at the moment, ignore
+* `difficulty` the latest blockchain PoW difficulty
 
 Starting from v5.0 assets support has been added. This significantly changes API response. By default even in v5.0 response has the old format described above. To get extended wallet status specify `params.assets = true` in  the request.
 
