@@ -280,7 +280,7 @@ Send BEAM or asset to a given address.
 }
 ```
 * `value` how much BEAM or asset to send in groth or asset groth.
-* `fee` is always in BEAM groth, optional. If omitted default fee would be used which is 100 BEAM groth at the moment.
+* `fee` is always in BEAM groth, optional. If omitted default fee would be used.
 * `from` is own address, optional. If omitted new own address will be generated and registered in this case.
 * `address` is receiver's SBBS address or token. Token is an extension of SBBS address. It is a _base58_ encoded byte buffer which contains serialized parameters of a transaction. At least it contains SBBS `address` and `identity`.
 * `comment` transaction comment, optional. 
@@ -336,7 +336,7 @@ Let's say you need to do a payout to a 1000 people, each with different amount. 
 }
 ```
 
-* `fee` is always in BEAM groth. Can be omitted, default fee would be used in this case which is 100 groth at the moment.
+* `fee` is always in BEAM groth. Can be omitted, default fee would be used in this case.
 * `coins` coins to split. Required (non-optional) for this transaction. Refer [tx_send](#tx_send) description for more details.
 * `txId` optional, provide your own transaction ID.
 * `asset_id` asset id to split. Omit or set to 0 to split BEAM coins. Present starting from v5.0 and can be used only after Fork 2.
