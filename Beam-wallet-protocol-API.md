@@ -31,7 +31,7 @@ TLS protocol options:
 For example `./wallet-api --node_addr=172.104.249.212:8101 --pass=123` 
 
 ### Demo code
-Here is an example NodeJS code to get all the UTXOs:
+Here is an example NodeJS code to get all UTXOs:
 
 ```js
 var net = require('net');
@@ -110,7 +110,7 @@ API has the following methods:
 
 
 ## create_address
-Creates a new receiver address with given comment and expiration.
+Creates new receiver address with given comment and expiration.
 
 `-->`
 ```json
@@ -140,7 +140,7 @@ Creates a new receiver address with given comment and expiration.
 
 ## validate_address
 
-Just a simple check, validates if the address isn't garbage and belongs to our elliptic curve. Also returns `is_mine == true` if address is found in the local wallet DB.
+Just a simple validations, checks if the address isn't garbage and belongs to our elliptic curve. Also returns `is_mine == true` if address is found in the local wallet DB.
 
 `-->`
 ```json
@@ -169,8 +169,7 @@ Just a simple check, validates if the address isn't garbage and belongs to our e
 ```
 
 ## addr_list
-Get all the addresses in the wallet. Use `own=true` to get only own addresses
-
+Get all the addresses in the wallet. 
 `-->`
 ```json
 {
@@ -183,6 +182,8 @@ Get all the addresses in the wallet. Use `own=true` to get only own addresses
     }
 }
 ```
+* `own`, optional bool. Set to true to get only own addresses. By default is false.
+
 `<--`
 ```json
 {
@@ -280,14 +281,14 @@ Send BEAM or asset to a given address.
 }
 ```
 * `value` how much BEAM or asset to send in groth or asset groth.
-* `fee` is always in BEAM groth, optional. If omitted default fee would be used.
-* `from` is own address, optional. If omitted new own address will be generated and registered in this case.
-* `address` is receiver's SBBS address or token. Token is an extension of SBBS address. It is a _base58_ encoded byte buffer which contains serialized parameters of a transaction. At least it contains SBBS `address` and `identity`.
+* `fee` always in BEAM groth, optional. Omit for default fee.
+* `from` own address, optional. If omitted new own address is generated and registered.
+* `address` receiver's SBBS address or token. Token is an extension of SBBS address. It is a _base58_ encoded byte buffer which contains serialized parameters of a transaction. At least it contains SBBS `address` and `identity`.
 * `comment` transaction comment, optional. 
-* `txId` you can provide your own transaction ID.
-* `asset_id` asset id to send. Present starting from v5.0 and can be used only after Fork 2. Omit or set to 0 for BEAM transaction. 
+* `txId` optional, you can provide your own transaction ID.
+* `asset_id` asset id to send, optional. Present starting from v5.0 and can be used only after Fork 2. Omit or set to 0 for BEAM transaction. 
 
-You can preselect specific UTXOs for a transaction and fee via optional `coins` array parameter like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`. In case of asset transaction you can specify both asset coins (to send) and non-asset coins (to pay fee) in this array.
+You can preselect specific UTXOs for a transaction and fee via optional `coins` array parameter like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`. In case of asset transaction you can specify both asset coins (to send) and non-asset coins (to pay fee).
 
 `<--`
 ```json
@@ -303,7 +304,7 @@ You can preselect specific UTXOs for a transaction and fee via optional `coins` 
 Returns transaction id or error code.
 
 ## tx_split
-Creates a specific set of outputs with given set of values and session.
+Creates a specific set of outputs with given values and session.
 
 The session parameter is important in the following case:
 
@@ -336,23 +337,23 @@ Let's say you need to do a payout to a 1000 people, each with different amount. 
 }
 ```
 
-* `fee` is always in BEAM groth. Can be omitted for default fee.
+* `fee` is always in BEAM groth. Omit for default fee.
 * `coins` amounts of coins your want to have after split.
-* txId optional, provide your own transaction ID.
+* `txId` optional, provide your own transaction ID.
 * `asset_id` asset id to split, optional. Omit or set to 0 to split BEAM coins. Present starting from v5.0 and can be used only after Fork 2.
 
 ## tx_asset_issue
 
 Available from v5.0, can be used after Fork2.
 
-Creates/mints new asset coins. You must own the asset and info about the asset should be in a local database. Use [tx_asset_info](#tx_asset_info) to retrieve the latest asset info if necessary. Asset minting is absolutely free. You need to pay only regular transaction fee.
+Mints new asset coins. You must own the asset and info about the asset should be in a local database. Use [tx_asset_info](#tx_asset_info) to retrieve the latest asset info if necessary. Asset minting is free. You need to pay only regular transaction fee.
 
 `-->`
 ```json
 {
-    "jsonrpc":"2.0", 
+    "jsonrpc": "2.0", 
     "id": 2,
-    "method":"tx_asset_issue", 
+    "method": "tx_asset_issue", 
     "params":
     {
         "value": 6,
@@ -364,9 +365,9 @@ OR
 `-->`
 ```json
 {
-    "jsonrpc":"2.0", 
+    "jsonrpc": "2.0", 
     "id": 2,
-    "method":"tx_asset_issue", 
+    "method": "tx_asset_issue", 
     "params":
     {
         "value": 6,
@@ -374,13 +375,20 @@ OR
     }
 }
 ```
-`value` how much asset to mint, in asset groth.
+* `value` how much asset to mint, in asset groth.
+* `fee` transaction fee in BEAM groth. Omit to use default fee.
+* `asset_id` OR `asset_meta` id/meta of asset to mint. 
+* `txId` optional,  provide your own transaction ID.
 
-`fee` transaction fee in BEAM groth. Omit to use default fee.
+### Asset Meta
 
-`asset_id` OR `asset_meta` id/meta of asset to mint. 
-
-You can provide your own transaction ID using `txId` parameter.
+Asset meta should be in standard format:
+* `STD:` mandatory prefix
+* `N=` long coin name (e.g. Dollar Coin)
+* `SN=` short coin name/coin code (e.g. DLR)
+* `UN=` coin unit name (e.g. Dollar)
+* `NTHUN=` smallest coin unit name (e.g Cent)  
+The fields specified above should be always present. You can include additional custom fields.
 
 You can preselect specific UTXOs for a transaction fee by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
 
