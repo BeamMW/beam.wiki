@@ -334,8 +334,9 @@ Checks status of existing transaction. Status can be `Pending(0)`, `InProgress(1
 	"result":
 	{ 
 		"txId" : "10c4b760c842433cb58339a0fafef3db",
+                "asset_id": 0,
 		"comment": "",
-		"fee": 0,
+		"fee": 100,
 		"kernel": "0000000000000000000000000000000000000000000000000000000000000000",
 		"receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
 		"sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
@@ -356,6 +357,7 @@ Checks status of existing transaction. Status can be `Pending(0)`, `InProgress(1
 `height` and `confirmations` will be absent if transaction isn't in chain.
 `sender_identity` and `receiver_identity` are present iff both participants provided them.
 `token` returned iff given transaction was started using token.
+`asset_id` asset id. Present from v5.0. For BEAM transactions is always 0.
 
 Consult [tx_list](#tx_list) method description for details on `asset_id`, `asset_meta`, `tx_type` & `tx_type_string` values.
 
