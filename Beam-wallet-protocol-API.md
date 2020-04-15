@@ -382,8 +382,6 @@ OR
 
 You can preselect specific BEAM UTXOs for a transaction fee by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
 
-Asset info transaction is free, i.e. doesn't incur any fees.
-
 `<--`
 ```json
 {
@@ -488,6 +486,7 @@ OR
 * `asset_meta` asset metadata to retrieve info about. You can query info via meta only for assets you own.
 * `txId` optional, provide your own transaction ID
 
+Asset info transaction is free, i.e. doesn't incur any fees.
 
 `<--`
 ```json
