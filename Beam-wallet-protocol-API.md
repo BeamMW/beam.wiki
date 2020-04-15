@@ -802,14 +802,22 @@ Get list of all unlocked UTXOs.
     "params" :
     {
         "count": 10,
-        "skip": 0
+        "skip": 0,
+        "assets": false
     }
 }
 ```
 
 * `count` number of UTXO to get, by default all the UTXOs are returned.
 * `skip` number of UTXO to skip, default is `0`.
+
+By default method returns only BEAM coins. To get asset coins use 
+
+* `assets` bool, false by default. If true all BEAM & assets coins are returned. Present starting from v5.0.
+OR 
 * `filter.asset_id` return only asset coins with given asset id, 0 for BEAM coins. Present starting from v5.0.
+
+If `assets` is set to false and `filter.asset_id` is non-zero `assets` param overrides `filter.asset_id` and 0 UTXOs are returned.
 
 `<--`
 ```json
@@ -869,7 +877,7 @@ Get list of all unlocked UTXOs.
 
 * `type` can be `fees`, `mine`, `norm`, `chng`
 * `status` can be `unavailable (0)`, `available (1)`, `maturing (2)`, `outgoing (3)`, `incoming (4)`, `spent (6)`, `consumed (7)`. `consumed` status is returned only for asset coins starting from v5.0. It means that the coin has been burned (consumed).
-* `asset_id` asset id of the coin if coin belongs to and asset and 0 for BEAM coins. If `asset_id` filter is not specified all BEAM and asset coins would be returned. Present starting from v5.0.
+* `asset_id` asset id of the coin if coin belongs to and asset and 0 for BEAM coins. 
 
 ## get_asset_info
 
