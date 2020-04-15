@@ -599,7 +599,7 @@ Get transactions list.
 }
 ```
 * `filter.status` optional, filter transactions by status
-* `filter.height` optional, filter transactions by height. For simple, asset issue and asset consume transactions denotes height when a transaction was registered in the chain. For asset asset info transaction means height at which confirmation received. So it works only for transactions with status Completed(3). 
+* `filter.height` optional, filter transactions by height. For simple, asset issue and asset consume transactions denotes height when transaction was registered in the chain. For asset asset info transaction means height at which asset confirmation was received. Works only for transactions with status Completed(3). 
 * `count` optional, number of transactions to get. By default all transactions are returned.
 * `skip` number of transactions to skip, 0 by default.
 
@@ -668,35 +668,33 @@ Get transactions list.
 }
 ```
 * `token` retuned only in case if transaction was started with token.
-* `height` and `confirmations` will be absent if transaction isn't in chain for simple transactions / asset info is not received for asset info transaction.
+* `height` and `confirmations` will be absent if transaction isn't in chain for simple, asset issue & asset consume transactions, or if asset confirmation is not received for asset info transaction.
 * `sender_identity` and `receiver_identity` are present if both participants provided these.
 * `status_string` is a string representation of `status` parameter.
 * `asset_meta` is an asset metadata string. Present from v5.0.
 * `tx_type` is present starting from v5.0.
 * `tx_type_string` is a string representation of tx_type parameter. Present starting from v5.0.
 * `asset_id` is returned starting from v5.0. For BEAM transactions it is always 0, for transactions that involve assets (including send/receive) it is an asset id. Can be 0 for asset info transaction if transaction was started with asset_meta and asset has been not found.
-* `asset_meta` is an asset metadata string. Returned starting from v5.0. Always present for asset issue & consume transactions. Can be empty for asset info transaction if it was started with asset_id and asset was not found.
+* `asset_meta` is an asset metadata string. Returned starting from v5.0. Always present for asset issue &  consume transactions. Can be empty for asset info transaction if it was started with asset_id and asset was not found.
 * `kernel` is not returned for asset info transactions. These transactions do not have any kernel and only query node for information.
 
 ### TX statuses
-```
-Pending (0)     - initial state, transaction is created, but not sent nowhere
-InProgress (1)  - "Waiting for Sender/Waiting for Receiver". For simple transactions indicates that sender or receiver should come online to initiate the transaction. For asset issue/consume/info transactions indicates that transaction is being assembled.
-Canceled (2)    - "Cancelled" (by sender or due to rollback)
-Completed (3)   - transaction is completed/asset issued/asset consumed/asset confirmed
-Failed (4)      - failed for some reason
-Registering (5) - a transaction is taken care by the blockchain, some miner needs to PoW and to add it to a block, the block should be added to the blockchain or waiting for asset info response
-```
+* pending (0)     - `pending` initial state, transaction is created, but not sent nowhere
+* in progress (1) - `self sending`/`waiting for sender`/`waiting for receiver`. For simple transactions indicates that sender or receiver should come online to initiate the transaction. For asset issue/consume/info transactions indicates that transaction is being assembled.
+* canceled (2)    - `cancelled` by sender or due to rollback
+* completed (3)   - transaction is `completed`/`received`/`sent`/`asset issued`/`asset consumed`/`asset confirmed`
+* failed (4)      - `failed` for some reason or `expired`
+* Registering (5) - transaction is taken care by the blockchain, miners needs to PoW and to add it to a block, then block should be added to the blockchain. For asset info transaction means waiting for asset info response.
+
 
 ### TX types
-```
-simple (0) - simple transaction, send/receive BEAM or asset
-reserved (1) - currently not returned 
-asset issue (2) - issue new asset units
-asset consume (3) - consume asset units
-reserved (4) - currently not returned 
-reserved (5) - currently not returned 
-asset info (6) - asset info transaction, receive full asset information from blockchain
+* simple (0) - simple transaction, send/receive BEAM or asset
+* reserved (1) - currently not returned 
+* asset issue (2) - issue new asset units
+* asset consume (3) - consume asset units
+* reserved (4) - currently not returned 
+* reserved (5) - currently not returned 
+* asset info (6) - asset info transaction, receive full asset information from blockchain
 ```
 
 N.B. tx_list does not return swap, asset register, asset unregister transactions. Transactions are sorted by height in a descending order.
