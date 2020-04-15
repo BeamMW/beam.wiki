@@ -234,7 +234,7 @@ Delete specific address from the wallet.
 ```
 
 ## edit_address
-Edit specific address. You can change the `comment` or `expiration` to `expired/never/24h`.
+Edit specific address. You can change the `comment` and/or `expiration` to `expired/never/24h`.
 
 `-->`
 ```json
