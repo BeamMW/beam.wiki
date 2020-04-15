@@ -609,7 +609,7 @@ By default method returns only simple BEAM transactions. To get asset transactio
 * `assets` bool, false by default. If true all BEAM & assets transactions (simple, asset issue, asset consume, asset info) are returned. Present starting from v5.0.
 * `filter.asset_id` return only asset transactions with given asset id. Present starting from v5.0.
 
-If `assets` is set to false and `filter.asset_id` is non-zero `assets` param overrides `filter.asset_id` and no transactions returned. Please note also that asset_id might be 0 for failed asset_info transactions. 
+If `assets` is set to false and `filter.asset_id` is non-zero `assets` param overrides `filter.asset_id` and no transactions returned. Please note that asset_id might be 0 for failed asset_info transactions started via `asset_meta` parameter. 
 
 `<--`
 ```json
@@ -683,7 +683,7 @@ If `assets` is set to false and `filter.asset_id` is non-zero `assets` param ove
 * `tx_type` is present starting from v5.0.
 * `tx_type_string` is a string representation of tx_type parameter. Present starting from v5.0.
 * `asset_id` is returned starting from v5.0. For BEAM transactions it is always 0, for transactions that involve assets (including send/receive) it is an asset id. Can be 0 for asset info transaction if transaction was started with asset_meta and asset has been not found.
-* `asset_meta` is an asset metadata string. Returned starting from v5.0. Always present for asset issue &  consume transactions. Can be empty for asset info transaction if it was started with asset_id and asset was not found.
+* `asset_meta` is an asset metadata string. Returned starting from v5.0. Always present for asset issue &  consume transactions. Can be empty for asset info transaction if it was started with asset_id and asset has been not found.
 * `kernel` is not returned for asset info transactions. These transactions do not have any kernel and only query node for information.
 
 ### TX statuses
