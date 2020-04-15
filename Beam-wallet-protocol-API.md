@@ -336,11 +336,10 @@ Let's say you need to do a payout to a 1000 people, each with different amount. 
 }
 ```
 
-* `fee` is always in BEAM groth. Can be omitted, default fee would be used in this case.
-* `coins` coins to split. Required (non-optional) for this transaction. Refer [tx_send](#tx_send) description for more details.
-* `txId` optional, provide your own transaction ID.
-* `asset_id` asset id to split. Omit or set to 0 to split BEAM coins. Present starting from v5.0 and can be used only after Fork 2.
-
+* `fee` is always in BEAM groth. Can be omitted for default fee.
+* `coins` amounts of coins your want to have after split.
+* txId optional, provide your own transaction ID.
+* `asset_id` asset id to split, optional. Omit or set to 0 to split BEAM coins. Present starting from v5.0 and can be used only after Fork 2.
 
 ## tx_asset_issue
 
