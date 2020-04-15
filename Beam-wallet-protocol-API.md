@@ -90,13 +90,13 @@ API will include the following methods:
 - [delete_address](#delete_address)
 - [edit_address](#edit_address)
 - [tx_send](#tx_send)
-- [tx_status](#tx_status)
-- [tx_list](#tx_list)
 - [tx_split](#tx_split)
 - [tx_cancel](#tx_cancel)
 - [tx_asset_issue](#tx_asset_issue)
 - [tx_asset_consume](#tx_asset_consume)
 - [tx_asset_info](#tx_asset_info)
+- [tx_status](#tx_status)
+- [tx_list](#tx_list)
 - [wallet_status](#wallet_status)
 - [get_utxo](#get_utxo)
 - [get_asset_info](#get_asset_info)
@@ -305,168 +305,6 @@ You can also preselect specific UTXOs for a transaction by adding `coins` array 
 }
 ```
 Returns transaction id or error code.
-
-## tx_status
-
-Get status & extend information about a single transaction by transaction id. Example below is given for a simple transaction. Different transaction types have different status records. Consult [tx_list](#tx_list) method description for details.
- 
-`-->`
-```json
-{
-	"jsonrpc":"2.0", 
-	"id": 4,
-	"method":"tx_status", 
-	"params":
-	{
-		"txId" : "10c4b760c842433cb58339a0fafef3db" 
-	}
-}
-```
-
-`<--`
-```json
-{
-	"jsonrpc":"2.0", 
-	"id": 4,
-	"result":
-	{ 
-		"txId" : "10c4b760c842433cb58339a0fafef3db",
-                "asset_id": 0,
-		"comment": "",
-		"fee": 100,
-		"kernel": "0000000000000000000000000000000000000000000000000000000000000000",
-		"receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
-		"sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
-		"status": 4,
-                "status_string" : "Failed",
-                "tx_type": 0,
-                "tx_type_string": "simple",
-                "failure_reason" : "No inputs",
-		"value": 12342342,
-		"height" : 1055,
-		"confirmations" : 3,
-		"create_time" : 1551100217,
-		"income" : false,
-                "sender_identity": "a0a1ebbfeed5c312b309e32715c159e6b4548a6c6c3af25d0dbc16f37a1e9dd6",
-                "receiver_identity": "2d8738b0424ad50631e902fab655e7e1795fbb8d92d47c4c8df7336870fcadf5",
-                "token": "44pE7ySjZYjbLqwnTJANvr4BudMk1RdvWvaZnBvoCTwFnigfaTSza75bvw7x2GCa377Z4CSRRYZon44Ss9G9joSicNRAgts4u3pL6yV6jDQ6gAVJD9Scyr"
-	} 
-}
-```
-
-## tx_list
-Get all the transactions with specified `status` or `height (means height when a transaction was registered in the chain, so it works with status Completed(3) only)`.
-
-To do a pagination use `count/skip` parameters:
-
-`count` - number of transactions to get, all the transactions will be returned by default.
-
-`skip` - number of transactions to skip, default is `0`.
-
-`-->`
-```json
-{
-	"jsonrpc":"2.0", 
-	"id": 8,
-	"method":"tx_list",
-	"params":
-	{
-		"filter" : 
-		{
-			"status":4,
-			"height":1055,
-		},
-		"skip" : 0,
-		"count" : 10
-	}
-}
-```
-`<--`
-```json
-{
-	"jsonrpc":"2.0", 
-	"id": 8,
-	"result":
-	[
-		{ 
-                        "asset_id": 0,
-			"txId" : "10c4b760c842433cb58339a0fafef3db",
-			"comment": "",
-			"fee": 0,
-			"kernel": "0000000000000000000000000000000000000000000000000000000000000000",
-			"receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
-			"sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
-			"status": 4,
-			"status_string" : "Failed",
-			"failure_reason" : "No inputs",
-			"value": 12342342,
-			"height" : 1055,
-			"confirmations" : 0,
-			"create_time" : 1551100217,
-			"income" : false,
-                        "token": "44pE7ySjZYjbLqwnTJANvr4BudMk1RdvWvaZnBvoCTwFnigfaTSza75bvw7x2GCa377Z4CSRRYZon44Ss9G9joSicNRAgts4u3pL6yV6jDQ6gAVJD9Scyr"
-		},
-		{   
-                        "asset_id": 0,
-			"txId" : "10c4b760c842433cb58339a0fafef3db",
-			"comment": "",
-			"fee": 0,
-			"kernel": "0000000000000000000000000000000000000000000000000000000000000000",
-			"receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
-			"sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
-			"status": 4,
-			"status_string" : "Failed",
-			"failure_reason" : "No inputs",
-			"value": 12342342,
-			"height" : 1055,
-			"confirmations" : 2,
-			"create_time" : 1551100217,
-			"income" : false,
-                        "tx_type": 0,
-                        "tx_type_string": "simple"
-		}
-	]
-}
-```
-`token` is retuned only in case when transaction was started with token
-
-### TX statuses description
-```
-Pending (0)     - initial state, a transaction is created, but not sent nowhere
-InProgress (1)  - "Waiting for Sender/Waiting for Receiver" - to indicate that sender or receiver should come online to initiate the transaction
-Canceled (2)    - "Cancelled" (by Sender, due to Rollback)
-Completed (3)   - a transaction is completed
-Failed (4)      - failed for some reason
-Registering (5) - a transaction is taken care by the blockchain, some miner needs to PoW and to add it to a block, the block should be added to the blockchain
-```
-
-`status_string` is a string representation of `status` parameter.
-
-`tx_type` is returned starting from v5.0
-
-### TX types description
-```
-simple (0) - simple transaction, send/receive BEAM or asset
-reserved (1) - currently not returned 
-asset issue (2) - issue new asset units
-asset consume (3) - consume asset units
-reserved (4) - currently not returned 
-reserved (5) - currently not returned 
-asset info (6) - asset info transaction, receive full asset information from blockchain
-```
-
-`tx_type_string` is a string representation of tx_type parameter. Returned starting from v5.0.
-
-`height` and `confirmations` will be absent if a transaction isn't in chain.
-
-`asset_id` is always returned starting from v5.0. For BEAM transactions it is always 0, for transactions that involve assets (including send/receive) it is an asset id. Can be 0 for asset info transaction if transaction was started with asset_meta and asset has been not found.
-
-`asset_meta` is an asset metadata string. Returned starting from v5.0. Always present for asset issue & consume transactions. Can be empty for asset info transaction if it was started with asset_id and asset was not found.
-
-`kernel` is not returned for asset info transactions. These transactions do not have any kernel and only query node for information.
-
-N.B. tx_list does not return swap, asset register, asset unregister transactions. Transactions are sorted by height in a descending order.
-
 
 ## tx_split
 Creates a specific set of outputs with given set of values and session.
@@ -825,6 +663,167 @@ Retrieve full info about any registered asset and save in a local database. If a
 }
 ```
 Returns transaction id or error code. 
+
+## tx_status
+
+Get status & extend information about a single transaction by transaction id. Example below is given for a simple transaction. Different transaction types have different status records. Consult [tx_list](#tx_list) method description for details.
+ 
+`-->`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 4,
+	"method":"tx_status", 
+	"params":
+	{
+		"txId" : "10c4b760c842433cb58339a0fafef3db" 
+	}
+}
+```
+
+`<--`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 4,
+	"result":
+	{ 
+		"txId" : "10c4b760c842433cb58339a0fafef3db",
+                "asset_id": 0,
+		"comment": "",
+		"fee": 100,
+		"kernel": "0000000000000000000000000000000000000000000000000000000000000000",
+		"receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
+		"sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
+		"status": 4,
+                "status_string" : "Failed",
+                "tx_type": 0,
+                "tx_type_string": "simple",
+                "failure_reason" : "No inputs",
+		"value": 12342342,
+		"height" : 1055,
+		"confirmations" : 3,
+		"create_time" : 1551100217,
+		"income" : false,
+                "sender_identity": "a0a1ebbfeed5c312b309e32715c159e6b4548a6c6c3af25d0dbc16f37a1e9dd6",
+                "receiver_identity": "2d8738b0424ad50631e902fab655e7e1795fbb8d92d47c4c8df7336870fcadf5",
+                "token": "44pE7ySjZYjbLqwnTJANvr4BudMk1RdvWvaZnBvoCTwFnigfaTSza75bvw7x2GCa377Z4CSRRYZon44Ss9G9joSicNRAgts4u3pL6yV6jDQ6gAVJD9Scyr"
+	} 
+}
+```
+
+## tx_list
+Get all the transactions with specified `status` or `height (means height when a transaction was registered in the chain, so it works with status Completed(3) only)`.
+
+To do a pagination use `count/skip` parameters:
+
+`count` - number of transactions to get, all the transactions will be returned by default.
+
+`skip` - number of transactions to skip, default is `0`.
+
+`-->`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 8,
+	"method":"tx_list",
+	"params":
+	{
+		"filter" : 
+		{
+			"status":4,
+			"height":1055,
+		},
+		"skip" : 0,
+		"count" : 10
+	}
+}
+```
+`<--`
+```json
+{
+	"jsonrpc":"2.0", 
+	"id": 8,
+	"result":
+	[
+		{ 
+                        "asset_id": 0,
+			"txId" : "10c4b760c842433cb58339a0fafef3db",
+			"comment": "",
+			"fee": 0,
+			"kernel": "0000000000000000000000000000000000000000000000000000000000000000",
+			"receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
+			"sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
+			"status": 4,
+			"status_string" : "Failed",
+			"failure_reason" : "No inputs",
+			"value": 12342342,
+			"height" : 1055,
+			"confirmations" : 0,
+			"create_time" : 1551100217,
+			"income" : false,
+                        "token": "44pE7ySjZYjbLqwnTJANvr4BudMk1RdvWvaZnBvoCTwFnigfaTSza75bvw7x2GCa377Z4CSRRYZon44Ss9G9joSicNRAgts4u3pL6yV6jDQ6gAVJD9Scyr"
+		},
+		{   
+                        "asset_id": 0,
+			"txId" : "10c4b760c842433cb58339a0fafef3db",
+			"comment": "",
+			"fee": 0,
+			"kernel": "0000000000000000000000000000000000000000000000000000000000000000",
+			"receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
+			"sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
+			"status": 4,
+			"status_string" : "Failed",
+			"failure_reason" : "No inputs",
+			"value": 12342342,
+			"height" : 1055,
+			"confirmations" : 2,
+			"create_time" : 1551100217,
+			"income" : false,
+                        "tx_type": 0,
+                        "tx_type_string": "simple"
+		}
+	]
+}
+```
+`token` is retuned only in case when transaction was started with token
+
+### TX statuses description
+```
+Pending (0)     - initial state, a transaction is created, but not sent nowhere
+InProgress (1)  - "Waiting for Sender/Waiting for Receiver" - to indicate that sender or receiver should come online to initiate the transaction
+Canceled (2)    - "Cancelled" (by Sender, due to Rollback)
+Completed (3)   - a transaction is completed
+Failed (4)      - failed for some reason
+Registering (5) - a transaction is taken care by the blockchain, some miner needs to PoW and to add it to a block, the block should be added to the blockchain
+```
+
+`status_string` is a string representation of `status` parameter.
+
+`tx_type` is returned starting from v5.0
+
+### TX types description
+```
+simple (0) - simple transaction, send/receive BEAM or asset
+reserved (1) - currently not returned 
+asset issue (2) - issue new asset units
+asset consume (3) - consume asset units
+reserved (4) - currently not returned 
+reserved (5) - currently not returned 
+asset info (6) - asset info transaction, receive full asset information from blockchain
+```
+
+`tx_type_string` is a string representation of tx_type parameter. Returned starting from v5.0.
+
+`height` and `confirmations` will be absent if a transaction isn't in chain.
+
+`asset_id` is always returned starting from v5.0. For BEAM transactions it is always 0, for transactions that involve assets (including send/receive) it is an asset id. Can be 0 for asset info transaction if transaction was started with asset_meta and asset has been not found.
+
+`asset_meta` is an asset metadata string. Returned starting from v5.0. Always present for asset issue & consume transactions. Can be empty for asset info transaction if it was started with asset_id and asset was not found.
+
+`kernel` is not returned for asset info transactions. These transactions do not have any kernel and only query node for information.
+
+N.B. tx_list does not return swap, asset register, asset unregister transactions. Transactions are sorted by height in a descending order.
 
 ## generate_tx_id
 Generates ID for a transaction.
