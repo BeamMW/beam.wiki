@@ -644,6 +644,25 @@ Get transactions list.
         "income" : false,
         "tx_type": 0,
         "tx_type_string": "simple"
+    },
+    {
+        "asset_id": 1,
+        "asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth",
+        "comment": "",
+        "confirmations": 1106,
+        "create_time": 1586966478,
+        "fee": 100,
+        "height": 25,
+        "income": false,
+        "kernel": "1c9e4a9a61df1dda00db10ab4477f88355e13d4ed06c0db36c39b22a2a66f642",
+        "receiver": "0",
+        "sender": "0",
+        "status": 3,
+        "status_string": "asset issued",
+        "txId": "77008a76aa4b4da697587040b2d21f1e",
+        "tx_type": 2,
+        "tx_type_string": "asset issue",
+        "value": 500000000
     }]
 }
 ```
@@ -660,12 +679,12 @@ Get transactions list.
 
 ### TX statuses
 ```
-Pending (0)     - initial state, a transaction is created, but not sent nowhere
-InProgress (1)  - "Waiting for Sender/Waiting for Receiver" - to indicate that sender or receiver should come online to initiate the transaction
-Canceled (2)    - "Cancelled" (by Sender, due to Rollback)
-Completed (3)   - a transaction is completed
+Pending (0)     - initial state, transaction is created, but not sent nowhere
+InProgress (1)  - "Waiting for Sender/Waiting for Receiver". For simple transactions indicates that sender or receiver should come online to initiate the transaction. For asset issue/consume/info transactions indicates that transaction is being assembled.
+Canceled (2)    - "Cancelled" (by sender or due to rollback)
+Completed (3)   - transaction is completed/asset issued/asset consumed/asset confirmed
 Failed (4)      - failed for some reason
-Registering (5) - a transaction is taken care by the blockchain, some miner needs to PoW and to add it to a block, the block should be added to the blockchain
+Registering (5) - a transaction is taken care by the blockchain, some miner needs to PoW and to add it to a block, the block should be added to the blockchain or waiting for asset info response
 ```
 
 ### TX types
