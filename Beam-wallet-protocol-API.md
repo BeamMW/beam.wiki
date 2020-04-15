@@ -810,13 +810,6 @@ Get list of all unlocked UTXOs.
 * `count` number of UTXO to get, by default all the UTXOs are returned.
 * `skip` number of UTXO to skip, default is `0`.
 
-By default method returns only BEAM coins. To get asset coins use 
-
-* `assets` bool, false by default. If true all BEAM & assets coins are returned. Present starting from v5.0. 
-* `filter.asset_id` return only asset coins with given asset id, 0 for BEAM coins. Present starting from v5.0.
-
-If `assets` is set to false and `filter.asset_id` is non-zero `assets` param overrides `filter.asset_id` and 0 UTXOs are returned.
-
 `<--`
 ```json
 {
@@ -837,7 +830,13 @@ If `assets` is set to false and `filter.asset_id` is non-zero `assets` param ove
 }
 ```
 
-Assets example
+By default method returns only BEAM coins. To get asset coins use 
+
+* `assets` bool, false by default. If true all BEAM & assets coins are returned. Present starting from v5.0. 
+* `filter.asset_id` return only asset coins with given asset id, 0 for BEAM coins. Present starting from v5.0.
+
+`assets` param overrides `filter.asset_id`. If `assets` is set to false and `filter.asset_id` is non-zero then no UTXOs are returned.
+
 `-->`
 ```json
 {
@@ -845,6 +844,7 @@ Assets example
     "id": 1236,
     "method": "get_utxo",
     "params": {
+        "assets": true,
         "filter": {
             "asset_id": 1
         }
