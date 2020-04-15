@@ -468,6 +468,8 @@ Retrieve full info about any registered asset and save in a local database. If a
 }
 ```
 OR
+
+`-->`
 ```json
 {
     "jsonrpc":"2.0", 
@@ -480,9 +482,10 @@ OR
 }
 ```
 
-* `asset_id` asset id to retrieve info about. Can be used for any asset, even if you don't own it.
+* `asset_id` asset id to retrieve info about. Can be used for any asset even if you don't own it.
 * `asset_meta` asset metadata to retrieve info about. You can query info via meta only for assets you own.
 * `txId` optional, provide your own transaction ID
+
 
 `<--`
 ```json
@@ -498,7 +501,7 @@ OR
 Returns transaction id or error code. 
 
 ## tx_cancel
-Cancels running transaction, return `true` if successfully canceled or error with the reason.
+Cancels running transaction
 
 `-->`
 ```json
@@ -522,10 +525,11 @@ Cancels running transaction, return `true` if successfully canceled or error wit
     "result": true
 }
 ```
+Returns `true` if successfully canceled or error with the reason.
+
 
 ## tx_status
-
-Get status & extend information about a single transaction by transaction id. Example below is given for a simple transaction. Different transaction types have different status records. Consult [tx_list](#tx_list) method description for details.
+Get status & extended information about a single transaction by its transaction id. Example below is given for a simple transaction. Different transaction types have different status records. Consult [tx_list](#tx_list) method description for details.
  
 `-->`
 ```json
@@ -643,10 +647,18 @@ Get transactions list.
     }]
 }
 ```
-* `token` retuned only in case if transaction was started with token
+* `token` retuned only in case if transaction was started with token.
+* `height` and `confirmations` will be absent if transaction isn't in chain for simple transactions / asset info is not received for asset info transaction.
+* `sender_identity` and `receiver_identity` are present if both participants provided these.
+* `status_string` is a string representation of `status` parameter.
+* `asset_meta` is an asset metadata string. Present from v5.0.
+* `tx_type` is present starting from v5.0.
+* `tx_type_string` is a string representation of tx_type parameter. Present starting from v5.0.
+* `asset_id` is returned starting from v5.0. For BEAM transactions it is always 0, for transactions that involve assets (including send/receive) it is an asset id. Can be 0 for asset info transaction if transaction was started with asset_meta and asset has been not found.
+* `asset_meta` is an asset metadata string. Returned starting from v5.0. Always present for asset issue & consume transactions. Can be empty for asset info transaction if it was started with asset_id and asset was not found.
+* `kernel` is not returned for asset info transactions. These transactions do not have any kernel and only query node for information.
 
-
-### TX statuses description
+### TX statuses
 ```
 Pending (0)     - initial state, a transaction is created, but not sent nowhere
 InProgress (1)  - "Waiting for Sender/Waiting for Receiver" - to indicate that sender or receiver should come online to initiate the transaction
@@ -656,11 +668,7 @@ Failed (4)      - failed for some reason
 Registering (5) - a transaction is taken care by the blockchain, some miner needs to PoW and to add it to a block, the block should be added to the blockchain
 ```
 
-`status_string` is a string representation of `status` parameter.
-
-`tx_type` is returned starting from v5.0
-
-### TX types description
+### TX types
 ```
 simple (0) - simple transaction, send/receive BEAM or asset
 reserved (1) - currently not returned 
@@ -670,16 +678,6 @@ reserved (4) - currently not returned
 reserved (5) - currently not returned 
 asset info (6) - asset info transaction, receive full asset information from blockchain
 ```
-
-`tx_type_string` is a string representation of tx_type parameter. Returned starting from v5.0.
-
-`height` and `confirmations` will be absent if a transaction isn't in chain.
-
-`asset_id` is always returned starting from v5.0. For BEAM transactions it is always 0, for transactions that involve assets (including send/receive) it is an asset id. Can be 0 for asset info transaction if transaction was started with asset_meta and asset has been not found.
-
-`asset_meta` is an asset metadata string. Returned starting from v5.0. Always present for asset issue & consume transactions. Can be empty for asset info transaction if it was started with asset_id and asset was not found.
-
-`kernel` is not returned for asset info transactions. These transactions do not have any kernel and only query node for information.
 
 N.B. tx_list does not return swap, asset register, asset unregister transactions. Transactions are sorted by height in a descending order.
 
