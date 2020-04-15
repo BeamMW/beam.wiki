@@ -415,6 +415,7 @@ Burns existing asset coins. You must own the asset itself as well as asset coins
 }
 ```
 OR
+
 `-->`
 ```json
 {
