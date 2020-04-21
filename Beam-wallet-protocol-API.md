@@ -1039,10 +1039,14 @@ edit_address        - write access
 tx_send             - write access
 tx_status           - read access
 tx_split            - write access
+tx_asset_issue      - write access
+tx_asset_consume    - write access
+tx_asset_info       - write access
 tx_cancel           - write access
 get_utxo            - read access
 tx_list             - read access
 wallet_status       - read access
+get_asset_info      - read access
 generate_tx_id      - read access
 export_payment_proof- read access
 verify_payment_proof- read access
