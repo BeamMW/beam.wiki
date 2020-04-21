@@ -986,6 +986,8 @@ Exports payment proof for given `txId`.
 
 * `payment_proof` is a hex-encoded byte buffer which contains information about sender, receiver, amount and kernel, signed with receiver's private key. This info could be unpacked and verified using [verify_payment_proof](#verify_payment_proof) method by the third party. Receiver creates a payment proof in order give receiver an ability to proof that actual payment was made. Sender does not sign transaction if receiver does not provide him this evidence.
 
+**NB** Payment proofs for asset transaction are supported starting from v5.0. These proofs cannot be verified by earlier clients/APIs versions. Regular BEAM payment proofs still would be accepted by earlier versions of clients/APIs.
+
 ## verify_payment_proof
 Verifies the `payment_proof`.
 
@@ -1010,6 +1012,7 @@ Verifies the `payment_proof`.
     "result": 
     {
         "is_valid": true,
+        "asset_id": true,
         "sender":   "9f28991ef543253c8b6a2caf15cf99e23fb9c2b4ca30dc463c8ceb354d7979e",
         "receiver": "ef7d4255dd5e885200648abe5826d8e0ba0157d3e8cf9c42dcc8258b036986e5",
         "amount":   2300000000,
@@ -1022,6 +1025,7 @@ Verifies the `payment_proof`.
 * `sender` sender's SBBS address
 * `receiver` is a receiver's SBBS address, is it is used to verify the signature 
 * `amount` amount sent by the transaction in groth
+* `asset_id` asset id of the transaction, 0 for BEAM. Returned starting from v5.0
 * `kernel` id of the kernel of this transaction
 
 ## IP whitelistening
