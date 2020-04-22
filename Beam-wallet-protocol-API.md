@@ -1075,7 +1075,7 @@ Also, don't forget to send a user `key` in every JSONRPC request to the API:
 ```
 
 ## TLS encryption
-Add `--use_tls=1` to enable TLS encryption. Also, you have to buy the certificates or create self signed certificates on your local machine and pass them using `--tls_cert` and `--tls_key` parameters.
+Add `--use_tls=1` to enable TLS encryption. Also, you have to buy certificates or create self signed certificates on your local machine and pass them using `--tls_cert` and `--tls_key` parameters.
 
 If you are only testing you can download the sample certificate and key files from here:  
 [Certificate  File](https://documentation.beam.mw/en/latest/_downloads/stratum.crt)  
