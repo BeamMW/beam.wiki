@@ -95,7 +95,8 @@ Finally the transcript is the following:
 * oracle <-- `N' (public nonce of the Schnorr's multi-signature)
 * oracle --> Challenge for `Commitment`
 * oracle --> Challenge for `SpendPk
+* <-- Schnorr's multi-signature: `kG`, `kH`
 * oracle <-- Sigma protocol part 1 (A, B, C, D, G-vector)
 * oracle --> Challenge for Sigma protocol
-* oracle <-- Sigma protocol part 2 (a, c, r, f-vector)
+* <-- Sigma protocol part 2 (a, c, r, f-vector)
 
