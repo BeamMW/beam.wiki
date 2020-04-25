@@ -75,7 +75,7 @@ Proves the following:
 * Generalized Schnorr's signature proves `Commitment` is indeed of the form k•G + H'•v.
 * Serial number `s` is derived from `SpendPk`
 * Biased Sigma protocol is used for the rest:
-   * The Bias is: `Commitment + s•G`
+   * The Bias is: `Commitment + s•J`
    * The proof is in terms of `G`-generator only.
    * Witness data is the blinding factor difference.
 
