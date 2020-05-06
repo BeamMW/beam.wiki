@@ -198,13 +198,14 @@ Get all the addresses in the wallet.
         "expired": true,
         "comment": "",
         "own": true,
-        "ownIDBase64": "MjM=",
+        "own_id": 16730903,
+        "own_id_str": "16730903",
         "identity": "2d8738b0424ad50631e902fab655e7e1795fbb8d92d47c4c8df7336870fcadf5"
     }] 
 }
 ```
-
-* `ownIDBase64` index used to generate given address
+* `own_id` unsigned 64 bit index used to generate given address
+* `own_id_str` string representation of index used to generate given address (for JavaScript)
 * `identity` identity linked to the given address.
 
 ### Identity
