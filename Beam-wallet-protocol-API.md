@@ -794,7 +794,7 @@ Starting from v5.0 assets support has been added. This significantly changes API
 
 * `totals` is an array of totals per asset. 
 * `asset_id` denotes asset type. For BEAM `asset_id` is always 0. 
-* Maximum asset emission is 2^128-1 so total values might be quite big. To ensure compatibility with JavaScript raw number (`available`, `maturing` &c.) returned only if it is less than or equal to `Number.MAX_SAFE_INTEGER` (2^53-1). If total's value is greater than `Number.MAX_SAFE_INTEGER` only corresponding string representation (`xxxx_str`) is returned.
+* Maximum asset emission is 2<sup>128</sup>-1. To ensure compatibility with JavaScript raw number (`available`, `maturing` &c.) returned only if it is less than or equal to `Number.MAX_SAFE_INTEGER` (2<sup>53</sup>-1). If total's value is greater than `Number.MAX_SAFE_INTEGER` only corresponding string representation (`xxxx_str`) is returned.
 
 ## get_utxo
 Get list of all unlocked UTXOs.
