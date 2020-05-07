@@ -767,32 +767,34 @@ Starting from v5.0 assets support has been added. This significantly changes API
     "totals": [
       {
         "asset_id": 0,
-        "available": 432000000000,
-        "maturing": 0,
+        "available": 303000000000,
+        "available_str": "303000000000",
+        "maturing": 8000000000,
+        "maturing_str": "8000000000",
         "receiving": 0,
-        "sending": 0
+        "receiving_str": "0",
+        "sending": 0,
+        "sending_str": "0"
       },
       {
         "asset_id": 1,
-        "available": 400000000,
+        "available": 2000000000,
+        "available_str": "2000000000",
         "maturing": 0,
+        "maturing_str": "0",
         "receiving": 0,
-        "sending": 0
-      },
-      {
-        "asset_id": 2,
-        "available": 0,
-        "maturing": 0,
-        "receiving": 0,
-        "sending": 0
+        "receiving_str": "0",
+        "sending": 0,
+        "sending_str": "0"
       }
     ]
   }
 }
 ```
 
-`totals` is an array of totals per asset. `asset_id` denotes asset type. For BEAM `asset_id` is always 0.
-
+* `totals` is an array of totals per asset. 
+* `asset_id` denotes asset type. For BEAM `asset_id` is always 0. 
+* Maximum asset emission is 2^128-1 so total values might be quite big. To ensure compatibility with JavaScript raw number (available, maturing &c.) returned only if it is less than or equal to Number.MAX_SAFE_INTEGER (2^53-1). If total's value is greater than Number.MAX_SAFE_INTEGER only corresponding string representation (xxxx_str) is returned.
 
 ## get_utxo
 Get list of all unlocked UTXOs.
