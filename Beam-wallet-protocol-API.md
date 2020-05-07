@@ -941,7 +941,7 @@ Returns full asset info or error code.
 
 * `asset_id` asset id
 * `metadata` asset metadata
-* `emission` & `emission_str` total asset emission. Maximum asset emission is 2<sup>128</sup>-1. To ensure compatibility with JavaScript raw number returned only if it is less than or equal to Number.MAX_SAFE_INTEGER (2<sup>53</sup>-1). If asset emission is greater than Number.MAX_SAFE_INTEGER only corresponding string representation is returned.
+* `emission` & `emission_str` total asset emission. Maximum asset emission is 2<sup>128</sup>-1. To ensure compatibility with JavaScript raw number returned only if it is less than or equal to `Number.MAX_SAFE_INTEGER` (2<sup>53</sup>-1). If asset emission is greater than `Number.MAX_SAFE_INTEGER` only corresponding string representation is returned.
 * `isOwned` is 1 if you own this asset
 * `lockHeight` last block when asset emission turned to/from 0
 * `refreshHeight` block at which asset information has been received
