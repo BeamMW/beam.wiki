@@ -916,7 +916,7 @@ OR
 }
 ```
 
-* `asset_id` asset id to retrieve info about. Can be used for any asset, even if you don't own it.
+* `asset_id` asset id to retrieve info about. Can be used for any asset even if you don't own it.
 * `asset_meta` asset metadata to retrieve info about. You can query info via meta only for assets you own.
 
 `<--`
@@ -926,17 +926,25 @@ OR
     "jsonrpc": "2.0",
     "result": 
     {
-        "assetId": 1,
+        "asset_id": 1,
+        "emission": 2000000000,
+        "emission_str": "2000000000",
         "isOwned": 1,
-        "lockHeight": 2872,
-        "metadata": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth",
-        "ownerId": "1938e8656b6b1616dca74c6278b898dee51ec2e1c98507631a6c464aaeb9ff3e",
-        "refreshHeight": 3308,
-        "value": 200000000
+        "lockHeight": 39,
+        "metadata": "STD:N=NAME;SN=SNM;UN=UNIT;NTHUN=NTHUNIT",
+        "ownerId": "0ae08a49e018e98177774294107dc033790b87538e54a20e99c6b98f1dbd39ce",
+        "refreshHeight": 927
     }
 }
 ```
 Returns full asset info or error code.
+
+* `asset_id` asset id
+* `metadata` asset metadata
+* `emission` & `emission_str` total asset emission. Maximum asset emission is 2128-1. To ensure compatibility with JavaScript raw number (available, maturing &c.) returned only if it is less than or equal to Number.MAX_SAFE_INTEGER (253-1). If asset emission is greater than Number.MAX_SAFE_INTEGER only corresponding string representation is returned.
+* `isOwned` is 1 if you own this asset
+* `lockHeight` last block when asset emission turned to/from 0
+* `refreshHeight` block at which asset information has been received
 
 ## generate_tx_id
 Generates ID for a transaction.
