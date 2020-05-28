@@ -181,7 +181,7 @@ Asset unregistration can be performed only via CLI. There is no API call for ass
 
 ## <a name="assetinfo">Getting Asset Info</a>
 
-Asset info can be received from node using `asset_info` command for any asset registered on chain and stores the received info in a local database for future usage.
+Asset info can be received from node using `asset_info` command for any asset registered on chain. `asset_info` command stores the received info in a local database for future usage.
 
 ```
 ./beam-wallet asset_info --pass 1 -n 127.0.0.1:10000 --asset_id 1 --enable_assets
