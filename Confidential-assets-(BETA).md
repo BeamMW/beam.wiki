@@ -14,6 +14,10 @@ Information about Assets UTXOs/Shielded Coins/Assets Transactions/Assets Summary
 
 All fees (transaction fees and registration deposit) are always paid in BEAMs/Groth. It is not possible to pay any fees using assets.
 
+**Asset Owner**
+
+`Asset Owner` is the person (wallet) which registered the asset. Asset owner owns private key used for signing asset issue/consume/unreg operations.
+
 <a name="assetid">**Asset ID**</a>
 
 `Asset ID` is an unsigned integer associated with the asset. Asset is known to the world by its asset id. Asset operations are performed using its asset id. Node assigns asset id during the asset registration process and uses the first id available. 
@@ -39,7 +43,7 @@ Asset becomes locked every time when its total emission reaches 0 or leaves 0. C
 Restricted operations are the following:
 
 * Asset unreg
-* Asset send/receive to/by anybody except the asset owner
+* Asset receive by anybody except the asset owner
 
 **Restore**
 
