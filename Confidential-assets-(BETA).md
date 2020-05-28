@@ -79,7 +79,7 @@ The following meta keys are mandatory:
 
 **Asset ID**
 
-After successful asset registration it is associated with the `Asset ID` issued by the node. Asset becomes known to the world by its ID. Asset id is used in any asset operations performed by any person other than the asset owner. Asset owner can perform asset operations using asset meta as well as asset id. Consult the [`Asset ID`](#assetid) section for more detail.
+After successful asset registration it is associated with the `Asset ID` issued by the node. Asset becomes known to the world by its ID. Asset id is used in any asset operations performed by any person. Asset owner can perform asset operations using as asset id or asset meta. Consult the [`Asset ID`](#assetid) section for more detail.
 
 **Lock Period**
 
