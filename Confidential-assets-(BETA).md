@@ -22,7 +22,9 @@ Technically there can be a situation when one asset is unregistered, asset id be
 
 **Asset Info**
 
-`Asset info` is information about the asset. It includes asset metadata, total emission and lock height. Asset info is received by the wallet automatically during asset transactions or can be requested manually using [`asset_info`](#assetinfo) command. Some parts of asset info are valid only at the height asset info has been received (`refresh height`). In subsequent blocks total asset emission can be changed. Asset can be unregistered. This invalidates all the asset information associated with the particular asset id.
+`Asset info` is information about the asset. It includes asset metadata, total emission and lock height. Asset info is received by the wallet automatically during asset transactions or can be requested manually using [`asset_info`](#assetinfo) command. Asset info is received by transactions only when cached data cannot be used. 
+
+Some parts of asset info are valid only at the height asset info has been received (`refresh height`). In subsequent blocks total asset emission can be changed. Asset can be unregistered. This invalidates all the asset information associated with the particular asset id.
 
 <a name="limits">**Limits**</a>
 
