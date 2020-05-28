@@ -18,7 +18,7 @@ All fees (transaction fees and registration deposit) are always paid in BEAMs/Gr
 
 `Asset ID` is an unsigned integer associated with the asset. Asset is known to the world by its asset id. Asset operations are performed using its asset id. Node assigns asset id during the asset registration process and uses the first id available. 
 
-Technically there can be a situation when one asset is unregistered, asset id becomes available and the next registered asset takes the id that has been previously used. [`Lock period`](#lock) is used to ensure that asset receiver would never receive an unexpected (forged) asset.
+Technically there can be a situation when one asset is unregistered, asset id becomes available and the next registered asset takes the id that has been previously used. [`Lock period`](#lock) is introduced to ensure that asset receiver would never receive an unexpected (forged) asset.
 
 **Asset Info**
 
