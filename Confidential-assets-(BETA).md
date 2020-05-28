@@ -232,6 +232,10 @@ View Lelantus Asset transactions
 
 Asset info/UTXOs/Transactions can be displayed without `--enable_assets` flag
 
+**Orphaned transactions**
+
+Asset transactions that do not include asset id would be displayed as `orphaned`. This can occur when transaction has been started with `--asset_meta` flag and no valid asset id has been associated with the transaction while it was running. For example it can happen if you have tried to register an asset but there is not enough BEAMs to pay registration fee.
+
 ## Sending assets
 
 Asset can be sent using regular `send` command. The only difference from regular BEAM transaction is the `--asset_id` and `--enable_assets` parameters.
