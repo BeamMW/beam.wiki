@@ -174,6 +174,16 @@ Asset information is forcibly refreshed (received from node) during this operati
 
 Asset unregistration can be performed only via CLI. There is no API call for asset unregistration for safety reasons.
 
+## Asset Info
+
+Asset info can be received from node using `asset_info` command for any asset registered on chain and stores the received info in a local database for future usage.
+
+```
+./beam-wallet asset_info --pass 1 -n 127.0.0.1:10000 --asset_id 1 --enable_assets
+```
+
+`asset_info` command always receives the latest information from node. To view locally stored information regular `info` command should be used with `--assets` or `--asset_id ID` parameters.
+
 ## Sending assets
 
 Asset can be sent using regular `send` command. The only difference from regular BEAM transaction is the `--asset_id` and `--enable_assets` parameters.
@@ -215,16 +225,6 @@ Asset cannot be received by non-owner during the lock period. Transaction would 
 Receive operation does not refresh asset info if there are any unspent UTXOs of the asset being received in the wallet. If there are no unspent UTXOs asset info might be refreshed if wallet doesn't have info about the asset (first receive) or info is older than lock period duration.
 
 Asset ID is hidden during the receive transaction though it is visible that the transaction is performed on some asset. General Mimblewimble rules apply to the transaction. Amount, sender and receiver are not disclosed.
-
-## Asset Info
-
-Asset info can be received from node using `asset_info` command for any asset registered on chain and stores the received info in a local database for future usage.
-
-```
-./beam-wallet asset_info --pass 1 -n 127.0.0.1:10000 --asset_id 1 --enable_assets
-```
-
-`asset_info` command always receives the latest information from node. To view locally stored information regular `info` command should be used with `--assets` or `--asset_id ID` parameters.
 
 ## Lelantus & one-sided payments
 
