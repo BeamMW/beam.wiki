@@ -24,7 +24,7 @@ All fees (transaction fees and registration deposit) are always paid in BEAMs/Gr
 
 <a name="limits">**Limits**</a>
 
-Maximum Asset emission is 2<sup>128</sup>-1 asset nth units. Maximum amount for a single asset transaction (issue, consume, send, receive &c) is 2<sup>64</sup>-1 asset nth units.
+Maximum Asset emission is 2<sup>128</sup>-1 asset nth units. Maximum amount for a single asset transaction (issue, consume, send, receive &c.) is 2<sup>64</sup>-1 asset nth units.
 
 <a name="lock">**Lock period**</a>
 
