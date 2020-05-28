@@ -257,7 +257,7 @@ Asset info can be displayed without the `--enable_assets` flag
 
 **Orphaned transactions**
 
-Asset transactions that do not include asset id would be displayed as `orphaned`. This can occur when transaction has been started with `--asset_meta` param and no valid asset id has been associated with the transaction while it was running. For example it can happen if you have tried to register an asset but there is not enough BEAM to pay registration fee.
+Asset transactions that do not include asset id would be displayed as `orphaned`. This can occur when transaction has been started with `--asset_meta` param and no valid asset id has been associated with the transaction while it was running. For example it can happen if you have tried to register an asset but there is not enough BEAM to pay the registration fee.
 
 ## Sending assets
 
