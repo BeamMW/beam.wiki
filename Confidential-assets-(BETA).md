@@ -2,13 +2,13 @@
 
 **Assets Support**
 
-Confidential Assets support requires `Fork2` and at least `v5.0` CLI/API. Any asset operation before `Fork2` would fail with the `AssetsDisabledFork2 (45)` error code.
+Confidential Assets ("СA") support requires `Fork2` and at least `v5.0` CLI/API. Any CA operation before `Fork2` would fail with the `AssetsDisabledFork2 (45)` error code.
 
-In `v5.0` Confidential Assets support is disabled by default to avoid compatibility issues. In the GUI wallet confidential assets support cannot be enabled at the moment. All incoming CA transactions would be rejected by the GUI wallet with the `AssetsDisabled (43)` error code. Rejected asset transactions are not displayed by the GUI wallet. Full GUI assets support is planned for v5.1.
+In `v5.0` CA support is disabled by default to avoid compatibility issues. In the GUI wallet CA support cannot be enabled at the moment. All incoming CA transactions would be rejected by the GUI wallet with the `AssetsDisabled (43)` error code. Rejected CA transactions are not displayed by the GUI wallet. Full GUI assets support is planned for v5.1.
 
 In the CLI and API `--enable_assets` flag should be specified to perform any CA transaction. Without this flag CA transactions would be rejected with the `AssetsDisabled (43)` error code.
 
-Information about Asset UTXOs/Shielded Coins/Asset Transactions/Asset Summary can be displayed using `--assets` or `--asset_id ID` flag added to the corresponding command.
+Information about Assets UTXOs/Shielded Coins/Assets Transactions/Assets Summary can be displayed using `--assets` or `--asset_id ID` parameters added to the corresponding commands.
 
 **Fees**
 
