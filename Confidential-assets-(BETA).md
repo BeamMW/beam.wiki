@@ -37,7 +37,7 @@ Restricted operations are the following:
 * Asset unreg
 * Asset send/receive to/by anybody except the asset owner
 
-** Restore **
+**Restore**
 
 General rules apply to the restore process. You can restore your UTXOs but not transactions. To restore shielded 
 UTXOs node used for the restore process should be running with your owner key.
