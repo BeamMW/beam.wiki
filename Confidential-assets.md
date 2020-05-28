@@ -1,9 +1,9 @@
 **THE TEXT BELOW IS KEPT FOR HISTORICAL REASONS**
 
-**TECHNICAL DETAILS ABOUT THE CURRENT CA IMPLEMENTATION WOULD BE ADDED SOON**
+Consult the [MW CLA](https://github.com/BeamMW/beam/wiki/MW-CLA) section for the Confidential Assets implementation details
 
-Consult [Confidential assets (BETA)
-](https://github.com/BeamMW/beam/wiki/Confidential-assets-(BETA)) section for the CA tutorial
+Consult the [Confidential assets (BETA)
+](https://github.com/BeamMW/beam/wiki/Confidential-assets-(BETA)) section for the Confidential Assets tutorial
 
 ***
 
