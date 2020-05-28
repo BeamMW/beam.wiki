@@ -1,4 +1,4 @@
-Consult the [MW CLA](https://github.com/BeamMW/beam/wiki/MW-CLA) section for the Confidential Assets implementation details
+Consult the [MW CLA](https://github.com/BeamMW/beam/wiki/MW-CLA) section for Confidential Assets implementation details
 
 Consult the [Confidential assets (BETA)
 ](https://github.com/BeamMW/beam/wiki/Confidential-assets-(BETA)) section for the Confidential Assets tutorial
