@@ -197,6 +197,8 @@ Asset info can be received from node using `asset_info` command for any asset re
 
 `asset_info` command always receives the latest information from node. To view locally stored information regular `info` command should be used with `--assets` or `--asset_id ID` parameters.
 
+Asset owner can query asset info using asset meta (`--asset_meta "STD:....`) as well. Non-owners can use only asset id.
+
 ## Displaying Assets 
 
 By default CLI wallet doesn't display any information about assets you own or have. To view assets info, assets UTXOs & assets transactions `--assets` (for all assets) or `--asset_id ID` (for a specific asset) params should be used.
