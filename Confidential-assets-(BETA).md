@@ -20,7 +20,7 @@ All fees (transaction fees and registration deposit) are always paid in BEAM/Gro
 
 **Asset Info**
 
-`Asset info` is information about the asset. It includes asset metadata, total emission and lock height. Asset info is received by the wallet automatically during asset transactions or can be requested manually. Asset info is valid only at the height it has been received. In subsequent blocks total asset emission can be changed or asset can be unregistered. 
+`Asset info` is information about the asset. It includes asset metadata, total emission and lock height. Asset info is received by the wallet automatically during asset transactions or can be requested manually. Asset info is valid only at the height it has been received (`refresh height`). In subsequent blocks total asset emission can be changed or asset can be unregistered. 
 
 <a name="limits">**Limits**</a>
 
