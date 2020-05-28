@@ -196,7 +196,7 @@ Send transaction doesn't refresh asset info. Asset ID is hidden during the send 
 
 ## Receiving assets
 
-CLI wallet receives assets automatically if it is running (listens) with the `--assets_enable` options. If assets are not enabled all incoming asset transaction would be rejected with the `AssetsDisabled (43)` error code. Process of receiving assets is mostly identical to the receiving of regular BEAMs.
+CLI wallet receives assets automatically if it is running (listens) with the `--assets_enable` option. If assets are not enabled all incoming asset transaction would be rejected with the `AssetsDisabled (43)` error code. Process of receiving assets is mostly identical to the receiving of regular BEAMs.
 
 **Lock period**
 
