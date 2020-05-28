@@ -1,3 +1,5 @@
+# General Notes
+
 **Assets Support**
 
 In v5.0 Confidential Assets support is forcibly disabled to avoid compatibility issues. In the GUI wallet confidential assets support cannot be enabled at the moment. All incoming CA transactions would be rejected by the GUI wallet with the `AssetsDisabled (43)` error code. GUI assets support is planned for v5.1.
