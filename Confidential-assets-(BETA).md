@@ -216,7 +216,15 @@ Receive operation does not refresh asset info if there are any unspent UTXOs of 
 
 Asset ID is hidden during the receive transaction though it is visible that the transaction is performed on some asset. General Mimblewimble rules apply to the transaction. Amount, sender and receiver are not disclosed.
 
-**Asset Info**
+## Asset Info
+
+Asset info can be received from node using `asset_info` command. Asset info can be received for any asset registered on chain.
+
+```
+./beam-wallet asset_info --pass 1 -n 127.0.0.1:10000 --asset_id 1
+```
+
+Asset info command stores the received info in a local database for future usage. 
 
 ## Lelantus & one-sided payments
 
