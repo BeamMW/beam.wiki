@@ -1,3 +1,12 @@
+**THE TEXT BELOW IS KEPT FOR HISTORICAL REASONS**
+
+**TECHNICAL DETAILS ABOUT THE CURRENT CA IMPLEMENTATION WOULD BE ADDED SOON**
+
+Consult [Confidential assets (BETA)
+](https://github.com/BeamMW/beam/wiki/Confidential-assets-(BETA)) section for the CA tutorial
+
+***
+
 MW can be extended to allows encoding multiple types of assets to be traded on the same blockchain. And it will only need a slight modifications to actually allow this.
 There are two types of assets that can be implemented: _predefined_ and _custom_. Each type has its advantages and limitations.
 
