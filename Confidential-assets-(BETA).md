@@ -174,7 +174,7 @@ Asset information is forcibly refreshed (received from node) during this operati
 
 Asset unregistration can be performed only via CLI. There is no API call for asset unregistration for safety reasons.
 
-## Asset Info
+## Getting Asset Info
 
 Asset info can be received from node using `asset_info` command for any asset registered on chain and stores the received info in a local database for future usage.
 
@@ -183,6 +183,40 @@ Asset info can be received from node using `asset_info` command for any asset re
 ```
 
 `asset_info` command always receives the latest information from node. To view locally stored information regular `info` command should be used with `--assets` or `--asset_id ID` parameters.
+
+## Viewing Asset 
+
+By default CLI wallet doesn't display any information about assets you own or have. To view asset info, asset coins & asset transactions `--assets` or `--asset_id ID` params should be used.
+
+View asset info & asset coins
+
+```
+./beam-wallet info --pass 1 -n 127.0.0.1:10000 --asset_id 1
+```
+
+```
+./beam-wallet info --pass 1 -n 127.0.0.1:10000 --assets
+```
+
+View asset transactions
+
+```
+./beam-wallet info --pass 1 -n 127.0.0.1:10000 --asset_id 1 --tx_history
+```
+
+```
+./beam-wallet info --pass 1 -n 127.0.0.1:10000 --assets --tx_history
+```
+
+View shielded UTXOs
+
+```
+./beam-wallet info --pass 1 -n 127.0.0.1:10000 --asset_id 1 --shielded_utxos
+```
+
+```
+./beam-wallet info --pass 1 -n 127.0.0.1:10000 --assets --shielded_utxos
+```
 
 ## Sending assets
 
