@@ -2,7 +2,7 @@
 
 **Assets Support**
 
-Confidential Assets support requires `Fork2` & and at least `v5.0` CLI/API. Any asset operation before `Fork2` would fail with the `AssetsDisabledFork2 (45)` error code.
+Confidential Assets support requires `Fork2` and at least `v5.0` CLI/API. Any asset operation before `Fork2` would fail with the `AssetsDisabledFork2 (45)` error code.
 
 In `v5.0` Confidential Assets support is forcibly disabled to avoid compatibility issues. In the GUI wallet confidential assets support cannot be enabled at the moment. All incoming CA transactions would be rejected by the GUI wallet with the `AssetsDisabled (43)` error code. GUI assets support is planned for v5.1.
 
