@@ -218,7 +218,7 @@ Lelantus transactions fully support confidential assets. To insert to/extract as
 
 **Lock Period**
 
-Lock period rules do not apply to Lelantus transaction. Assets cannot be inserted to the pool and extracted from pool at any time.
+Lock period rules do not apply to Lelantus transactions. Assets can be inserted to the pool and extracted from the pool at any time.
 
 **Privacy**
 
