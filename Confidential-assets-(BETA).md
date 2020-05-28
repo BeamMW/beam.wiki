@@ -253,7 +253,7 @@ View Shielded (Lelantus) Asset transactions
 
 **Enable flag**
 
-Asset info can be displayed without `--enable_assets` flag
+Asset info can be displayed without the `--enable_assets` flag
 
 **Orphaned transactions**
 
