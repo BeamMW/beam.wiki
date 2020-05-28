@@ -1,1 +1,193 @@
-Edit
+<a name="assetid">**Enable assets**</a>
+
+**Fees**
+
+All fees (transaction fees and reg deposit) are always paid in BEAM/Groth. It is not possible to pay any fees using assets.
+
+<a name="assetid">**Asset ID**</a>
+
+`Asset ID` is an unsigned integer associated with the asset. Asset is known to the world by its `Asset ID`. Any asset operation can be performed using its ID. Node assigns `Asset ID` during the registration process and uses the first available slot. Technically there can be a situation when one asset is unregistered, asset id becomes available and the next registered asset takes the ID that has been previously used. [`Lock period`](#lock) is used to ensure that asset receiver would never receive an unexpected (forged) asset.
+
+<a name="limits">**Limits**</a>
+
+Maximum Asset emission is 2<sup>128</sup>-1 asset nth units. Maximum amount for a single asset transaction (issue, consume, send, receive &c) is 2<sup>64</sup>-1 asset nth units.
+
+<a name="lock">**Lock period**</a>
+
+Lock period is a timeframe when several asset operations are restricted for safety reasons. This ensures that asset will not be changed by the rollback or by the asset issuer and that any receiver of the asset transaction would receive exactly the expected asset.
+
+Asset becomes locked every time when its total emission reaches 0 or leaves 0. Currently the lock period duration is set to `1440` blocks (24 hours roughly).
+
+Restricted operations are the following:
+
+* Asset unreg
+* Asset send/receive to/by anybody except the asset owner
+
+# Working with assets
+
+## Asset registration
+
+Before asset can be used it should be registered on chain using the `asset_reg` command:
+
+```
+./beam-wallet asset_reg --pass 1 -n 127.0.0.1:10000 --asset_meta "STD:N=Beam Coin;SN=BEAM;UN=Beam;NTHUN=Groth;CUSTOM1=VAL1;CUSTOM2=VAL2" --fee 100 --enable_assets 
+```
+
+You must specify your wallet password, node address, asset meta, optional transaction fee and add `--enable_assets` flag. 
+
+**Fees**
+
+There is a fixed fee for asset registration of 1000 BEAMs. This fee is mandatory, cannot be changed and deduced from your wallet automatically. Registration fee ensures that network would not be spammed with dummy assets. Registration fee is returned to the owner of the asset as soon as the asset is unregistered. So basically 1000 BEAMs are locked for the asset lifetime. You must also pay regular transactions fees. The `--fee` option applies only to the transaction fee, not the registration fee.
+
+**Asset meta** 
+
+Asset meta is a byte buffer associated with the asset and stored on chain. It is provided on registration and cannot be changed afterwards. Currently CLI expects UTF8 string with several mandatory `Key=Value` pairs. Asset meta accepted by the CLI must start with the `STD:` prefix. `Key=Value` pairs must be separated by the semicolon `;` Asset meta can include optional `Key=Value` pairs separated from the STD keys by the semicolon. Maximum asset meta size is 16KB (16,384 bytes).
+
+The following meta keys are mandatory:
+
+  * `N=` Human-readable asset name, for example `Beam Coin`
+  * `SN=` Human-readable short name/asset code, for example `BEAM`
+  * `UN=` Human-readable asset unit name, for example `Beam`
+  * `NTHUN=` Human-readable smallest asset unit name (nth-unit name), for example `Groth`
+
+**Asset ID**
+
+After successful asset registration it is associated with the `Asset ID` issued by the node. Asset becomes known to the world by its ID. Asset ID is used in any asset operations performed by any person other than the asset owner. Consult the [`Asset ID`](#assetid) section for more detail.
+
+**Lock Period**
+
+Immediately after asset registration it becomes locked for 24h hours. Consult the [`Lock period`](#lock) section for more details.
+
+**Privacy**
+
+Transaction kernel including all the asset meta becomes visible to the world. Node would know that you/your IP is the owner of the asset.
+
+**API Restriction**
+
+Asset registration can be performed only via CLI. There is no API call for asset registration for safety reasons.
+
+## Asset issue
+
+After asset registration its total emission is set to 0. Before performing any asset transactions owner must mint (issue) asset coins using the `issue` command. Only asset owner can mint asset coins.
+
+```
+./beam-wallet issue --pass 1 --asset_id 1 -n 127.0.0.1:10000 --amount 10 --fee 100 --enable_assets
+```
+
+```
+./beam-wallet issue --pass 1 --asset_meta "STD:N=Beam Coin;SN=BEAM;UN=Beam;NTHUN=Groth;CUSTOM1=VAL1;CUSTOM2=VAL2" -n 127.0.0.1:10000 --amount 10 --fee 100 --enable_assets
+```
+
+You must specify your wallet password, node address, asset id or asset meta, issue amount, optional transaction fee and add `--enable_assets` flag.
+
+**Fees**
+
+Asset emission is absolutely free. You can mint as many coins as you want. You pay only regular transaction fee.
+
+**Limits**
+
+Maximum Asset emission is 2<sup>128</sup>-1 asset nth units. Maximum amount for a single issue transaction is 2<sup>64</sup>-1 asset nth units.
+
+**Lock Period**
+
+If after the issue operation total asset emission leaves 0 asset becomes locked. Consult the [`Lock period`](#lock) section for more details. Asset issue can be performed even if asset is locked. Subsequent asset issue operations do not extend the lock period.
+
+**Privacy**
+
+Asset information is forcibly refreshed (received from node) during this operation. Operation fails if node doesn't confirm the asset. Transaction kernel including the issued asset amount becomes visible to the world. Node would know that you/your IP is the owner of the asset.
+
+## Asset consume
+
+Owner of the asset can consume (burn) asset coins. To burn the asset you must both be the owner of the asset and the owner of the particular coin/utxo. Asset can be consumed using the `consume` command.
+
+```
+./beam-wallet consume --pass 1 --asset_id 1 -n 127.0.0.1:10000 --amount 10 --fee 100 --enable_assets
+```
+
+```
+./beam-wallet issue --pass 1 --asset_meta "STD:N=Beam Coin;SN=BEAM;UN=Beam;NTHUN=Groth;CUSTOM1=VAL1;CUSTOM2=VAL2" -n 127.0.0.1:10000 --amount 10  --fee 100 --enable_assets
+```
+
+You must specify your wallet password, node address, asset id or asset meta, consume amount, optional transaction fee and add `--enable_assets` flag.
+
+**Fees**
+
+Asset consuming is absolutely free. You pay only regular transaction fee.
+
+**Limits**
+
+Maximum amount for a single consume transaction is 2<sup>64</sup>-1 asset nth units.
+
+**Lock Period**
+
+If after the consume operation total asset emission reaches 0 asset becomes locked. Consult the [`Lock period`](#lock) section for more details.
+
+**Privacy**
+
+Asset information is forcibly refreshed (received from node) during this operation. Operation fails if node doesn't confirm the asset. Transaction kernel including the consumed asset amount becomes visible to the world. Node would know that you/your IP is the owner of the asset.
+
+## Asset unreg
+
+Asset can be unregistered from chain by the owner. To unregister asset its emission should be 0 and it should be not locked. Asset is unregistered using the `asset_unreg` command.
+
+```
+./beam-wallet asset_unreg --pass 1 -n 127.0.0.1:10000 --asset_meta "STD:N=Beam Coin;SN=BEAM;UN=Beam;NTHUN=Groth;CUSTOM1=VAL1;CUSTOM2=VAL2" --fee 100  --enable_assets
+```
+
+```
+./beam-wallet asset_unreg --pass 1 -n 127.0.0.1:10000 --asset_id 1 --fee 100 --enable_assets
+```
+
+You must specify your wallet password, node address, asset meta or asset_id, optional transaction fee and add `--enable_assets` flag. 
+
+**Fees**
+
+Asset unregistration is free. You pay only regular transaction fee. This operation also returns 1000 BEAMs locked during the asset registration.
+
+**Asset ID** 
+
+Asset ID becomes free after this operation and can be used by another asset.
+
+**Limits**
+
+Maximum amount for a single consume transaction is 264-1 asset nth units.
+
+**Privacy**
+
+Asset information is forcibly refreshed (received from node) during this operation. Operation fails if node doesn't confirm the asset. Transaction kernel becomes visible to the world. Node would know that you/your IP is the owner of the asset.
+
+**API Restriction**
+
+Asset unregistration can be performed only via CLI. There is no API call for asset unregistration for safety reasons.
+
+## Sending assets
+
+Asset can be sent using regular `send` command. The only difference from regular BEAM transaction is the `--asset_id` and `--enable_assets` parameters.
+
+```
+./beam-wallet -n 127.0.0.1:10000 --pass 1 --command send -r 1ec08b72ea25cd471ec37f9088a1ae0dcb8f4526eff3b8ab38f8e23901e2adf48a2 --amount 5 --asset_id 1 --enable_assets
+```
+
+**Limits**
+
+Maximum amount for a single send transaction is 2<sup>64</sup>-1 asset nth units.
+
+**Enable flag**
+
+Both sender and receiver should specify `--enable_assets` flag in command line otherwise transaction would fail with the `AssetsDisabled (43)` error code. 
+
+**Lock period**
+
+Asset cannot be sent to non-owner during the lock period. Transaction would be rejected by the receiving party with the `AssetLocked (34)` error code.
+
+**Privacy**
+
+Send transaction doesn't refresh asset info. Asset ID is hidden during the send transaction. There is no way to know which asset is sent though it is visible that the transaction is performed on some asset. General Mimblewimble rules apply to the transaction. Amount, sender and receiver are not disclosed.
+
+## Receiving assets
+
+CLI wallet receives assets automatically if it is running (listens) with the `--assets_enable` options. If assets are not enabled all incoming asset transaction would be rejected with the `AssetsDisabled (43)` error code. Process of receiving assets is mostly identical to the receiving of regular BEAMs.
+
+**Lock period**
+
+Asset cannot be received by non-owner during the lock period. Transaction would be rejected by the receiving party with the `AssetLocked (34)` error code.
