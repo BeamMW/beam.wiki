@@ -1,3 +1,5 @@
+This documents describes Confidential Assets workflow. Consult the [MW CLA](https://github.com/BeamMW/beam/wiki/MW-CLA) section for Confidential Assets implementation details
+
 # Overview
 
 **Assets Support**
