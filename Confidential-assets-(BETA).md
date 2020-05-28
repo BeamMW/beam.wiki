@@ -228,7 +228,7 @@ View Lelantus Asset transactions
 ./beam-wallet info --pass 1 -n 127.0.0.1:10000 --assets --shielded_tx_history
 ```
 
-**Enable flag***
+**Enable flag**
 
 Asset info/UTXOs/Transactions can be displayed without `--enable_assets` flag
 
