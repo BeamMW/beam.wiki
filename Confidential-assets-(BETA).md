@@ -199,55 +199,55 @@ Asset info can be received from node using `asset_info` command for any asset re
 
 ## Displaying Assets 
 
-By default CLI wallet doesn't display any information about assets you own or have. To view asset info, asset UTXOs & asset transactions `--assets` (for all assets) or `--asset_id ID` (for a specific asset) params should be used.
+By default CLI wallet doesn't display any information about assets you own or have. To view assets info, assets UTXOs & assets transactions `--assets` (for all assets) or `--asset_id ID` (for a specific asset) params should be used.
 
 View asset info & asset UTXOs
 
 ```
-./beam-wallet info --pass 1 -n 127.0.0.1:10000 --asset_id 1
+./beam-wallet info --pass 1 --asset_id 1
 ```
 
 ```
-./beam-wallet info --pass 1 -n 127.0.0.1:10000 --assets
+./beam-wallet info --pass 1 --assets
 ```
 
 View asset transactions
 
 ```
-./beam-wallet info --pass 1 -n 127.0.0.1:10000 --asset_id 1 --tx_history
+./beam-wallet info --pass 1 --asset_id 1 --tx_history
 ```
 
 ```
-./beam-wallet info --pass 1 -n 127.0.0.1:10000 --assets --tx_history
+./beam-wallet info --pass 1 --assets --tx_history
 ```
 
 View shielded (Lelantus) asset UTXOs
 
 ```
-./beam-wallet info --pass 1 -n 127.0.0.1:10000 --asset_id 1 --shielded_utxos
+./beam-wallet info --pass 1 --asset_id 1 --shielded_utxos
 ```
 
 ```
-./beam-wallet info --pass 1 -n 127.0.0.1:10000 --assets --shielded_utxos
+./beam-wallet info --pass 1 --assets --shielded_utxos
 ```
 
 View Shielded (Lelantus) Asset transactions
 
 ```
-./beam-wallet info --pass 1 -n 127.0.0.1:10000 --asset_id 1 --shielded_tx_history
+./beam-wallet info --pass 1 --asset_id 1 --shielded_tx_history
 ```
 
 ```
-./beam-wallet info --pass 1 -n 127.0.0.1:10000 --assets --shielded_tx_history
+./beam-wallet info --pass 1 --assets --shielded_tx_history
 ```
 
 **Enable flag**
 
-Asset info/UTXOs/Transactions can be displayed without `--enable_assets` flag
+Asset info can be displayed without `--enable_assets` flag
 
 **Orphaned transactions**
 
-Asset transactions that do not include asset id would be displayed as `orphaned`. This can occur when transaction has been started with `--asset_meta` flag and no valid asset id has been associated with the transaction while it was running. For example it can happen if you have tried to register an asset but there is not enough BEAM to pay registration fee.
+Asset transactions that do not include asset id would be displayed as `orphaned`. This can occur when transaction has been started with `--asset_meta` param and no valid asset id has been associated with the transaction while it was running. For example it can happen if you have tried to register an asset but there is not enough BEAM to pay registration fee.
 
 ## Sending assets
 
@@ -287,7 +287,7 @@ Asset cannot be received by non-owner during the lock period. Transaction would 
 
 **Privacy**
 
-Receive operation does not refresh asset info if there are any unspent UTXOs of the asset being received in the wallet. If there are no unspent UTXOs asset info might be refreshed if wallet doesn't have info about the asset (first receive) or info is older than lock period duration.
+Receive operation does not refresh asset info if there are any unspent UTXOs of the asset being received in the wallet. If there are no unspent UTXOs asset info might be refreshed if wallet doesn't have info about the asset (first receive) or info is older than the lock period duration.
 
 Asset ID is hidden during the receive transaction though it is visible that the transaction is performed on some asset. General Mimblewimble rules apply to the transaction. Amount, sender and receiver are not disclosed.
 
