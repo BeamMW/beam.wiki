@@ -192,7 +192,7 @@ Asset cannot be sent to non-owner during the lock period. Transaction would be r
 
 **Privacy**
 
-Send transaction doesn't refresh asset info. Asset ID is hidden during the send transaction. There is no way to know which asset is sent though it is visible that the transaction is performed on some asset. General Mimblewimble rules apply to the transaction. Amount, sender and receiver are not disclosed.
+Send transaction doesn't refresh asset info. Asset ID is hidden during the send transaction though it is visible that the transaction is performed on some asset. General Mimblewimble rules apply to the transaction. Amount, sender and receiver are not disclosed.
 
 ## Receiving assets
 
@@ -201,3 +201,9 @@ CLI wallet receives assets automatically if it is running (listens) with the `--
 **Lock period**
 
 Asset cannot be received by non-owner during the lock period. Transaction would be rejected by the receiving party with the `AssetLocked (34)` error code.
+
+**Privacy**
+
+Receive operation does not refresh asset info if there are any unspent UTXOs of the asset being received in the wallet. If there are no unspent UTXOs asset info might be refreshed if wallet doesn't have info about the asset (first receive) or info is older than [`Lock period`](#lock). 
+
+Asset ID is hidden during the receive transaction though it is visible that the transaction is performed on some asset. General Mimblewimble rules apply to the transaction. Amount, sender and receiver are not disclosed.
