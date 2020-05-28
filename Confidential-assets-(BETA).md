@@ -12,7 +12,7 @@ Information about Assets UTXOs/Shielded Coins/Assets Transactions/Assets Summary
 
 **Fees**
 
-All fees (transaction fees and registration deposit) are always paid in BEAM/Groth. It is not possible to pay any fees using assets.
+All fees (transaction fees and registration deposit) are always paid in BEAMs/Groth. It is not possible to pay any fees using assets.
 
 <a name="assetid">**Asset ID**</a>
 
