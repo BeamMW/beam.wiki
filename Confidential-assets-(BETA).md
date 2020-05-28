@@ -83,7 +83,7 @@ After successful asset registration it is associated with the `Asset ID` issued 
 
 **Lock Period**
 
-Immediately after asset registration it becomes locked for 24h hours. Consult the [`Lock period`](#lock) section for more details.
+Immediately after the asset registration it becomes locked for 24h hours. Consult the [`Lock period`](#lock) section for more details.
 
 **Privacy**
 
