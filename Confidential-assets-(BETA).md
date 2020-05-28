@@ -199,9 +199,13 @@ Asset info can be received from node using `asset_info` command for any asset re
 
 Asset owner can query asset info using asset meta (`--asset_meta "STD:...."`) as well. Non-owners can use only asset id.
 
+**Fees**
+
+`asset_info` operation is free. You do not pay any fees.
+
 **Privacy**
 
-Asset info operation only communicates with the node and doesn't leave any traces in blockchain. Node would know that particular IP has been interested in given asset.
+`asset_info` operation only communicates with the node and doesn't leave any traces in the blockchain. Node would know that particular IP has been interested in given asset.
 
 ## Displaying Assets 
 
