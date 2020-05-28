@@ -216,7 +216,7 @@ Asset ID is hidden during the receive transaction though it is visible that the 
 
 Lelantus transactions fully support confidential assets. To insert to/extract asset from pool `--asset_id ID` option should be specified as well as `--enable_assets` flag. Refer [Lelantus CLI](https://github.com/BeamMW/beam/wiki/Lelantus-CLI) for details.
 
-**Lock Period***
+**Lock Period**
 
 Lock period rules do not apply to Lelantus transaction. Assets cannot be inserted to the pool and extracted from pool at any time.
 
