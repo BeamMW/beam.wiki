@@ -184,11 +184,11 @@ Asset info can be received from node using `asset_info` command for any asset re
 
 `asset_info` command always receives the latest information from node. To view locally stored information regular `info` command should be used with `--assets` or `--asset_id ID` parameters.
 
-## Viewing Asset 
+## Displaying Assets 
 
-By default CLI wallet doesn't display any information about assets you own or have. To view asset info, asset coins & asset transactions `--assets` or `--asset_id ID` params should be used.
+By default CLI wallet doesn't display any information about assets you own or have. To view asset info, asset UTXOs & asset transactions `--assets` (for all assets) or `--asset_id ID` (for a specific asset) params should be used.
 
-View asset info & asset coins
+View asset info & asset UTXOs
 
 ```
 ./beam-wallet info --pass 1 -n 127.0.0.1:10000 --asset_id 1
@@ -208,7 +208,7 @@ View asset transactions
 ./beam-wallet info --pass 1 -n 127.0.0.1:10000 --assets --tx_history
 ```
 
-View shielded UTXOs
+View shielded (Lelantus) asset UTXOs
 
 ```
 ./beam-wallet info --pass 1 -n 127.0.0.1:10000 --asset_id 1 --shielded_utxos
@@ -217,6 +217,20 @@ View shielded UTXOs
 ```
 ./beam-wallet info --pass 1 -n 127.0.0.1:10000 --assets --shielded_utxos
 ```
+
+View Lelantus Asset transactions
+
+```
+./beam-wallet info --pass 1 -n 127.0.0.1:10000 --asset_id 1 --shielded_tx_history
+```
+
+```
+./beam-wallet info --pass 1 -n 127.0.0.1:10000 --assets --shielded_tx_history
+```
+
+**Enable flag***
+
+Asset info/UTXOs/Transactions can be displayed without `--enable_assets` flag
 
 ## Sending assets
 
