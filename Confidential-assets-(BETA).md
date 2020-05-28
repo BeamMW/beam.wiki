@@ -24,7 +24,7 @@ Maximum Asset emission is 2<sup>128</sup>-1 asset nth units. Maximum amount for 
 
 <a name="lock">**Lock period**</a>
 
-Lock period is a timeframe when several asset operations are restricted for safety reasons. This ensures that asset will not be changed by the rollback or by the asset issuer and that any receiver of the asset transaction would receive exactly the expected asset.
+Lock period is a timeframe when several asset operations are restricted for safety reasons. This ensures that asset will not be changed (unregistered and registered again) during rollback and that receiver of the asset transaction would receive exactly the expected asset.
 
 Asset becomes locked every time when its total emission reaches 0 or leaves 0. Currently the lock period duration is set to `1440` blocks (24 hours roughly).
 
