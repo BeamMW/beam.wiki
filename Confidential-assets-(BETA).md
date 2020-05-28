@@ -30,6 +30,8 @@ All fees (transaction fees and registration deposit) are always paid in BEAM/Gro
 
 Technically there can be a situation when one asset is unregistered, asset id becomes available and the next registered asset takes the id that has been previously used. [`Lock period`](#lock) is introduced to ensure that asset receiver would never receive an unexpected (forged) asset.
 
+Asset ID of 0 is reserved and represents original BEAM.
+
 **Asset Info**
 
 `Asset info` is information about the asset. It includes asset metadata, total emission and lock height. Asset info is received by the wallet automatically during asset transactions or can be requested manually using [`asset_info`](#assetinfo) command.
