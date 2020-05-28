@@ -79,7 +79,7 @@ The following meta keys are mandatory:
 
 **Asset ID**
 
-After successful asset registration it is associated with the `Asset ID` issued by the node. Asset becomes known to the world by its ID. Asset id is used in any asset operations performed by any person. Asset owner can perform asset operations using as asset id or asset meta. Consult the [`Asset ID`](#assetid) section for more detail.
+After successful asset registration it is associated with the `Asset ID` issued by the node. Asset becomes known to the world by its ID. Asset id is used in any asset operations performed by any person. Asset owner can perform asset operations using as asset id or asset meta. Consult the [`Asset ID`](#assetid) section for more details.
 
 **Lock Period**
 
@@ -132,7 +132,7 @@ Owner of the asset can consume (burn) asset coins. To burn the asset you must bo
 ```
 
 ```
-./beam-wallet issue --pass 1 --asset_meta "STD:N=Beam Coin;SN=BEAM;UN=Beam;NTHUN=Groth;CUSTOM1=VAL1;CUSTOM2=VAL2" -n 127.0.0.1:10000 --amount 10  --fee 100 --enable_assets
+./beam-wallet consume --pass 1 --asset_meta "STD:N=Beam Coin;SN=BEAM;UN=Beam;NTHUN=Groth;CUSTOM1=VAL1;CUSTOM2=VAL2" -n 127.0.0.1:10000 --amount 10  --fee 100 --enable_assets
 ```
 
 You must specify your wallet password, node address, asset id or asset meta, consume amount, optional transaction fee and add `--enable_assets` flag.
