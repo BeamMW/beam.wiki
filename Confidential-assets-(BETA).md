@@ -221,7 +221,7 @@ Asset ID is hidden during the receive transaction though it is visible that the 
 Asset info can be received from node using `asset_info` command for any asset registered on chain.
 
 ```
-./beam-wallet asset_info --pass 1 -n 127.0.0.1:10000 --asset_id 1
+./beam-wallet asset_info --pass 1 -n 127.0.0.1:10000 --asset_id 1 --enable_assets
 ```
 
 Asset info command stores the received info in a local database for future usage. 
