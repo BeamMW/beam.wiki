@@ -18,6 +18,10 @@ All fees (transaction fees and registration deposit) are always paid in BEAM/Gro
 
 `Asset ID` is an unsigned integer associated with the asset. Asset is known to the world by its `Asset ID`. All asset operations can be performed using its `Asset ID`. Node assigns `Asset ID` during the registration process and uses the first available slot. Technically there can be a situation when one asset is unregistered, asset id becomes available and the next registered asset takes the ID that has been previously used. [`Lock period`](#lock) is used to ensure that asset receiver would never receive an unexpected (forged) asset.
 
+**Asset Info**
+
+`Asset info` is information about asset. It includes asset metadata, total emission and lock height. Asset info is received by the wallet automatically during asset transactions or can be requested manually. Asset info is valid only at the height it has been received. In subsequent blocks total asset emission can be changed or asset can be unregistered. 
+
 <a name="limits">**Limits**</a>
 
 Maximum Asset emission is 2<sup>128</sup>-1 asset nth units. Maximum amount for a single asset transaction (issue, consume, send, receive &c) is 2<sup>64</sup>-1 asset nth units.
@@ -211,6 +215,8 @@ Asset cannot be received by non-owner during the lock period. Transaction would 
 Receive operation does not refresh asset info if there are any unspent UTXOs of the asset being received in the wallet. If there are no unspent UTXOs asset info might be refreshed if wallet doesn't have info about the asset (first receive) or info is older than lock period duration.
 
 Asset ID is hidden during the receive transaction though it is visible that the transaction is performed on some asset. General Mimblewimble rules apply to the transaction. Amount, sender and receiver are not disclosed.
+
+**Asset Info**
 
 ## Lelantus & one-sided payments
 
