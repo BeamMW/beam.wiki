@@ -1,4 +1,8 @@
-This documents describes Confidential Assets workflow. Consult the [MW CLA](https://github.com/BeamMW/beam/wiki/MW-CLA) section for Confidential Assets implementation details.
+This documents describes CLI Confidential Assets workflow. 
+
+Consult the [MW CLA](https://github.com/BeamMW/beam/wiki/MW-CLA) section for Confidential Assets implementation details.
+
+Consult the [Beam wallet protocol API](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API) section for API calls description. N.B. assets can be registered only via CLI.
 
 # Overview
 
