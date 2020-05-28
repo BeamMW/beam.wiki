@@ -12,7 +12,7 @@ Information about Assets UTXOs/Shielded Coins/Assets Transactions/Assets Summary
 
 **Fees**
 
-All fees (transaction fees and registration deposit) are always paid in BEAMs/Groth. It is not possible to pay any fees using assets.
+All fees (transaction fees and registration deposit) are always paid in BEAM/Groth. It is not possible to pay any fees using assets.
 
 **Asset Owner**
 
@@ -64,7 +64,7 @@ You must specify your wallet password, node address, asset meta, optional transa
 
 **Fees**
 
-There is a fixed fee for asset registration of 3000 BEAMs. This fee is mandatory, cannot be changed and deduced from your wallet automatically. Registration fee ensures that the network would not be spammed with dummy assets. Registration fee is returned to the owner of the asset as soon as the asset is unregistered. So basically 1000 BEAMs are locked for the asset lifetime. You must also pay regular transactions fees. The `--fee` param applies only to the transaction fee, not the registration fee.
+There is a fixed fee for asset registration of 3000 BEAM. This fee is mandatory, cannot be changed and deduced from your wallet automatically. Registration fee ensures that the network would not be spammed with dummy assets. Registration fee is returned to the owner of the asset as soon as the asset is unregistered. So basically 3000 BEAM are locked for the asset lifetime. You must also pay regular transactions fees. The `--fee` param applies only to the transaction fee, not the registration fee.
 
 **Asset meta** 
 
@@ -169,7 +169,7 @@ You must specify your wallet password, node address, asset meta or asset id, opt
 
 **Fees**
 
-Asset unregistration is free. You pay only regular transaction fee. This operation also returns 3000 BEAMs locked during the asset registration.
+Asset unregistration is free. You pay only regular transaction fee. This operation also returns 3000 BEAM locked during the asset registration.
 
 **Asset ID** 
 
@@ -247,7 +247,7 @@ Asset info/UTXOs/Transactions can be displayed without `--enable_assets` flag
 
 **Orphaned transactions**
 
-Asset transactions that do not include asset id would be displayed as `orphaned`. This can occur when transaction has been started with `--asset_meta` flag and no valid asset id has been associated with the transaction while it was running. For example it can happen if you have tried to register an asset but there is not enough BEAMs to pay registration fee.
+Asset transactions that do not include asset id would be displayed as `orphaned`. This can occur when transaction has been started with `--asset_meta` flag and no valid asset id has been associated with the transaction while it was running. For example it can happen if you have tried to register an asset but there is not enough BEAM to pay registration fee.
 
 ## Sending assets
 
@@ -275,7 +275,7 @@ Send transaction doesn't refresh asset info. Asset ID is hidden during the send 
 
 ## Receiving assets
 
-Process of receiving assets is mostly identical to the receiving of regular BEAMs. 
+Process of receiving assets is mostly identical to the receiving of regular BEAM. 
 
 **Enable flag**
 
