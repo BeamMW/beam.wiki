@@ -218,7 +218,7 @@ View shielded (Lelantus) asset UTXOs
 ./beam-wallet info --pass 1 -n 127.0.0.1:10000 --assets --shielded_utxos
 ```
 
-View Lelantus Asset transactions
+View Shielded (Lelantus) Asset transactions
 
 ```
 ./beam-wallet info --pass 1 -n 127.0.0.1:10000 --asset_id 1 --shielded_tx_history
