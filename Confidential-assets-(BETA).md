@@ -8,7 +8,7 @@ In `v5.0` Confidential Assets support is forcibly disabled to avoid compatibilit
 
 In the CLI and API `--enable_assets` flag should be specified to perform any CA transaction. Without this flag CA transactions would be rejected with the `AssetsDisabled (43)` error code.
 
-Info for Asset UTXOs/Shielded Coins/Asset Transactions/Asset Summary can be displayed using `--assets` or `--asset_id ID` flag added to the corresponding command.
+Information about Asset UTXOs/Shielded Coins/Asset Transactions/Asset Summary can be displayed using `--assets` or `--asset_id ID` flag added to the corresponding command.
 
 **Fees**
 
