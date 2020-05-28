@@ -218,7 +218,7 @@ Asset ID is hidden during the receive transaction though it is visible that the 
 
 ## Asset Info
 
-Asset info can be received from node using `asset_info` command. Asset info can be received for any asset registered on chain.
+Asset info can be received from node using `asset_info` command for any asset registered on chain.
 
 ```
 ./beam-wallet asset_info --pass 1 -n 127.0.0.1:10000 --asset_id 1
