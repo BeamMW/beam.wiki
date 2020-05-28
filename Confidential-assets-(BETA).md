@@ -1,4 +1,6 @@
-<a name="assetid">**Enable assets**</a>
+<a name="assetid">**Enabling assets**</a>
+
+In V5.0 Confidential Assets support is forcibly disabled in V5.0 to avoid compatibility issues. In the GUI wallet confidential assets support cannot be enabled at the moment. GUI assets support is planned for v5.1. In CLI and API `--enable_assets` flag should be specified to perform any CA transaction. Info for Asset UTXOs/Shielded Coins/Asset Transactions/Asset Summary can be displayed using `--assets` flag added to the corresponding command.
 
 **Fees**
 
