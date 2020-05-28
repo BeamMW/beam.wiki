@@ -200,7 +200,7 @@ Process of receiving assets is mostly identical to the receiving of regular BEAM
 
 **Enable flag**
 
-CLI wallet receives assets automatically if it is running (listens) with the `--assets_enable` option. If assets are not enabled all incoming asset transaction would be rejected with the `AssetsDisabled (43)` error code. 
+CLI/API receives assets automatically if it is running (listens) with the `--assets_enable` option. If assets are not enabled all incoming asset transaction would be rejected with the `AssetsDisabled (43)` error code. 
 
 **Lock period**
 
