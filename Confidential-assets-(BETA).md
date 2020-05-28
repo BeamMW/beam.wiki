@@ -16,7 +16,7 @@ All fees (transaction fees and registration deposit) are always paid in BEAMs/Gr
 
 **Asset Owner**
 
-`Asset Owner` is the person (wallet) which registered the asset. Asset owner owns private key used for signing asset issue/consume/unreg operations.
+`Asset Owner` is the person (wallet) which registered the asset. Asset owner owns private key used for signing asset issue/consume/unreg operations. Only the asset owner can perform these operations.
 
 <a name="assetid">**Asset ID**</a>
 
