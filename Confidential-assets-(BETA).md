@@ -14,7 +14,7 @@ All fees (transaction fees and reg deposit) are always paid in BEAM/Groth. It is
 
 <a name="assetid">**Asset ID**</a>
 
-`Asset ID` is an unsigned integer associated with the asset. Asset is known to the world by its `Asset ID`. Any asset operation can be performed using its ID. Node assigns `Asset ID` during the registration process and uses the first available slot. Technically there can be a situation when one asset is unregistered, asset id becomes available and the next registered asset takes the ID that has been previously used. [`Lock period`](#lock) is used to ensure that asset receiver would never receive an unexpected (forged) asset.
+`Asset ID` is an unsigned integer associated with the asset. Asset is known to the world by its `Asset ID`. All asset operations can be performed using `Asset ID`. Node assigns `Asset ID` during the registration process and uses the first available slot. Technically there can be a situation when one asset is unregistered, asset id becomes available and the next registered asset takes the ID that has been previously used. [`Lock period`](#lock) is used to ensure that asset receiver would never receive an unexpected (forged) asset.
 
 <a name="limits">**Limits**</a>
 
