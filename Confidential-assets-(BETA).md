@@ -319,4 +319,4 @@ Lock period rules do not apply to Lelantus transactions. Assets can be inserted 
 
 **Privacy**
 
-Asset info is never refreshed during Lelantus transactions. Asset ID is hidden though it is visible that the transaction is performed on some asset.
+Asset info is never refreshed during Lelantus transactions. Amount and Asset ID is hidden though it is visible that the transaction is performed on some asset.
