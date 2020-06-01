@@ -1,6 +1,6 @@
 # Beam wallet protocol API (BETA)
 
-Wallet API has the same structure as Node Stratum API protocol (JSON RPC 2.0 over TCP connection) and should have an online connection to node. However it can work over HTTP if using `--api_use_http=1` option, send POST requests to `http://x.x.x.x:port/api/wallet` in this case.
+Wallet API has the same structure as Node Stratum API protocol (JSON RPC 2.0 over TCP connection) and should have an online connection to the node. However it can work over HTTP if using `--api_use_http=1` option, send POST requests to `http://x.x.x.x:port/api/wallet` in this case.
 
 ## How to use
 
@@ -103,6 +103,7 @@ API has the following methods:
 - [tx_asset_consume](#tx_asset_consume)
 - [tx_asset_info](#tx_asset_info)
 - [tx_cancel](#tx_cancel)
+- [tx_delete](#tx_delete)
 - [tx_status](#tx_status)
 - [tx_list](#tx_list)
 - [wallet_status](#wallet_status)
@@ -533,6 +534,32 @@ Cancels running transaction
 ```
 Returns `true` if successfully canceled or error with the reason.
 
+## tx_delete
+Cancels running transaction
+
+`-->`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 4,
+    "method":"tx_delete", 
+    "params":
+    {
+        "txId" : "a13525181c0d45b0a4c5c1a697c8a7b8"
+    }
+}
+```
+* `txId` transaction id to be deleted.
+
+`<--`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 4,
+    "result": true
+}
+```
+Returns `true` if the transaction was successfully deleted or error with the reason.
 
 ## tx_status
 Get status & extended information about a single transaction by its transaction id. Example below is given for a simple transaction. Different transaction types have different status records. Consult [tx_list](#tx_list) method description for details.
