@@ -310,11 +310,12 @@ You can preselect specific UTXOs for a transaction and fee via optional `coins` 
 Returns transaction id or error code.
 
 ## tx_split
-Creates a specific set of outputs with given values and session.
+Creates a specific set of outputs with given values.
 
-The session parameter is important in the following case:
+NOTE: The `session` parameter is not implemented! 
+The `session` parameter is important in the following case:
 
-Let's say you need to do a payout to a 1000 people, each with different amount. First you split the UTXOs you have using the 'split' method but then if you want to make another transaction you want to make sure these UTXOs are not used for any other payout. To do that you 'lock' them with the session id during split, and they will only be spent of the specific session id is provided in the 'send' method.
+Let's say you need to do a payout to 1000 people, each with a different amount. First, you split the UTXOs you have using the 'split' method but then if you want to make another transaction you want to make sure these UTXOs are not used for any other payout. To do that you 'lock' them with the session id during the split, and they will only be spent of the specific session id is provided in the 'send' method.
 
 `-->`
 ```json
