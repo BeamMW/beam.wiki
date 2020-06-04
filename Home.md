@@ -1,4 +1,4 @@
-## IMPORTANT
+
 Updated **users** documentation is located here: https://documentation.beam.mw
 
 
@@ -6,6 +6,7 @@ Updated **users** documentation is located here: https://documentation.beam.mw
 
 Download latest binaries here: https://www.beam.mw/downloads
 
+## IMPORTANT
 [Upgrade guide for pools and services](https://github.com/BeamMW/beam/wiki/Beam-Eager-Electron-5.0-Upgrade-Guide-for-pools-and-exchanges)
 
 In case you encounter any problem, please open a GitHub ticket at https://github.com/BeamMW/beam/issues or email us at testnet@beam.mw
