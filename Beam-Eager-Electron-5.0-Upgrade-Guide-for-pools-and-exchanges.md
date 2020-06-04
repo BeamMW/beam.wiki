@@ -20,7 +20,7 @@ Before starting the upgrade procedure it is highly recommended to stop the walle
 
     peers_persistent=1
 
-    peers=ap-nodes.mainnet.beam.mw:8100, eu-nodes.mainnet.beam.mw:8100, us-nodes.mainnet.beam.mw:8100, ap-hk-nodes.mainnet.beam.mw:8100
+    peer=ap-nodes.mainnet.beam.mw:8100, eu-nodes.mainnet.beam.mw:8100, us-nodes.mainnet.beam.mw:8100, ap-hk-nodes.mainnet.beam.mw:8100
 
 4. Eager Electron 5.0 introduces support for Confidential Assets. This means that there could be additional coins and tokens traded on the Beam network. By default the wallet support for these assets is **DISABLED**. The pools should keep this option disabled. If you are an exchange and wish to enable support for Confidential Assets in the 5.0 please contact Beam Team directly for guidance.
 
