@@ -66,7 +66,7 @@ The following needs user permission
 * signature for send transaction kernel
 * signature for split transaction kernel (i.e. only transaction fee is lost)
 
-During initial HW wallet initialization all the wallet generates a seed using the true random generator (available on most HW wallets). It's used to set initial values in all the slots.
+During the HW wallet initialization it generates a seed using the true random generator (available on most HW wallets), which is used to set initial values in all the slots.
 
 # Why this design is secure?
 
