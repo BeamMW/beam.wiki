@@ -42,6 +42,8 @@ The HW wallet device should have several 256-bit _slots_ for _nonce_ preimages. 
 
 In addition to HKDF, each computed key is multiplied by a fixed secret scalar, so-called _co-factor_. The `PublicKeyGen` contains the same seed HKDF data, but the _co-factor_ is replaced by its image (EC point).
 
+**Note (2):** To denote the UTXO Beam actually uses so-called _switch_ commitments, which are compressed el-Gamal commitments. So that in practice the obtained blidning factor gets an addition, which depends on the committed value and asset type. The host can calculate this addition alone (without the HW wallet).
+
 # Functionality high-level
 
 All the HW wallet functionality comes down to the following methods.
@@ -50,9 +52,26 @@ The following is returned without user permission
 * `OwnerKey`
 * `PublicKeyGen` for arbitrary _child_ key
 * Rangeproof for arbitrary `CoinID`
-* signature for receive transaction (i.e. transaction in which no funds are lost).
+* signature for receive transaction kernel (i.e. transaction in which no funds are lost).
 
 The following needs user permission
-* signature for send transaction
-* signature for split transaction (i.e. only transaction fee is lost)
+* signature for send transaction kernel
+* signature for split transaction kernel (i.e. only transaction fee is lost)
+
+## Why this design is secure?
+
+MW transaction consists of 3 things: inputs, outputs, and transaction kernels.
+* Input is denoted by its Pedersen (switch) commitment. The host can create it for any `CoinID`, since only _blinding factor_ <u>image</u> is needed, and `PublicKeyGen` is exported freely.
+* Output consists of Pedersen (switch) commitment and the rangeproof. The commitment is calculated by the host (as for inputs), and the rangeproof is calculated by the HW wallet without any restriction.
+
+So, both inputs and outputs can be created by the host without any restrictions. But to build a valid (balanced) MW transaction the corresponding transaction kernel is required, and this is where HW wallet restrictions come into play. As we mentioned, HW wallet requests verifiable recipient ID and user permission for any spend transaction.
+
+### How do we verify the transaction is indeed spending/receiving, or splitting?
+
+For all transactions the host specifies the input/output `CoinID`s that belong to the user before/after the transaction. Based on them the HW wallet deduces:
+1. Overall value and asset which is obtained/lost in a transaction
+1. excess _blinding factor_ (diff of input/output _blinding factors_).
+
+The transaction type is verified according to (1), whereas the kernel signature balances the transaction according to (2). As we mentioned, by _blinding factor_ depends on the `CoinID` in an opaque way, hence there's no feasible way to substitute different inputs/outputs in the transaction after it was signed.
+
 
