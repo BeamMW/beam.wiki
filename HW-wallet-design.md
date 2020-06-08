@@ -141,3 +141,11 @@ Beam uses bulletproof as a rangeproof, which is computationally heavy for a devi
 However, apart from being valid, the generated bulletproof must also be detectable by the user `OwnerKey`. This is obviously unacceptable if a malicious host can generate an output which would be "invisible" to the user after the transaction.
 
 Because of this there's a considerable amount of computation that HW wallet needs to do. In particular it needs to calculate a multi-exponentiation of 129 generators. Yet it's only a fairly small fraction of the overall computation.
+
+## Note regarding `PaymentProof` and BBS addresses
+
+Normally wallets negotiate over BBS system, each has a BBS address key, by which it tries to decrypt all the BBS traffic and chase the messages intended to it. Then during the transaction the BBS public address is also treated as the peer `Identity`, i.e. the sender expects the receiver to sign the `PaymentProof` by it.
+
+However for the HW wallet it's not feasible to decode all the BBS traffic. Hence we decided to separate the BBS and the `Identity`. Now in order to send/receive funds the users exchange _Tokens_ (over secure channel), which optionally include both the BBS address and the `Identity`.
+
+Conceptually the BBS address belongs to the entity you are directly talking to, whereas the `Identity` belongs to the <u>final</u> sender/recipient of the funds. In other words, the software wallet is a proxy, which may be compromised, whereas still there is a confirmation that the final recipient gets all the funds.
