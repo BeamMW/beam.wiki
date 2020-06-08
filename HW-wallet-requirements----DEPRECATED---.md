@@ -1,3 +1,5 @@
+# -- DEPRECATED --
+
 The HW wallet should support the following functionality
 1. Deterministic key generation for key parameters 
 1. Export public keys
