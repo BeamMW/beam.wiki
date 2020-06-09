@@ -5,6 +5,7 @@ Beam HW wallet supports the functionality similar to other blockchain protocols,
 Since Beam is based in MW, the design of such a wallet is more complex, because of the following:
 * Transactions are built interactively
 * No addresses
+* No transactions in the common sense. Transaction elements can be added and removed
 
 ## Assumptions
 
@@ -74,7 +75,7 @@ MW transaction consists of 3 things: inputs, outputs, and transaction kernels.
 * Input is denoted by its Pedersen (switch) commitment. The host can create it for any `CoinID`, since only _blinding factor_ <u>image</u> is needed, and `P-Kdf` is exported freely.
 * Output consists of Pedersen (switch) commitment and the rangeproof. The commitment is calculated by the host (as for inputs), and the rangeproof is calculated by the HW wallet without any restriction.
 
-So, both inputs and outputs can be created by the host without any restrictions. But to build a valid (balanced) MW transaction the corresponding transaction kernel is required, and this is where HW wallet restrictions come into play. As we mentioned, HW wallet requests user permission along with the verifiable recipient ID and for any spend transaction.
+So, both inputs and outputs can be created by the host without any restrictions. But to build a valid (balanced) MW transaction the corresponding transaction kernel is required, and this is where HW wallet restrictions come into play. As we mentioned, HW wallet requests user permission along with the verifiable recipient ID for any spend transaction.
 
 ## How do we verify the transaction is indeed spending/receiving, or splitting?
 
@@ -96,7 +97,7 @@ Upon signing, as usual, the excess _blinding factor of the transaction is split 
 Send and Receive are mutual transactions, that follow the following ritual:
 1. Sender creates its part of the kernel commitment, and sends it to the receiver
 1. Receiver adds its part of the commitment, signs it, and sends it back to the sender.
-1. Sender finishes signs its part.
+1. Sender finishes its part.
 
 Split transaction (where the user sends funds to itself) is signed in a single invocation.
 
