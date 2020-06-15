@@ -2,11 +2,11 @@
 
 ## Introduction
 
-Beam is an open source project, and as such welcomes developers to contribute to our cause. In order to simplify and organize this process we have written this short contribution guide that explains the key principles of contributing to Beam project.
+Beam is an open source project, and as such welcomes developers to contribute. In order to simplify and organize this process we have written this short contribution guide that explains the key principles of contributing to Beam project.
 
 For any questions you might have regarding the process please contact Beam CTO at alex at beam.mw or @bigromanov on Telegram or @BeamCTO on Twitter.
 
-For more specific questions  please contact developer team on Telegram: https://t.me/beamdevsupport
+For more specific questions please contact developer team on Telegram: https://t.me/beamdevsupport
 
 ## Projects overview
 
