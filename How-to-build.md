@@ -40,7 +40,16 @@ Please, look reference to root `CMakeLists.txt` file.
 1. Download and install OpenSSL prebuilt binaries https://slproweb.com/products/Win32OpenSSL.html (`Win64 OpenSSL v1.1.0h` for example) and add `OPENSSL_ROOT_DIR` to the _Environment Variables_.
 1. Add `.../boost_1_68_0/lib64-msvc-14.1` to the _System Path_.
 1. Open project folder in Visual Studio, select your target (`Release-x64` for example, if you downloaded 64bit Boost and OpenSSL) and select `CMake -> Build All`.
-1. Go to `CMake -> Cache -> Open Cache Folder -> beam` (you'll find binaries in `beam/...`, `wallet/...`, `explorer/...` subfolders).
+1. Open cache folder
+   ```
+   Visual Studio 2017:
+   Go to CMake -> Cache -> Open Cache Folder -> beam
+
+   Visual Studio 2019:
+   Project -> CMake Cache -> Open in Explorer
+
+   You'll find binaries in beam/..., wallet/cli/..., explorer/... subfolders.
+   ```
 
 # Linux 
 
