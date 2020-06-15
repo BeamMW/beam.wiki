@@ -55,7 +55,7 @@ Please, look reference to root `CMakeLists.txt` file.
 
 **Please read carefully the points below**
 
-**1.** After finishing your build you'll find the the `beam-node` binary (node) in the `beam/beam` folder, `beam-wallet` (cli wallet) in the `beam/wallet` folder.
+**1.** After finishing your build you'll find the the `beam-node` binary (node) in the `beam/beam` folder, `beam-wallet` (cli wallet) in the `beam/wallet/cli` folder.
 
 **2.** You need to clone beam sources before building
 ```
