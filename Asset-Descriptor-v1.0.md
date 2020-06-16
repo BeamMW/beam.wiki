@@ -8,11 +8,12 @@ This document's purpose is to specify the asset metadata, to enable 3rd party to
 *WARNING:* Both types of properties are immutable and can't be changed after the asset is created. Therefore, it is strongly recommended to double-check the values before starting the asset distribution.
 
 # Standard properties
-Each standard property is stored in the dedicated field.
+Each standard property is stored in the dedicated field as described [here](https://github.com/BeamMW/beam/wiki/Confidential-assets-(BETA))
 
-* `Currency name`
-* `Small coin name`
-* `Small to currency ratio`
+* `N=` Human-readable asset name, for example Beam Coin
+* `SN=` Human-readable short name/asset code, for example BEAM
+* `UN=` Human-readable asset unit name, for example Beam
+* `NTHUN=` Human-readable smallest asset unit name (nth-unit name), for example Groth
 
 # Optional metadata 
 * The metadata should be serialized in a JSON format as a series of optional properties (see the list below)
@@ -23,6 +24,7 @@ The optional properties are:
 * `short-description`: a one-liner, should not exceed 128 characters.
 * `long-description`: a paragraph, should not exceed 512 characters.
 * `emission-type`: should be either `fixed` or `variable`
+* `smallest-to-regular-ratio`: the number that represents the ratio of the smallest asset unit to regular unit (example: 100000000).
 * `website-url`: a URL of the asset website
 * `pdf-url`: URL for the description paper
 * `large-logo-png-url`: URL of the 1024x1024 pixels logo (can be used for printing)
