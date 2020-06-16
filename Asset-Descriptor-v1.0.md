@@ -8,7 +8,7 @@ This document's purpose is to specify the asset metadata, to enable 3rd party to
 *WARNING:* Both types of properties are immutable and can't be changed after the asset is created. Therefore, it is strongly recommended to double-check the values before starting the asset distribution.
 
 # Standard properties
-Each standard property is stored in the dedicated field as described [here](https://github.com/BeamMW/beam/wiki/Confidential-assets-(BETA))
+Each standard property should be specified in English letters is stored in the dedicated field as described [here](https://github.com/BeamMW/beam/wiki/Confidential-assets-(BETA))
 
 * `N=` Human-readable asset name, for example Beam Coin
 * `SN=` Human-readable short name/asset code, for example BEAM
@@ -18,6 +18,7 @@ Each standard property is stored in the dedicated field as described [here](http
 # Optional metadata 
 * The metadata should be serialized in a JSON format as a series of optional properties (see the list below)
 * The total size of the metadata cannot exceed 16 Kbytes
+* Every description should be in English
 
 The optional properties are:
 * `json-schema-version`: numeric values, separated by dots. Currently, the only value allowed is `1.0`, specified in this document,
