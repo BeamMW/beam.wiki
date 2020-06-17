@@ -25,8 +25,6 @@ This document's purpose is to specify the asset metadata, to enable 3rd party to
 * `OPT_SCHEMA_VERSION=` numeric values, separated by dots. Currently, the only value allowed is `1.0`, specified in this document
 * `OPT_SHORT_DESCRIPTION=` a one-liner, should not exceed 128 characters
 * `OPT_LONG_DESCRIPTION=` a paragraph, should not exceed 1024 characters
-* `OPT_EMISSION_TYPE=` should be either `fixed` or `variable`
-* `OPT_TOTAL_EMISSION=` mandatory if emission type is `fixed`
 * `OPT_SMALLEST_TO_REGULAR_RATIO=` the number that represents the ratio of the smallest asset unit to regular unit (example: 100000000)
 * `OPT_WEBSITE_URL=` a URL of the asset website
 * `OPT_PDF_URL=` URL for the description paper
