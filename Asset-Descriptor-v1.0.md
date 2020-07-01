@@ -16,7 +16,6 @@ This document's purpose is to specify the asset metadata, to enable 3rd party to
 *WARNING:* Both types of properties are immutable and can't be changed after the asset is created. Therefore, it is strongly recommended to double-check the values before starting the asset distribution.
 
 # Standard properties, mandatory
-_TODO: * define the versioning mechanism_
 * `N=` Human-readable asset name, for example Beam Coin
 * `SN=` Human-readable short name/asset code, for example BEAM
 * `UN=` Human-readable asset unit name, for example Beam
@@ -24,9 +23,10 @@ _TODO: * define the versioning mechanism_
 * `SMALLEST_TO_REGULAR_RATIO=` the number that represents the ratio of the smallest asset unit to regular unit (example: 100000000)
 
 # Optional properties
-* `OPT_SHORT_DESCRIPTION=` a one-liner, should not exceed 128 characters
-* `OPT_LONG_DESCRIPTION=` a paragraph, should not exceed 1024 characters
-* `OPT_WEBSITE_URL=` a URL of the asset website
+* `OPT_SCHEMA_VER=` optional meta version, currently must b `1`
+* `OPT_SHORT_DESC=` an one-liner, should not exceed 128 characters
+* `OPT_LONG_DESC=` a paragraph, should not exceed 1024 characters
+* `OPT_SITE_URL=` URL of the asset website
 * `OPT_PDF_URL=` URL for the description paper
-* `OPT_FAVICON_ICO_URL=` URL of the favicon
-* `OPT_LOGO_SVG=` URL of the logo in vector format
+* `OPT_FAVICON_URL=` URL of the favicon
+* `OPT_LOGO_URL=` URL of the logo in SVG vector format
