@@ -4,16 +4,21 @@ The assets are described [here](https://github.com/BeamMW/beam/wiki/Confidential
 This document's purpose is to specify the asset metadata, to enable 3rd party tools to consume and display the subset of asset-related information in a simple and well-standardized manner.
 
 ## General notes
-* The metadata should be serialized as a simple name=value set of pairs, delimited with `;`
+
+Asset meta is a byte buffer associated with the asset and stored on chain. 
+
+* Asset metadata should be an UTF-8 string
+* Asset m etadata should be serialized as a simple name=value set of pairs, delimited with `;`
 * The `keyN=valueN;` sequence must be preceded with `STD:` prefix, there is no need for `;` at the sequence end
-* The total size of the metadata cannot exceed 16 Kbytes
+* The total size of the metadata cannot exceed 16 Kbytes (16,384 bytes)
 * Every description should be in English
 
-## Each asset has 2 groups of properties:
+## Asset metadata has 2 groups of properties:
+
 * Standard properties
 * Optional properties
 
-*WARNING:* Both types of properties are immutable and can't be changed after the asset is created. Therefore, it is strongly recommended to double-check the values before starting the asset distribution.
+*WARNING:* Both types of properties are immutable and can't be changed after the asset is created. Therefore it is strongly recommended to double-check the values before starting the asset registration.
 
 # Standard properties, mandatory
 * `N=` Human-readable asset name, for example Beam Coin
