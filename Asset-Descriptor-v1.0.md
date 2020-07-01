@@ -21,17 +21,20 @@ Asset meta is a byte buffer associated with the asset and stored on chain.
 *WARNING:* Both types of properties are immutable and can't be changed after the asset is created. Therefore it is strongly recommended to double-check the values before starting the asset registration.
 
 # Standard properties, mandatory
-* `N=` Human-readable asset name, for example Beam Coin
-* `SN=` Human-readable short name/asset code, for example BEAM
-* `UN=` Human-readable asset unit name, for example Beam
-* `NTHUN=` Human-readable smallest asset unit name (nth-unit name), for example Groth
+* `SCHEMA_VER=` optional meta version, currently must be `1`
+* `N=` human-readable asset name, for example Beam Coin
+* `SN=` human-readable short name/asset code, for example BEAM
+* `UN=` human-readable asset unit name, for example Beam
+* `NTHUN=` human-readable smallest asset unit name (nth-unit name), for example Groth
+
+# Standard properties, non-mandatory
+* `NTH_RATIO=` integer that represents the ratio of the smallest asset unit to regular unit. If omitted default value of `100000000` is used
 
 # Optional properties
-* `OPT_SCHEMA_VER=` optional meta version, currently must b `1`
 * `OPT_SHORT_DESC=` an one-liner, should not exceed 128 characters
 * `OPT_LONG_DESC=` a paragraph, should not exceed 1024 characters
 * `OPT_SITE_URL=` URL of the asset website
 * `OPT_PDF_URL=` URL for the description paper
 * `OPT_FAVICON_URL=` URL of the favicon
 * `OPT_LOGO_URL=` URL of the logo in SVG vector format
-* `OPT_NTH_RATIO=` the number that represents the ratio of the smallest asset unit to regular unit. If omitted default value of `100000000` is used
+
