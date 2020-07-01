@@ -21,7 +21,7 @@ Asset meta is a byte buffer associated with the asset and stored on chain.
 *WARNING:* Both types of properties are immutable and can't be changed after the asset is created. Therefore it is strongly recommended to double-check the values before starting the asset registration.
 
 # Standard properties, mandatory
-* `SCHEMA_VER=` optional meta version, currently must be `1`
+* `SCHEMA_VER=` metadata schema version, currently must be `1`
 * `N=` human-readable asset name, for example Beam Coin
 * `SN=` human-readable short name/asset code, for example BEAM
 * `UN=` human-readable asset unit name, for example Beam
