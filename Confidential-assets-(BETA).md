@@ -76,14 +76,7 @@ There is a fixed fee for asset registration of 3000 BEAM. This fee is mandatory,
 
 **Asset meta** 
 
-Asset meta is a byte buffer associated with the asset and stored on chain. It is provided on registration and cannot be changed afterwards. Currently CLI expects UTF8 string with several mandatory `Key=Value` pairs. Asset meta accepted by the CLI must start with the `STD:` prefix. `Key=Value` pairs must be separated by the semicolon `;` Asset meta can include optional `Key=Value` pairs separated from the STD keys by the semicolon. Maximum asset meta size is 16KB (16,384 bytes).
-
-The following meta keys are mandatory:
-
-  * `N=` Human-readable asset name, for example `Beam Coin`
-  * `SN=` Human-readable short name/asset code, for example `BEAM`
-  * `UN=` Human-readable asset unit name, for example `Beam`
-  * `NTHUN=` Human-readable smallest asset unit name (nth-unit name), for example `Groth`
+Asset meta is a byte buffer associated with the asset and stored on chain. It is provided on asset registration and cannot be changed afterwards. Currently CLI expects UTF8 string with several mandatory `Key=Value` pairs. It is not possible to register an asset without meta. Please consult the [`Asset Descriptor`](https://github.com/BeamMW/beam/wiki/Asset-Descriptor-v1.0) document for more details.
 
 **Asset ID**
 
