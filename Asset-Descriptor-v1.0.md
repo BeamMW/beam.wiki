@@ -24,7 +24,7 @@ Asset meta is a byte buffer associated with the asset and stored on chain.
 * `N=` Human-readable asset name, for example Beam Coin
 * `SN=` Human-readable short name/asset code, for example BEAM
 * `UN=` Human-readable asset unit name, for example Beam
-* `NTHUN=` Human-readable smallest asset unit name (nth-unit name), for example Grot
+* `NTHUN=` Human-readable smallest asset unit name (nth-unit name), for example Groth
 
 # Optional properties
 * `OPT_SCHEMA_VER=` optional meta version, currently must b `1`
