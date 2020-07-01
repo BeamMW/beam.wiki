@@ -19,8 +19,7 @@ This document's purpose is to specify the asset metadata, to enable 3rd party to
 * `N=` Human-readable asset name, for example Beam Coin
 * `SN=` Human-readable short name/asset code, for example BEAM
 * `UN=` Human-readable asset unit name, for example Beam
-* `NTHUN=` Human-readable smallest asset unit name (nth-unit name), for example Groth
-* `SMALLEST_TO_REGULAR_RATIO=` the number that represents the ratio of the smallest asset unit to regular unit (example: 100000000)
+* `NTHUN=` Human-readable smallest asset unit name (nth-unit name), for example Grot
 
 # Optional properties
 * `OPT_SCHEMA_VER=` optional meta version, currently must b `1`
@@ -30,3 +29,4 @@ This document's purpose is to specify the asset metadata, to enable 3rd party to
 * `OPT_PDF_URL=` URL for the description paper
 * `OPT_FAVICON_URL=` URL of the favicon
 * `OPT_LOGO_URL=` URL of the logo in SVG vector format
+* `OPT_NTH_RATIO=` the number that represents the ratio of the smallest asset unit to regular unit. If omitted default value of 100000000 is used
