@@ -28,6 +28,9 @@ python3 setup.py prebuild
 - Go to https://github.com/BeamMW/trezor_beam_minimal_wallet/releases and download the latest `firmware.bin`.
 - Restart the device to enter bootloader mode (video how to do it https://www.youtube.com/watch?v=xVBiSFTx0qQ).
 - Call `python3 ./trezorctl firmware-update -f <path to firmware folder>/firmware.bin` to install firmware.
+### Windows
+- Install `trezorctl` https://wiki.trezor.io/Installing_trezorctl_on_Windows .
+- Call `trezorctl firmware-update -f <path to firmware folder>/firmware.bin` to install firmware.
 
 ## Test Beam with Trezor
 - Go to https://builds.beam-mw.com/trezor_build and download/install the latest build.
