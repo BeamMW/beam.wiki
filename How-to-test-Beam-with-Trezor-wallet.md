@@ -30,6 +30,7 @@ python3 setup.py prebuild
 - Call `python3 ./trezorctl firmware-update -f <path to firmware folder>/firmware.bin` to install firmware.
 ### Windows
 - Install `trezorctl` https://wiki.trezor.io/Installing_trezorctl_on_Windows .
+- Restart the device to enter bootloader mode (video how to do it https://www.youtube.com/watch?v=xVBiSFTx0qQ).
 - Call `trezorctl firmware-update -f <path to firmware folder>/firmware.bin` to install firmware.
 
 ## Test Beam with Trezor
