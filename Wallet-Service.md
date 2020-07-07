@@ -10,31 +10,34 @@ Wallet service and related projects are supposed to be run on Linux only. It is 
 
 3. Clone repository
 
-```
-git clone https://github.com/BeamMW/wallet-service.git
-```
+    ```
+    git clone https://github.com/BeamMW/wallet-service.git
+    ```
 
 4. Checkout the necessary branch. We use the `master` branch for development. To be able to connect to the testnet you have to checkout the `testnet` branch. To be able to connect to the mainnet you have to checkout the `mainnet` branch.
 
-```
-cd wallet-service
-git checkout testnet
-```
+    ```
+    cd wallet-service
+    git checkout testnet
+    ```
 
 5. Init submodules
-```
-git submodule update --init --recursive
-```
+    
+    ```
+    git submodule update --init --recursive
+    ```
 
 6. Build `wallet-service` & `sbbs-monitor`. Use build commands from the [BEAM build instructions](https://github.com/BeamMW/beam/wiki/How-to-build) according to your OS. 
 
-For example for Fedora
-```
-cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
-```
+    For example for Fedora
+    ```
+    cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
+    ```
 
-For Ububtu 18.04 Desktop
-```
-export CC=gcc-8 && export CXX=g++-8
-cmake -DCMAKE_BUILD_TYPE=Release && make -j4
-```
+    For Ububtu 18.04 Desktop
+    ```
+    export CC=gcc-8 && export CXX=g++-8
+    cmake -DCMAKE_BUILD_TYPE=Release && make -j4
+    ```
+
+    After the build process completes you would have `wallet-service(-testnet/-masternet)` & `sbbs-monitor(-testnet/-masternet)` binaries in the `wallet-service/service` folder. N.B. mainnet binaries do not have the `-BRANCHNAME` postfix.
