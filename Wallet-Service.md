@@ -26,7 +26,15 @@ git checkout testnet
 git submodule update --init --recursive
 ```
 
-6. Build `wallet-service` & `sbbs-monitor`
+6. Build `wallet-service` & `sbbs-monitor`. Use build commands from the [BEAM build instructions](https://github.com/BeamMW/beam/wiki/How-to-build) according to your OS. 
+
+For example for Fedora
 ```
-cmake -DCMAKE_BUILD_TYPE=Release -DBEAM_HW_WALLET=Off
+cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
+```
+
+For Ububtu 18.04 Desktop
+```
+export CC=gcc-8 && export CXX=g++-8
+cmake -DCMAKE_BUILD_TYPE=Release && make -j4
 ```
