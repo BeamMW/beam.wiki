@@ -8,7 +8,7 @@ Wallet service and related projects are supposed to be run on Linux only. It is 
 
 2. Install golang. You need at least v1.13.0 to build the project. If the relevant package is provided with your OS it is better to use it. For example `sudo dnf install golang` on Fedora. If your OS doesn't not provide recent golang packages (like Ubuntu 18.04) use instructions [from the official website](https://golang.org/doc/install).
 
-3. Clone repository
+3. Clone the repository
 
     ```
     git clone https://github.com/BeamMW/wallet-service.git
@@ -40,4 +40,4 @@ Wallet service and related projects are supposed to be run on Linux only. It is 
     cmake -DCMAKE_BUILD_TYPE=Release && make -j4
     ```
 
-    After the build process completes you would have `wallet-service(-testnet/-masternet)` & `sbbs-monitor(-testnet/-masternet)` binaries in the `wallet-service/service` folder. N.B. mainnet binaries do not have the `-BRANCHNAME` postfix.
+    After the build process completes you would have `wallet-service(-testnet/-masternet)` & `sbbs-monitor(-testnet/-masternet)` binaries in the `wallet-service/service` folder. Mainnet binaries do not have the `-BRANCHNAME` postfix.
