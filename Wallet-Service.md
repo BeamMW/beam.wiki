@@ -57,12 +57,12 @@ You can get the latest prebuilt wallet service binaries here.
 
 1. Testnet
 
-   * https://builds.beam-mw.com/testnet/latest/Release/linux/service-balancer-testnet.tar.gz
-   * https://builds.beam-mw.com/testnet/latest/Release/linux/wallet-service-testnet.tar.gz
-   * https://builds.beam-mw.com/testnet/latest/Release/linux/sbbs-monitor-testnet.tar.gz
+   * https://builds.beam-mw.com/files/testnet/latest/Release/linux/service-balancer-testnet.tar.gz
+   * https://builds.beam-mw.com/files/testnet/latest/Release/linux/wallet-service-testnet.tar.gz
+   * https://builds.beam-mw.com/files/testnet/latest/Release/linux/sbbs-monitor-testnet.tar.gz
 
 2. Masternet
 
-   * https://builds.beam-mw.com/masternet/latest/Release/linux/service-balancer-masternet.tar.gz
-   * https://builds.beam-mw.com/masternet/latest/Release/linux/wallet-service-masternet.tar.gz
-   * https://builds.beam-mw.com/masternet/latest/Release/linux/sbbs-monitor-masternet.tar.gz
+   * https://builds.beam-mw.com/files/masternet/latest/Release/linux/service-balancer-masternet.tar.gz
+   * https://builds.beam-mw.com/files/masternet/latest/Release/linux/wallet-service-masternet.tar.gz
+   * https://builds.beam-mw.com/files/masternet/latest/Release/linux/sbbs-monitor-masternet.tar.gz
