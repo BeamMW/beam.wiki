@@ -108,6 +108,8 @@ After asset registration its total emission is set to 0. Before performing any a
 
 You must specify your wallet password, node address, asset id or asset meta, issue amount, optional transaction fee and add `--enable_assets` flag.
 
+**N.B.** New Asset coins cannot be used until issue transaction is completed. Please ensure that minting process is completed and new coins are present in your wallet and marked as available before sending them.
+
 **Fees**
 
 Asset emission is absolutely free. You can mint as many coins as you want. You pay only regular transaction fee.
