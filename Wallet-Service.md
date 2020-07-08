@@ -50,3 +50,19 @@ Wallet service and related projects are supposed to be run on Linux only. It is 
    ```
 
     After the build process completes you would have the `service-balancer` binary in the `wallet-service/service-balancer` folder. N.B. At the moment manual builds do not add `-masternet/-testnet` postfix to the `service-balancer` executable.
+
+## Prebuilt binaries
+
+You can get the latest prebuilt wallet service binaries here.
+
+1. Testnet
+
+   ```
+   https://builds.beam-mw.com/testnet/latest/Release/linux
+   ```
+
+2. Masternet
+
+   ```
+   https://builds.beam-mw.com/master/latest/Release/linux
+   ```
