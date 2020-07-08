@@ -108,7 +108,9 @@ After asset registration its total emission is set to 0. Before performing any a
 
 You must specify your wallet password, node address, asset id or asset meta, issue amount, optional transaction fee and add `--enable_assets` flag.
 
-**Important** New Asset coins cannot be used until the issue transaction is completed. Please ensure that the minting process is completed and new coins are present in your wallet and marked as available before sending them.
+**Coins availability** 
+
+New Asset coins cannot be used until the issue transaction is completed. Please ensure that the minting process is completed and new coins are present in your wallet and marked as available before sending them.
 
 **Fees**
 
