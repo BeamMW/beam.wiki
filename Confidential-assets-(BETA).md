@@ -308,6 +308,8 @@ Asset ID is hidden during the receive transaction though it is visible that the 
 
 ## Lelantus & one-sided payments
 
+**N.B** As of v5.1 basic lelantus operations (pull & push) are removed. The info below applies only to the v5.0
+
 Lelantus transactions fully support confidential assets. To insert to/extract asset from pool `--asset_id ID` option should be specified as well as `--enable_assets` flag. Refer [Lelantus CLI](https://github.com/BeamMW/beam/wiki/Lelantus-CLI) for details.
 
 **Lock Period**
