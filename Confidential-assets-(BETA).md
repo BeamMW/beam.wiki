@@ -56,7 +56,7 @@ Restricted operations are the following:
 **Restore**
 
 General rules apply to the restore process. You can restore your UTXOs but not transactions. To restore shielded 
-UTXOs node used for the restore process should be running with your owner key.
+UTXOs node used for the restore process should be running with your owner key. Asset info is not restored automatically. You would need to execute the `asset_info` command for each restored asset manually after the restore process is completed.
 
 # Working with assets
 
