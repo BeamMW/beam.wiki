@@ -51,7 +51,7 @@ Asset becomes locked every time when its total emission reaches 0 or leaves 0. C
 Restricted operations are the following:
 
 * Asset unreg
-* Asset receive by anybody except the asset owner
+* Asset send/receive
 
 **Restore**
 
