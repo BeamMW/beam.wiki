@@ -69,7 +69,8 @@ You can get the latest prebuilt wallet service binaries here.
 
 ## Deployment
 
-TBD. Docker would be available as well as the detailed deployment guide.
+At the moment it is advised to use our public API enpoints until the deployment procedure is stabilized and made public.
+TBD. Docker would be available as well as the detailed deployment guide. 
 
 ## <a name="how-to-try">How to try</a>
 
