@@ -69,7 +69,7 @@ You can get the latest prebuilt wallet service binaries here.
 
 ## Deployment
 
-TBD. Docker would be available as well as detailed deployment guide.
+TBD. Docker would be available as well as the detailed deployment guide.
 
 ## How to try
 
