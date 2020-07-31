@@ -128,3 +128,11 @@ Wallet Service expects the following methods to be implemented at the client sid
 - [sign_split](#keykeeper-methods)
 
 ### <a name="wasm-key-keeper">WebAssembly Keykeeper</a>
+
+## Reference Wallet Implementation
+
+We provide the reference web wallet implementation that combines all the described APIs together and yields the working product as a chrome extension. 
+
+* Check the (web-wallet)[] repository for the source code.
+
+* Install the testnet [chrome extension](https://chrome.google.com/webstore/detail/beam-web-wallet-testnet/ilhaljfiglknggcoegeknjghdgampffk?hl=en) 
