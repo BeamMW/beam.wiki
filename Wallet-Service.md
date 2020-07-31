@@ -87,7 +87,7 @@ At the momement wallet service is deployed for masternet & testnet
 
 Wallet service exposes its API only via JSONRpc v2.0 over WebSockets. To access the API you should
 
-1. Login to the balancer and get the API enpoint. Check the [How to Try section](#how-to-try) for the list of our public balancer endpoints.
+1. Login to the balancer and get the API enpoint. Check the ['how to try section'](#how-to-try) for the list of our public balancer endpoints.
 2. Communicate with the API enpoint using the Wallet Service API.
 
 ### Service Balancer API
