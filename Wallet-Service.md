@@ -116,3 +116,11 @@ Wallet Service API provides the following methods:
 - [ping](#ping)
 - [release](#release)
 
+Wallet Service expects the following methods to be implemented at the client side:
+
+- [get-kdf]
+- [get-slots]
+- [create_output]
+- [sign_receiver]
+- [sign_sender]
+- [sign_split]
