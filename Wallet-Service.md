@@ -115,6 +115,7 @@ Wallet Service API provides the following methods:
 - [change_password](#change_password)
 - [ping](#ping)
 - [release](#release)
+- [Wallet API methdos](#wallet-api-methods)
 
 Wallet Service expects the following methods to be implemented at the client side:
 
