@@ -101,7 +101,7 @@ Service Balancer API provides the following methods:
 - [subscribe](#subscribe)
 - [unsubscribe](#unsubscribe)
 
-In addition to the WS api Service Balancer provides the following HTTP(S) endpoints:
+In addition to the Web Sockets API Service Balancer provides the following HTTP(S) endpoints:
 
 - [/](#balancer-hello)
 - [/status](#balancer-status)
