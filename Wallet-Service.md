@@ -91,6 +91,8 @@ Wallet service exposes its API only via JSONRpc v2.0 over WebSockets. To access 
 1. Login to the balancer and get the API enpoint. Check the [how to try section](#how-to-try) for the list of our public balancer endpoints.
 2. Communicate with the API enpoint using the Wallet Service API.
 
+Too keep user 'secrets' at the user's side Wallet Service doesn't hold the seed phrase and keys. Instead it expects the client to implement a set of methods that deal with secrets/outputs creation/signing, i.e. user-side keykeeper. We provide default webassembly implementation of the keykeeper for JS/Web usage. Check the (key keeper)[#key-keeper] section for details.
+
 ### Service Balancer API
 
 Service Balancer API provides the following methods:
