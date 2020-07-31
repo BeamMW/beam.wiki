@@ -108,3 +108,11 @@ In addition to the WS api Service Balancer provides the following HTTP(S) endpoi
 ### Wallet Service API
 
 Wallet Service API provides the following methods:
+
+- [create_wallet](#create_wallet)
+- [open_wallet](#open_wallet)
+- [calc_change](#calc_change)
+- [change_password](#change_password)
+- [ping](#ping)
+- [release](#release)
+
