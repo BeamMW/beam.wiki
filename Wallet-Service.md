@@ -100,4 +100,11 @@ Service Balancer API provides the following methods:
 - [subscribe](#subscribe)
 - [unsubscribe](#unsubscribe)
 
+In addition to the WS api Service Balancer provides the following HTTP(S) endpoints:
+
+- [/](#balancer-hello)
+- [/status](#balancer-status)
+
 ### Wallet Service API
+
+Wallet Service API provides the following methods:
