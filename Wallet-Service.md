@@ -74,7 +74,7 @@ TBD. Docker would be available as well as the detailed deployment guide.
 
 ## <a name="how-to-try">How to try</a>
 
-At the momement wallet service is deployed for masternet & testnet
+Currently the Wallet Service is deployed for masternet & testnet and provides the following public Service Balancer endpoints
 
 1. Testnet
 
