@@ -127,4 +127,4 @@ Wallet Service expects the following methods to be implemented at the client sid
 - [sign_sender](#keykeeper-methods)
 - [sign_split](#keykeeper-methods)
 
-## <a name="wasm-key-keeper">WebAssembly Keykeeper</a>
+### <a name="wasm-key-keeper">WebAssembly Keykeeper</a>
