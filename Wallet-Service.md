@@ -84,3 +84,12 @@ At the momement wallet service is deployed for masternet & testnet
    wss://web-wallet-masternet.beam.mw/ws
 
 ## API Guide
+
+Wallet service exposes its API only via JSONRpc v2.0 over WebSockets. To access the API you should
+
+1. Login to the balancer and get the API enpoint
+2. Communicate with the API enpoint using the Wallet Service API
+
+### Service Balancer API
+
+### Wallet Service API
