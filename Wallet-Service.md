@@ -66,3 +66,17 @@ You can get the latest prebuilt wallet service binaries here.
    * https://builds.beam-mw.com/files/masternet/latest/Release/linux/service-balancer-masternet.tar.gz
    * https://builds.beam-mw.com/files/masternet/latest/Release/linux/wallet-service-masternet.tar.gz
    * https://builds.beam-mw.com/files/masternet/latest/Release/linux/sbbs-monitor-masternet.tar.gz
+
+## How to try
+
+At the momement wallet service is deployed for masternet & testnet
+
+1. Testnet
+
+https://web-wallet-testnet.beam.mw/
+
+2. Masternet
+
+https://web-wallet-masternet.beam.mw/
+
+## API Guide
