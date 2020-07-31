@@ -120,8 +120,8 @@ Wallet Service API provides the following methods:
 
 Wallet Service expects the following methods to be implemented at the client side:
 
-- [get-kdf](#keykeeper-methods)
-- [get-slots](#keykeeper-methods)
+- [get_kdf](#keykeeper-methods)
+- [get_slots](#keykeeper-methods)
 - [create_output](#keykeeper-methods)
 - [sign_receiver](#keykeeper-methods)
 - [sign_sender](#keykeeper-methods)
