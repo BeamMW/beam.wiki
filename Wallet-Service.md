@@ -95,9 +95,9 @@ Wallet service exposes its API only via JSONRpc v2.0 over WebSockets. To access 
 
 Service Balancer API provides the following methods:
 
-- [create_address](#create_address)
-- [create_address](#create_address)
-- [create_address](#create_address)
-
+- [login](#login)
+- [logout](#logout)
+- [subscribe](#subscribe)
+- [unsubscribe](#unsubscribe)
 
 ### Wallet Service API
