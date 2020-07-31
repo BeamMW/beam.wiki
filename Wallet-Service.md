@@ -73,10 +73,10 @@ At the momement wallet service is deployed for masternet & testnet
 
 1. Testnet
 
-https://web-wallet-testnet.beam.mw/
+   https://web-wallet-testnet.beam.mw/
 
 2. Masternet
 
-https://web-wallet-masternet.beam.mw/
+   https://web-wallet-masternet.beam.mw/
 
 ## API Guide
