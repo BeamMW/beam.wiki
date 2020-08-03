@@ -152,6 +152,7 @@ Open wallet with the given ID and password.
 
 
 ```json
+<--
 {
     "jsonrpc": "2.0",
     "id": "123",
@@ -165,6 +166,34 @@ Open wallet with the given ID and password.
 ```
    * id - wallet id returned by the [create_wallet](#create_wallet) method
    * pass - wallet password used to create wallet
+
+```json
+-->
+```
+
+### calc_change
+
+```json
+<--
+{
+    "jsonrpc": "2.0",
+    "id": "123",
+    "method": "calc_change",
+    "params":
+    {
+        "amount": 100
+    }
+}
+```
+    * amount - transaction amount in groth
+
+```json
+-->
+```
+
+Service method used to calculate change for the given transaction amount
+
+
 
 ### <a name="wasm-key-keeper">WebAssembly Keykeeper</a>
 
