@@ -135,14 +135,16 @@ Login to the service balancer and get wallet service endpoint
 ```
    * endpoint - returns wallet service endpoint used to access Walet Service API & Beam Wallet API. You should manually append the web socket protocol prefix `wss://` in front of it.
 
-### subsribe
+### subscribe
 
 Subscribe to the BBS address notifications to be notified about incoming transaction. Reserved for future use
 
 ### unsubscribe
 
 Unsubsribe from the BBS address notifications. Reserved for future use
-    
+
+***
+
 In addition to the Web Sockets API Service Balancer provides the following HTTP(S) endpoints:
 
 - [/](#balancer-hello)
