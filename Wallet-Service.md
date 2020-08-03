@@ -128,10 +128,12 @@ Login to the service balancer and get wallet service endpoint
 {
     "jsonrpc": "2.0",
     "id": "123",
-    "result": "wallet id"
+    "result": {
+        "endpoint": "web-wallet-testnet.beam.mw?service=30000"
+    }
 }
 ```
-   * result - returns wallet id used to identify the wallet in other API calls   
+   * endpoint - returns wallet service endpoint used to access Walet Service API & Beam Wallet API. You should manually append the web socket protocol prefix `wss://` in front of it.
     
 In addition to the Web Sockets API Service Balancer provides the following HTTP(S) endpoints:
 
