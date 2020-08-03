@@ -405,6 +405,7 @@ These methods are supported by the default WASM keykeeper. Wallet Service Client
 ```
 
 Method | Description | Arguments | Return
+------------ | ------------- | ------------ | -------------
 getOwnerKey | get owner key from password | wallet password (string) | owner key (string)
 ConvertTokenToJson | get token data | token (string) | PeerID (string), PeerWalletIdentity (string), TransactionType (number), tx_id (number)
 getSendToken | generate token | sbbsAddressHex (string), identityStrHex (string), amountBase64 (string) | key (string)
