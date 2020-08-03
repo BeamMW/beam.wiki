@@ -176,6 +176,8 @@ Wallet Service API provides the following methods:
 - [ping](#ping)
 - [Wallet API methdos](#wallet-api-methods)
 
+Wallet service expect a set of keykeper-related methods to be implemented by the client. Check the [Wallet Service Client keykeeper methods](#keykeeper-client-metods) for details.
+
 ### create_wallet 
 
 Create new wallet
@@ -368,7 +370,7 @@ Wallet service also implements all the BEAM Wallet Protocol API methods. Please 
 </html>
 ```
 
-#### Wallet Service client keykeeper methods
+#### <a name="keykeeper-client-metods">Wallet Service client keykeeper methods</a>
 
 Wallet Service expects the following methods to be implemented at the client side:
 
