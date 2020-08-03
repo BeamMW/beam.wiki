@@ -133,7 +133,7 @@ Login to the service balancer and get wallet service endpoint
 ```
    * result - returns wallet id used to identify the wallet in other API calls   
     
-**In addition to the Web Sockets API Service Balancer provides the following HTTP(S) endpoints:**
+In addition to the Web Sockets API Service Balancer provides the following HTTP(S) endpoints:
 
 - [/](#balancer-hello)
 - [/status](#balancer-status)
