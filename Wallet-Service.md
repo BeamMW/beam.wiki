@@ -208,7 +208,7 @@ Change wallet password. Wallet must be already opened when this method is called
 
 ### release
 
-Close (release) the currently opened wallet
+Close (release) the currently opened wallet. Usually it is not necessary to call this method. Wallet would be automatically closed as soon as the web socket connection is released.
 
 ```json
 <--
@@ -219,8 +219,7 @@ Close (release) the currently opened wallet
 }
 
 ````
-   This method does not have any parameters. Usually it is not necessary to call this method. Wallet would be automatically closed as soon as the web socket connection is released.
-
+   This method does not have any parameters. 
 
 ```json
 -->
@@ -264,6 +263,30 @@ Service method used to calculate change for the given transaction amount
    * change - transaction change in groth
    * change_str - string representation of the `change` parameter
 
+### ping
+
+Just a convenience ping (are you alive?) method. It is recommended not to use this method but to rely on the underlying websocket infrastructure which already implements ping-pong control frames.
+
+```json
+<--
+{
+    "jsonrpc": "2.0",
+    "id": "123",
+    "method": "ping"
+}
+
+````
+   This method does not have any parameters. 
+
+```json
+-->
+{
+    "jsonrpc": "2.0",
+    "id": "123",
+    "result": "pong"
+}
+```
+   * result - "pong" on success
 
 ### <a name="wasm-key-keeper">WebAssembly Keykeeper</a>
 
