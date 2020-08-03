@@ -148,6 +148,24 @@ Wallet Service API provides the following methods:
     
 ### open_wallet
 
+Open wallet with the given ID and password.
+
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": "123",
+    "method": "open_wallet",
+    "params":
+    {
+        "id": "<wallet ID>",
+        "pass": "<wallet password>"
+    }
+}
+```
+   * id - wallet id returned by the [create_wallet](#create_wallet) method
+   * pass - wallet password used to create wallet
+
 Wallet Service expects the following methods to be implemented at the client side:
 
 - [get_kdf](#keykeeper-methods)
