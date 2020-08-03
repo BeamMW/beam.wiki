@@ -296,6 +296,18 @@ Wallet service also implements all the BEAM Wallet Protocol API methods. Please 
 
 [Get latest testnet version](https://builds.beam.mw/testnet/2020.06.16/MinSizeRel/wasm/wasm-key-keeper.tar.gz)
 
+## Keykeeper initialization example:
+
+```html
+<!DOCTYPE html>
+<html>
+<script src='wasm-key-keeper.js'></script>
+<script type="text/javascript">
+	Module().then((Module) => console.log(`Key Keeper module successfully loaded.`))
+</script>
+</html>
+```
+
 Wallet Service expects the following methods to be implemented at the client side:
 
 - [get_kdf](#keykeeper-methods)
