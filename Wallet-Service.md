@@ -404,6 +404,14 @@ These methods are supported by the default WASM keykeeper. Wallet Service Client
 </html>
 ```
 
+- [getOwnerKey](#keykeeper-methods) get owner key from password
+- [ConvertTokenToJson](#keykeeper-methods) get token data
+- [getSendToken](#keykeeper-methods) generate token from sbbsAddressHex, identityStrHex, amountBase64
+- [getWalletID](#keykeeper-methods) get wallet id
+- [GeneratePhrase](#keykeeper-methods) generate seed phrase
+- [IsValidPhrase](#keykeeper-methods) seed phrase validation
+
+
 #### Minimal Wallet implementation:
 
 [Example](https://github.com/BeamMW/wallet-service/blob/b145fc67c61dae61706e91f35b89c2946fa89e0d/service/client/index.html)
