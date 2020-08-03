@@ -173,6 +173,8 @@ Open wallet with the given ID and password.
 
 ### calc_change
 
+Service method used to calculate change for the given transaction amount
+
 ```json
 <--
 {
@@ -201,7 +203,7 @@ Open wallet with the given ID and password.
    * change - transaction change in groth
    * change_str - string representation of the `change` parameter
 
-Service method used to calculate change for the given transaction amount
+
 
 
 
