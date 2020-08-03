@@ -241,6 +241,8 @@ Service method used to calculate change for the given transaction amount
 
 ### <a name="wasm-key-keeper">WebAssembly Keykeeper</a>
 
+[Get latest testnet version](https://builds.beam.mw/testnet/2020.06.16/MinSizeRel/wasm/wasm-key-keeper.tar.gz)
+
 Wallet Service expects the following methods to be implemented at the client side:
 
 - [get_kdf](#keykeeper-methods)
