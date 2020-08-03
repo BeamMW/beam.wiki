@@ -46,7 +46,6 @@ Wallet service and related projects are supposed to be run on Linux only. It is 
 
    ```
    cd service-balancer && go build && cd ..
-  
    ```
 
     After the build process completes you would have the `service-balancer` binary in the `wallet-service/service-balancer` folder. N.B. At the moment manual builds do not add `-masternet/-testnet` postfix to the `service-balancer` executable.
