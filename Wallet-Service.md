@@ -368,7 +368,18 @@ Wallet service also implements all the BEAM Wallet Protocol API methods. Please 
 </html>
 ```
 
-#### Handling methods from Wallet Service example:
+#### Wallet Service client keykeeper methods
+
+Wallet Service expects the following methods to be implemented at the client side:
+
+- [get_kdf](#keykeeper-methods)
+- [get_slots](#keykeeper-methods)
+- [create_output](#keykeeper-methods)
+- [sign_receiver](#keykeeper-methods)
+- [sign_sender](#keykeeper-methods)
+- [sign_split](#keykeeper-methods)
+
+These methods are supported by the keykeeper and client should implement a simple proxy:
 
 ```html
 <!DOCTYPE html>
@@ -392,15 +403,6 @@ Wallet service also implements all the BEAM Wallet Protocol API methods. Please 
 </script>
 </html>
 ```
-
-Wallet Service expects the following methods to be implemented at the client side:
-
-- [get_kdf](#keykeeper-methods)
-- [get_slots](#keykeeper-methods)
-- [create_output](#keykeeper-methods)
-- [sign_receiver](#keykeeper-methods)
-- [sign_sender](#keykeeper-methods)
-- [sign_split](#keykeeper-methods)
 
 ## Reference Wallet Implementation
 
