@@ -406,8 +406,9 @@ These methods are supported by the default WASM keykeeper. Wallet Service Client
 
 - [getOwnerKey](#keykeeper-methods) 
 get owner key from password
-*arguments: wallet password (string)
-*return: owner key (string)
+
+* arguments: wallet password (string)
+* return: owner key (string)
 
 - [ConvertTokenToJson](#keykeeper-methods) - get token data
 - [getSendToken](#keykeeper-methods) - generate token from sbbsAddressHex, identityStrHex, amountBase64
