@@ -163,7 +163,7 @@ Open wallet with the given ID and password.
         "pass": "<wallet password>"
     }
 }
-```
+````
    * id - wallet id returned by the [create_wallet](#create_wallet) method
    * pass - wallet password used to create wallet
 
@@ -185,7 +185,7 @@ Open wallet with the given ID and password.
     }
 }
 ```
-    * amount - transaction amount in groth
+   * amount - transaction amount in groth
 
 ```json
 -->
