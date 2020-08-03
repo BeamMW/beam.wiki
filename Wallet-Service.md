@@ -119,7 +119,7 @@ Login to the service balancer and get wallet service endpoint
     }
 }
 ```
- * WalletID - wallet id, get it from keykeeper based on the generated seed
+ * WalletID - wallet id, get it from `keykeeper.getWalletID` method based on the generated seed 
  * SbbsAddress - reserved for future use, leave empty for now
  * SbbsAddressPrivate - reserved for future use, leave empty for now
   
@@ -215,7 +215,7 @@ Open wallet with the given ID and password.
     }
 }
 ````
-   * id - wallet id returned by the [create_wallet](#create_wallet) method
+   * id - wallet id returned by the [create_wallet](#create_wallet) method or by the `keykeeper.getWalletID` method
    * pass - wallet password used to create wallet
 
 ```json
