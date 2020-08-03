@@ -106,11 +106,11 @@ In addition to the Web Sockets API Service Balancer provides the following HTTP(
 - [/](#balancer-hello)
 - [/status](#balancer-status)
 
-<a name="balancer-hello>/</a>
+**<a name="balancer-hello>/</a>**
 
 Just a 'hello world' endpoint. Returns the `Hello! This is the wallet service balancer` string. It is intended to be used for alive checks.
 
-<a name="balancer-status">/status</a>
+**<a name="balancer-status">/status</a>**
 
 Status endpoint. Returns json with the internal service balancer methods.
 
