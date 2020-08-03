@@ -112,10 +112,10 @@ Wallet Service API provides the following methods:
 
 - [create_wallet](#create_wallet)
 - [open_wallet](#open_wallet)
-- [calc_change](#calc_change)
 - [change_password](#change_password)
-- [ping](#ping)
+- [calc_change](#calc_change)
 - [release](#release)
+- [ping](#ping)
 - [Wallet API methdos](#wallet-api-methods)
 
 ### create_wallet 
@@ -169,7 +169,13 @@ Open wallet with the given ID and password.
 
 ```json
 -->
+{
+    "jsonrpc": "2.0",
+    "id": "123",
+    "result": "adc18c1afbb74674b5853fb4350df70a"
+}
 ```
+   * result - unique session id. Reserved for the future use
 
 ### calc_change
 
