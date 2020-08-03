@@ -288,6 +288,10 @@ Just a convenience ping (are you alive?) method. It is recommended not to use th
 ```
    * result - "pong" on success
 
+### <a name="wallet-api-methods">Wallet API methdos</a>
+
+Wallet service also implements all the BEAM Wallet Protocol API methods. Please consult the <a="https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API">Beam wallet protocol API</a> section for details.
+
 ### <a name="wasm-key-keeper">WebAssembly Keykeeper</a>
 
 [Get latest testnet version](https://builds.beam.mw/testnet/2020.06.16/MinSizeRel/wasm/wasm-key-keeper.tar.gz)
