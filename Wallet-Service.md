@@ -111,6 +111,35 @@ In addition to the Web Sockets API Service Balancer provides the following HTTP(
 Wallet Service API provides the following methods:
 
 - [create_wallet](#create_wallet)
+
+Create wallet 
+
+```json
+<--
+{
+    "jsonrpc": "2.0",
+    "id": "123",
+    "method": "create_wallet",
+    "params":
+    {
+        "pass": "wallet password"
+        "ownerkey": "wallet owner key",
+    }
+}
+```
+ * pass - initial wallet password
+ * ownerkey - wallet owner key, get it from key keeper
+
+```json
+-->
+{
+    "jsonrpc": "2.0",
+    "id": "123",
+    "result": "wallet id"
+}
+```
+   * result - returns wallet id used to identify the wallet in other API calls   
+    
 - [open_wallet](#open_wallet)
 - [calc_change](#calc_change)
 - [change_password](#change_password)
