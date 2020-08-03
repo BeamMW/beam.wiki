@@ -296,7 +296,7 @@ Wallet service also implements all the BEAM Wallet Protocol API methods. Please 
 
 [Get latest testnet version](https://builds.beam.mw/testnet/2020.06.16/MinSizeRel/wasm/wasm-key-keeper.tar.gz)
 
-## Keykeeper initialization example:
+#### Keykeeper initialization example:
 
 ```html
 <!DOCTYPE html>
