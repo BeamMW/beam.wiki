@@ -290,7 +290,7 @@ Just a convenience ping (are you alive?) method. It is recommended not to use th
 
 ### <a name="wallet-api-methods">Wallet API methdos</a>
 
-Wallet service also implements all the BEAM Wallet Protocol API methods. Please consult the <a="https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API">Beam wallet protocol API</a> section for details.
+Wallet service also implements all the BEAM Wallet Protocol API methods. Please consult the [Beam wallet protocol API](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API) section for details.
 
 ### <a name="wasm-key-keeper">WebAssembly Keykeeper</a>
 
