@@ -166,6 +166,8 @@ Open wallet with the given ID and password.
    * id - wallet id returned by the [create_wallet](#create_wallet) method
    * pass - wallet password used to create wallet
 
+### <a name="wasm-key-keeper">WebAssembly Keykeeper</a>
+
 Wallet Service expects the following methods to be implemented at the client side:
 
 - [get_kdf](#keykeeper-methods)
@@ -174,8 +176,6 @@ Wallet Service expects the following methods to be implemented at the client sid
 - [sign_receiver](#keykeeper-methods)
 - [sign_sender](#keykeeper-methods)
 - [sign_split](#keykeeper-methods)
-
-### <a name="wasm-key-keeper">WebAssembly Keykeeper</a>
 
 ## Reference Wallet Implementation
 
