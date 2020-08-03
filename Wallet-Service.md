@@ -375,7 +375,7 @@ Wallet service also implements all the BEAM Wallet Protocol API methods. Please 
 	var keykeeper = new Module.KeyKeeper(seed);
         connection = new WebSocket(endpoint);
         connection.onmessage = e =>  {
-	    var data = JSON.parse(e.data)
+	    var data = JSON.parse(e.data);
             if(data.method) {
 	        var res = keykeeper.invokeServiceMethod(e.data);
 		connection.send(res);
