@@ -101,6 +101,39 @@ Service Balancer API provides the following methods:
 - [subscribe](#subscribe)
 - [unsubscribe](#unsubscribe)
 
+### login
+
+Login to the service balancer and get wallet service endpoint
+
+```json
+<--
+{
+    "jsonrpc": "2.0",
+    "id": "123",
+    "method": "login",
+    "params":
+    {
+        "WalletID": "wallet id",
+        "SbbsAddress": "",
+        "SbbsAddressPrivate": ""
+    }
+}
+```
+ * WalletID - wallet id, get it from keykeeper based on the generated seed
+ * SbbsAddress - reserved for future use, leave empty for now
+ * SbbsAddressPrivate - reserved for future use, leave empty for now
+  
+```json
+-->
+{
+    "jsonrpc": "2.0",
+    "id": "123",
+    "result": "wallet id"
+}
+```
+   * result - returns wallet id used to identify the wallet in other API calls   
+    
+
 In addition to the Web Sockets API Service Balancer provides the following HTTP(S) endpoints:
 
 - [/](#balancer-hello)
@@ -136,6 +169,8 @@ Wallet Service API provides the following methods:
 - [Wallet API methdos](#wallet-api-methods)
 
 ### create_wallet 
+
+Create new wallet
 
 ```json
 <--
