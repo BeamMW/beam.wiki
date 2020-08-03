@@ -288,7 +288,7 @@ Just a convenience ping (are you alive?) method. It is recommended not to use th
 ```
    * result - "pong" on success
 
-### <a name="wallet-api-methods">Wallet API methdos</a>
+### <a name="wallet-api-methods">wallet API methdos</a>
 
 Wallet service also implements all the BEAM Wallet Protocol API methods. Please consult the [Beam wallet protocol API](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API) section for details.
 
