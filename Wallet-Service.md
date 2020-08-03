@@ -381,7 +381,7 @@ Wallet Service expects the following methods to be implemented at the client sid
 - [sign_sender](#keykeeper-methods)
 - [sign_split](#keykeeper-methods)
 
-These methods are supported by the keykeeper and client should implement a simple proxy:
+These methods are supported by the default WASM keykeeper and client should implement a simple proxy:
 
 ```html
 <!DOCTYPE html>
