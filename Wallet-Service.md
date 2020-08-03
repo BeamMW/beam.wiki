@@ -215,7 +215,7 @@ Close (release) the currently opened wallet
 {
     "jsonrpc": "2.0",
     "id": "123",
-    "method": "release",
+    "method": "release"
 }
 
 ````
