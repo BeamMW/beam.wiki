@@ -404,6 +404,12 @@ These methods are supported by the default WASM keykeeper. Wallet Service Client
 </html>
 ```
 
+#### Minimal Wallet implementation:
+
+[Example](https://github.com/BeamMW/wallet-service/blob/b145fc67c61dae61706e91f35b89c2946fa89e0d/service/client/index.html)
+
+
+
 ## Reference Wallet Implementation
 
 We provide the reference web wallet implementation that combines all the described APIs together and yields the working chrome extension. 
