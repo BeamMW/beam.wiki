@@ -103,7 +103,7 @@ Service Balancer API provides the following methods:
 
 ### login
 
-Login to the service balancer and get wallet service endpoint
+Login to the service balancer and get the wallet service endpoint
 
 ```json
 <--
