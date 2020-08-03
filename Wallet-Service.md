@@ -101,6 +101,11 @@ Service Balancer API provides the following methods:
 - [subscribe](#subscribe)
 - [unsubscribe](#unsubscribe)
 
+In addition to the Web Sockets API Service Balancer provides the following HTTP(S) endpoints:
+
+- [/](#balancer-hello)
+- [/status](#balancer-status)
+
 ### login
 
 Login to the service balancer and get the wallet service endpoint
@@ -142,13 +147,6 @@ Subscribe to the BBS address notifications to be notified about incoming transac
 ### unsubscribe
 
 Unsubsribe from the BBS address notifications. Reserved for future use
-
-***
-
-In addition to the Web Sockets API Service Balancer provides the following HTTP(S) endpoints:
-
-- [/](#balancer-hello)
-- [/status](#balancer-status)
 
 **<a name="balancer-hello">balancer root (/)</a>**
 
