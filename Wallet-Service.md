@@ -111,8 +111,14 @@ In addition to the Web Sockets API Service Balancer provides the following HTTP(
 Wallet Service API provides the following methods:
 
 - [create_wallet](#create_wallet)
+- [open_wallet](#open_wallet)
+- [calc_change](#calc_change)
+- [change_password](#change_password)
+- [ping](#ping)
+- [release](#release)
+- [Wallet API methdos](#wallet-api-methods)
 
-Create wallet 
+### create_wallet 
 
 ```json
 <--
@@ -140,12 +146,7 @@ Create wallet
 ```
    * result - returns wallet id used to identify the wallet in other API calls   
     
-- [open_wallet](#open_wallet)
-- [calc_change](#calc_change)
-- [change_password](#change_password)
-- [ping](#ping)
-- [release](#release)
-- [Wallet API methdos](#wallet-api-methods)
+### open_wallet
 
 Wallet Service expects the following methods to be implemented at the client side:
 
