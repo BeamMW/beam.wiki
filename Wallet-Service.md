@@ -404,17 +404,13 @@ These methods are supported by the default WASM keykeeper. Wallet Service Client
 </html>
 ```
 
-- [getOwnerKey](#keykeeper-methods) 
-get owner key from password
-
-* arguments: wallet password (string)
-* return: owner key (string)
-
-- [ConvertTokenToJson](#keykeeper-methods) - get token data
-- [getSendToken](#keykeeper-methods) - generate token from sbbsAddressHex, identityStrHex, amountBase64
-- [getWalletID](#keykeeper-methods) - get wallet id
-- [GeneratePhrase](#keykeeper-methods) - generate seed phrase
-- [IsValidPhrase](#keykeeper-methods) - seed phrase validation
+Method | Description | Arguments | Return
+getOwnerKey | get owner key from password | wallet password (string) | owner key (string)
+ConvertTokenToJson | get token data | token (string) | PeerID (string), PeerWalletIdentity (string), TransactionType (number), tx_id (number)
+getSendToken | generate token | sbbsAddressHex (string), identityStrHex (string), amountBase64 (string) | key (string)
+getWalletID | get wallet id | - | wallet id (string)
+GeneratePhrase | generate seed phrase | - | seed phrase (string)
+IsValidPhrase | seed phrase validation | - | is seed valid (boolean)
 
 
 #### Minimal Wallet implementation example:
