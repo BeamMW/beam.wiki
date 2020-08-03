@@ -189,7 +189,17 @@ Open wallet with the given ID and password.
 
 ```json
 -->
+{
+    "jsonrpc": "2.0",
+    "id": "123",
+    "result": {
+        "change": 499999900,
+        "change_str": "499999900"
+    }
+}
 ```
+    * change - transaction change in groth
+    * change_str - string representation of the `change` parameter
 
 Service method used to calculate change for the given transaction amount
 
