@@ -361,6 +361,31 @@ Wallet service also implements all the BEAM Wallet Protocol API methods. Please 
 </html>
 ```
 
+#### Handling methods from Wallet Service example:
+
+```html
+<!DOCTYPE html>
+<html>
+<script src='wasm-key-keeper.js'></script>
+<script type="text/javascript">
+    Module().then((Module) => {
+        var connection = null;
+        var endpoint = 'ws://url-to-service';
+        var seed = Module.KeyKeeper.GeneratePhrase();
+	var keykeeper = new Module.KeyKeeper(seed);
+        connection = new WebSocket(endpoint);
+        connection.onmessage = e =>  {
+	    var data = JSON.parse(e.data)
+            if(data.method) {
+	        var res = keykeeper.invokeServiceMethod(e.data);
+		connection.send(res);
+	    }
+       }
+    })
+</script>
+</html>
+```
+
 Wallet Service expects the following methods to be implemented at the client side:
 
 - [get_kdf](#keykeeper-methods)
