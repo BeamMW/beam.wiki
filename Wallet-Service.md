@@ -206,6 +206,32 @@ Change wallet password. Wallet must be already opened when this method is called
 ```
    * result - "done" on success
 
+### release
+
+Close (release) the currently opened wallet
+
+```json
+<--
+{
+    "jsonrpc": "2.0",
+    "id": "123",
+    "method": "release",
+}
+
+````
+   This method does not have any parameters.
+
+
+```json
+-->
+{
+    "jsonrpc": "2.0",
+    "id": "123",
+    "result": "done"
+}
+```
+   * result - "done" on success
+
 ### calc_change
 
 Service method used to calculate change for the given transaction amount
