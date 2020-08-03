@@ -128,7 +128,7 @@ Wallet Service API provides the following methods:
     "method": "create_wallet",
     "params":
     {
-        "pass": "wallet password"
+        "pass": "wallet password",
         "ownerkey": "wallet owner key",
     }
 }
