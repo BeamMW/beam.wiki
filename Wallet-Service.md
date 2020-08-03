@@ -219,7 +219,7 @@ Close (release) the currently opened wallet
 }
 
 ````
-   This method does not have any parameters. Usually it is not necessary to call this method. Wallet would be automatically closed as soon as the web socket connection released.
+   This method does not have any parameters. Usually it is not necessary to call this method. Wallet would be automatically closed as soon as the web socket connection is released.
 
 
 ```json
