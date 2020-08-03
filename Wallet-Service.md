@@ -177,6 +177,35 @@ Open wallet with the given ID and password.
 ```
    * result - unique session id. Reserved for the future use
 
+### change_password
+
+Change wallet password. Wallet must be already opened when this method is called.
+
+```json
+<--
+{
+    "jsonrpc": "2.0",
+    "id": "123",
+    "method": "change_password",
+    "params":
+    {
+        "new_pass": "new password"
+    }
+}
+````
+   * new_pass - new wallet password
+
+
+```json
+-->
+{
+    "jsonrpc": "2.0",
+    "id": "123",
+    "result": "done"
+}
+```
+   * result - "done" on success
+
 ### calc_change
 
 Service method used to calculate change for the given transaction amount
@@ -208,9 +237,6 @@ Service method used to calculate change for the given transaction amount
 ```
    * change - transaction change in groth
    * change_str - string representation of the `change` parameter
-
-
-
 
 
 ### <a name="wasm-key-keeper">WebAssembly Keykeeper</a>
