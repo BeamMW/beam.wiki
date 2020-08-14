@@ -314,10 +314,7 @@ Returns transaction id or [error code](#Errors).
 ## tx_split
 Creates a specific set of outputs with given values.
 
-NOTE: The `session` parameter is not implemented! 
-The `session` parameter is important in the following case:
-
-Let's say you need to do a payout to 1000 people, each with a different amount. First, you split the UTXOs you have using the 'split' method but then if you want to make another transaction you want to make sure these UTXOs are not used for any other payout. To do that you 'lock' them with the session id during the split, and they will only be spent of the specific session id is provided in the 'send' method.
+NOTE: The `session` parameter is not IMPLEMENTED and was removed! 
 
 `-->`
 ```json
