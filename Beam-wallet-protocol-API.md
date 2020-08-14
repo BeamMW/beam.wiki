@@ -113,6 +113,8 @@ API has the following methods:
 - [export_payment_proof](#export_payment_proof)
 - [verify_payment_proof](#verify_payment_proof)
 
+## Atomic swaps API
+If you build `wallet-api` with `BEAM_ATOMIC_SWAP_SUPPORT` then you can use additional methods. See [here](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-SWAP-API-(BETA)) for details.
 
 ## create_address
 Creates new receiver address with given comment and expiration.
