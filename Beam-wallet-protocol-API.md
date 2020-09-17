@@ -562,7 +562,7 @@ Cancels running transaction
 Returns `true` if the transaction was successfully deleted or [error code](#Errors) with the reason.
 
 ## tx_status
-Get status & extended information about a single transaction by its transaction id. Example below is given for a simple transaction. Different transaction types have different status records. Consult [tx_list](#tx_list) method description for details.
+Get status & extended information about a single transaction by its transaction id. The example below is given for a simple transaction. Different transaction types have different status records. Consult [tx_list](#tx_list) method description for details.
  
 `-->`
 ```json
@@ -608,7 +608,7 @@ Get status & extended information about a single transaction by its transaction 
 
 ## tx_list
 
-Get transactions list.
+Get the transactions list.
 
 `-->`
 ```json
@@ -630,11 +630,11 @@ Get transactions list.
 }
 ```
 * `filter.status` optional, filter transactions by status
-* `filter.height` optional, filter transactions by height. For simple, asset issue and asset consume transactions denotes height when transaction was registered in the chain. For asset asset info transaction means height at which asset confirmation was received. Works only for transactions with status Completed(3). 
-* `count` optional, number of transactions to get. By default all transactions are returned.
+* `filter.height` optional, filter transactions by height. For simple, asset issue and asset consume transactions denotes height when the transaction was registered in the chain. For asset info transaction means height at which asset confirmation was received. Works only for transactions with status Completed(3). 
+* `count` optional, number of transactions to get. By default, all transactions are returned.
 * `skip` number of transactions to skip, 0 by default.
 
-By default method returns only simple BEAM transactions. To get asset transactions use
+By default, the method returns only simple BEAM transactions. To get asset transactions use
 
 * `assets` bool, false by default. If true all BEAM & assets transactions (simple, asset issue, asset consume, asset info) are returned. Present starting from v5.0.
 * `filter.asset_id` return only asset transactions with given asset id. Present starting from v5.0.
@@ -702,20 +702,23 @@ If `assets` is set to false and `filter.asset_id` is non-zero `assets` param ove
     }]
 }
 ```
-* `token` retuned only in case if transaction was started with token.
-* `height` and `confirmations` will be absent if transaction isn't in chain for simple, asset issue & asset consume transactions, or if asset confirmation is not received for asset info transaction.
+* `token` retuned only in case if the transaction was started with a token.
+* `height` and `confirmations` will be absent if the transaction isn't in the chain for simple, asset issue & asset consume transactions, or if asset confirmation is not received for asset info transaction.
+* `confirmations` the number of blocks which confirm the presence of the transaction. 
 * `sender_identity` and `receiver_identity` are present if both participants provided these.
 * `status_string` is a string representation of `status` parameter.
 * `asset_meta` is an asset metadata string. Present from v5.0.
 * `tx_type` is present starting from v5.0.
 * `tx_type_string` is a string representation of tx_type parameter. Present starting from v5.0.
-* `asset_id` is returned starting from v5.0. For BEAM transactions it is always 0, for transactions that involve assets (including send/receive) it is an asset id. Can be 0 for asset info transaction if transaction was started with asset_meta and asset has been not found.
-* `asset_meta` is an asset metadata string. Returned starting from v5.0. Always present for asset issue &  consume transactions. Can be empty for asset info transaction if it was started with asset_id and asset has been not found.
+* `asset_id` is returned starting from v5.0. For BEAM transactions it is always 0, for transactions that involve assets (including send/receive) it is an asset id. Can be 0 for asset info transaction if the transaction was started with asset_meta and the asset has been not found.
+* `asset_meta` is an asset metadata string. Returned starting from v5.0. Always present for asset issue &  consume transactions. Can be empty for asset info transaction if it was started with asset_id and the asset has been not found.
 * `kernel` is not returned for asset info transactions. These transactions do not have any kernel and only query node for information.
 
+### IMPORTANT: The recommended number of confirmations for Beam transfers is 80 blocks.
+
 ### TX statuses
-* pending (0)     - `pending` initial state, transaction is created, but not sent yet
-* in progress (1) - `self sending`/`waiting for sender`/`waiting for receiver`. For simple transactions indicates that sender or receiver should come online to initiate the transaction. For asset issue/consume/info transactions indicates that transaction is being assembled. For asset info transaction means waiting for node response.
+* pending (0)     - `pending` initial state, the transaction is created, but not sent yet
+* in progress (1) - `self sending`/`waiting for sender`/`waiting for receiver`. For simple transactions indicates that the sender or receiver should come online to initiate the transaction. For asset issue/consume/info transactions indicates that transaction is being assembled. For asset info transaction means waiting for node response.
 * canceled (2)    - `cancelled` by sender or due to rollback
 * completed (3)   - transaction is `completed`/`received`/`sent`/`asset issued`/`asset consumed`/`asset confirmed`
 * failed (4)      - `failed` for some reason or `expired`
