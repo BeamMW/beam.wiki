@@ -1,6 +1,8 @@
 
 # Exchange/Pool integration guide 
 
+## IMPORTANT: The recommended number of confirmations for Beam transfers is 90 blocks. 
+
 ## Getting binaries
 First of all, define the network you'd like to "play" with:
 - `mainnet` - it's the latest released production version, working with real money and you can get binaries from the [official website](https://www.beam.mw/downloads), see [Github Releases](https://github.com/BeamMW/beam/releases) or build yourself from the sources of ([mainnet branch](https://github.com/BeamMW/beam/tree/mainnet)).
