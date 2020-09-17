@@ -1,7 +1,7 @@
 
 # Exchange/Pool integration guide 
 
-## IMPORTANT: The recommended number of confirmations for Beam transfers is 90 blocks. 
+## IMPORTANT: The recommended number of confirmations for Beam transfers is 80 blocks. 
 
 ## Getting binaries
 First of all, define the network you'd like to "play" with:
