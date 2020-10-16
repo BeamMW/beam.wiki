@@ -842,13 +842,19 @@ Get list of all unlocked UTXOs.
     "params" :
     {
         "count": 10,
-        "skip": 0
+        "skip": 0,
+        "sort": {
+            "field": "amount",
+            "direction": "asc"
+        }
     }
 }
 ```
 
 * `count` number of UTXO to get, by default all the UTXOs are returned.
 * `skip` number of UTXO to skip, default is `0`.
+* `sort.field` name of field to sort. Available values are "id|asset_id|amount|type|maturity|createTxId|spentTxId|status|status_string"
+* `sort.direction` sorting directions "asc" or "desc"
 
 `<--`
 ```json
