@@ -15,9 +15,11 @@ For effective investigation please attach the following items for every issue:
 * Command line parameters of the executed binary
 
 
-# User Guides 
+# Documentation
 
-https://documentation.beam.mw
+[User Guides](https://documentation.beam.mw)
+
+[Exchange integration Guide](https://github.com/BeamMW/beam/wiki/Exchange-Pool-integration-guide)
 
 # Specifications
 
