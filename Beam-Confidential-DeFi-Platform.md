@@ -40,7 +40,9 @@ Beam Shader code and a set constructor parameters provide a **unique identificat
 
 A destructor is only run once when the Beam Shader is deactivated and is reponsible for cleaning all used resources. Beam Shader can only be deactivated if it does not hold any funds so that it would not be possible to destroy value during Shader deactivation.
 
-## Properties of Beam Shaders
+## Properties of Chain Side Beam Shaders
+
+The following section describes the key properties of Beam Chain Side Shaders - i.e Shaders that are deployed on the blockchain are used for the implementation of Smart Contract logic.
 
 ### Shaders ensure bounded execution time
 
@@ -60,17 +62,34 @@ During their operation Shaders can delegage operations to other Shaders. All ope
 
 ### Controlling Assets 
 
-Shaders have an ability to perform emission ad burning of Confidential Assets that are controlled by the Shader. In this case assets can not be manpulated manually, all emission and burn operations are completely controlled by a transparent Shader logic. 
+Shaders have an ability to perform emission ad burning of Confidential Assets that are controlled by the Shader. In this case assets can not be manipulated manually, all emission and burn operations are completely controlled by a transparent Shader logic. 
 
 ### Locking and Unlocking Funds
 
-In the course of operation, Shader can either lock funds provided as transaction inputs, which are consumed in the process, or unlock funds and return them as transaction outputs that are creatd and added to the blockchain.
+In the course of operation, Shader can either lock funds provided as transaction inputs, which are consumed in the process, or unlock funds and return them as transaction outputs that are created and added to the blockchain.
 
-## Chain side and Wallet Side Shaders
 
-So far we have described what we call Chain side Shaders - programs that are executed within the node and activated by transactions.
+### Overdraft protection
 
-Since Beam blockchain is completely confidential, a wallet (i.e ability to sign transactions with secret keys) is always requried to perform any state changing operation.
+BVM will validate that amount of locked and unlocked funds are equal so that it is not possible to create coins out of thin air, except for legal emission of the Confidential Asset which is always clearly visible on the blockchain.
+
+## Wallet Side Shaders
+
+So far we have described what we call Chain side Shaders - programs that are executed within the node and activated by transactions. In this section we will describe the Wallet side architecture that supports interaction and invocation of the Shaders by creating transactions as well as retrieval and presentation of the Shader data in Beam Wallets.
+
+### Wallet Web Application Platform
+
+Starting from 5.3 version, Beam Desktop (and in the future Mobile) Wallets will support built in Web Application Platform that will enable both Beam Team and third party developers to build web applications 
+
+### The role of Wallet Side Shaders
+
+Since Beam blockchain is completely confidential, a wallet (i.e ability to sign transactions with secret keys) is always requried to perform any state changing operation. In order to simplify and organize interactions between the wallet and the chain side shader, Beam Confidential DeFi architecture supports implementation of Wallet Side Shaders. These Shaders encapsulate client logic and the API required to interact with each specific contract and they can be implemented either by the creators of the contract or by third parties. 
+
+As such Wallet Side Shaders provide maximum flexibility for separation of client and chain side logic. For example, they allow creating complicated Wallet Applications by creating a single UI for a group of different Chain side Shaders, including creating complex flows that perform operations across multiple different applications.
+
+
+
+
 
 References:
 
