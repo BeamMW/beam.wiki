@@ -535,7 +535,7 @@ Cancels running transaction
 Returns `true` if successfully canceled or [error code](#Errors) with the reason.
 
 ## tx_delete
-Cancels running transaction
+Removes transaction from the local history. Cannot remove running transaction
 
 `-->`
 ```json
