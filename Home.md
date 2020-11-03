@@ -14,6 +14,9 @@ For effective investigation please attach the following items for every issue:
 * Configuration file
 * Command line parameters of the executed binary
 
+# BeamX
+
+[Overview](https://github.com/BeamMW/beam/wiki/Beam-Confidential-DeFi-Platform)
 
 # Documentation
 
