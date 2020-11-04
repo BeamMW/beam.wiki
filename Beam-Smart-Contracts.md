@@ -30,8 +30,7 @@ The contract is created from 2 parameters:
 * Shader (the bytecode)
 * Constructor argument
 
-A valid shader must have a _Constructor_ public method, which is invoked only once, during contract creation. If the constructor is executed successfully, the new contract is created in the Node's state.
-The new contract has a unique ID which is calculated according to:
+A valid shader must have a _Constructor_ public method, which is invoked only once, during contract creation. If the constructor is executed successfully, the new contract is created. It is assigned a unique ID which is calculated according to:
 
 `ID := DeriveID[ Hash(Shader) | Constructor-Argument ].`
 
@@ -46,13 +45,72 @@ Must provide the following:
 
 For the invocation the Node locates the requested contract shader, and invokes its appropriate public method with the given argument.
 
+### Destruction (optional)
+Must provide the following:
+* Destructor argument.
+		
+The contract destruction is considered successful iff:
+* The shader _Destructor_ method is executed successfully
+* The contract deleted all its custom variables it stored.
+* The BVM that tracks the external contract state ensures that
+  * no locked funds left in the contract
+  * no assets left created by this contract
+  * there are no external references (i.e. other contracts that explicitly depend on it)
+
+The ability of destruction is optional.
+
 # How and when contacts are invoked
 
 Contracts are **passive**, means they can only be invoked directly. There's no background processing, auto-activation on specific events, timers, or etc. This is a deliberate design decision.
 
-To work with contracts we added 2 additional kernel types: ContractCreate and ContractInvoke.
-* ContractCreate contains the shader of the being-created contract, and its constructor arguments
-* ContractInvoke has the target Contract ID, its public method number, and the appropriate arguments
+To work with contracts we added 2 additional kernel types: _ContractCreate_ and _ContractInvoke_.
+* _ContractCreate_ contains the shader of the being-created contract, and its constructor arguments
+* _ContractInvoke_ has the target Contract ID, its public method number, and the appropriate arguments
   * Note: contract destruction is also invoked by ContractInvoke, with the appropriate method number
-		
-Since we preserve the MW principle (means there're no transactions per se), those kernels can come in a transaction in any combination, be mixed with other special kernels (CA and Lelantus-MW), and be complemented by arbitrary inputs and outputs, built by arbitrary number of users.
+
+Contracts can only be invoked during interpretation of those kernels. Which, in turn, occurs in the context of a specific block or transaction interpretation.
+
+We preserve the MW principle (means there're no transactions per se), means those kernels can come in a transaction in any combination, be mixed with other special kernels (CA and Lelantus-MW), and be complemented by arbitrary inputs and outputs, built by arbitrary number of users.
+
+## Kernel validation
+
+In MW each transaction element (input, output, and kernel) comes with a _commitment_ and validated appropriately. Originally in MW kernels's commitment may contain blinding factor only, not the value, and it's signed by the Schnorr's signature to prove this (as well as protect other kernel parameters from tampering).
+
+Starting from HF2 we extended this concept, and introduced special kernel types (Lelantus-MW and asset control), which come with a commitment that may contain a value (which contributes to the transaction balance), and signed by appropriate means specific to the kernel type.
+
+So we stick to the same principle with the contract invocation kernels. Their commitment, in addition to arbitrary blinding factor, should reflect the amounts that the contract invocation is supposed to lock/unlock.
+Their signature, in turn, is supposed to prove the following:
+1. After accounting for the funds locked/unlocked by the contract, the _Commtiment_ indeed consists of the blinding factor only
+1. Argument of knowledge of the corresponding secret keys to all the additional public keys that the contract requested during its execution.
+
+Technically the kernel validation goes as following:
+* Kernel shader's method is executed
+* During the execution the shader may:
+  * Lock or unlock funds
+  * Specify specific public keys `Pk[i]` that must be signed
+* After the shader execution
+  * Adjust the specified kernel commitment `C` w.r.t. funds locked/unlocked
+     * For each locked/unlocked asset type add/subtract `H[i] * value`, whereas `H[i]` is the generator for the specified CA type.
+  * For the resulting commitment `C'` the prover must prove knowledge of the appropriate blinding factor.
+  * Verify the provided _Multi-Signature_ of the argument of knowledge of the preimages of `C'` and `Pk[i]`.
+
+Hence to build a valid transaction with the contract invocation, the user must predict how much funds the contract invocation will contribute to the transaction, as well as which keys public keys it will demand for validation.
+
+
+## Multi-signature
+
+We use a variation of the Schnorr's signature to provide argument of knowledge of multiple secret keys. Unlike standard Schnorr's multisignature, which only proves the knowledge of the sum of the secret keys, our variant proves the knowledge of each individual secret key. This is important to mitigate the possible rogue key attack (a.k.a. key cancellation attack).
+
+Consequently the verifier needs all the appropriate public keys in advance.
+
+To acompish this, we generalize the Schnorr's protocol in the following way for `M` keys:
+* Prover -> Verifier
+  * Context to where the signature applies (kernel parameters, etc.)
+  * Set of `M` public keys `Pk[i]`
+  * Public nonce `N`
+* Verifier -> Prover
+  * Set of `M` challenges `e[i]`
+* Prover -> Verifier
+  * Signature preimage `k`
+* Verifier
+  * Accept iff: `N + Sum(Pk[i] * e[i]) == G*k`
