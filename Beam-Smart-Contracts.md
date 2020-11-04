@@ -94,7 +94,7 @@ Technically the kernel validation goes as following:
   * For the resulting commitment `C'` the prover must prove knowledge of the appropriate blinding factor.
   * Verify the provided _Multi-Signature_ of the argument of knowledge of the preimages of `C'` and `Pk[i]`.
 
-Hence to build a valid transaction with the contract invocation, the user must predict how much funds the contract invocation will contribute to the transaction, as well as which keys public keys it will demand for validation.
+Hence to build a valid transaction with the contract invocation, the user must predict how much funds the contract invocation will contribute to the transaction, as well as which public keys it will demand for validation.
 
 
 ## Multi-signature
