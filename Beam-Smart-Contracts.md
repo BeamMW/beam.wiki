@@ -1,4 +1,6 @@
-# Motivation
+# Overview of the Beam contracts ecosystem
+
+## Motivation
 
 Beam was initially based on MW protocol. Starting from HF2 we extended it with CA (confidential assets) and Lelantus-MW to address the linkability problem. With all those extensions Beam still operates according to the well-defined <u>fixed</u> logic.
 
@@ -6,7 +8,7 @@ There're so-called _scriptless scripts_, which means that in particular cases it
 
 To overcome those restrictions we decided to allow for programmable (custom) logic executed on-chain.
 
-# Terminology
+## Terminology
 ### Shader
 The term shader comes from a 3D graphics. It means a custom program, as opposed to the pre-defined fixed function.
 
@@ -23,7 +25,18 @@ The contract may do the following:
 * Invoke public methods of other contracts
 * Demand signatures for arbitrary public keys (more about this later)
 
-# Contract life cycle
+## Components of the system
+
+To create a new contract the developers should implement the appropriate shader. Currently Beam supports wasm (WebAssembly). So _theoretically_ shader can be written in any programming language that can be compiled into wasm.
+We recommend using LLVM to compile into wasm. Currently our examples are built using LLVM (written in C++ and compiled using clang).
+
+In addition to the shader that implements the contract logic, the wallet should be able to realize it, provide the user with appropriate UX (such as a dashbaord), and be able to build appropriate transactions that operate the contract.
+
+We decided to implement this via shaders too. So that there are 2 kinds of shaders: node-side shaders that operate the contract, and wallet-side shaders, that provide the appropriate functionality in the user wallet.
+
+# Node-side
+
+## Contract life cycle
 
 ### Creation
 The contract is created from 2 parameters:
@@ -59,7 +72,7 @@ The contract destruction is considered successful iff:
 
 The ability of destruction is optional.
 
-# How and when contacts are invoked
+## How and when contacts are invoked
 
 Contracts are **passive**, means they can only be invoked directly. There's no background processing, auto-activation on specific events, timers, or etc. This is a deliberate design decision.
 
@@ -97,7 +110,7 @@ Technically the kernel validation goes as following:
 Hence to build a valid transaction with the contract invocation, the user must predict how much funds the contract invocation will contribute to the transaction, as well as which public keys it will demand for validation.
 
 
-## Multi-signature
+### Multi-signature
 
 We use a variation of the Schnorr's signature to provide argument of knowledge of multiple secret keys. Unlike standard Schnorr's multisignature, which only proves the knowledge of the sum of the secret keys, our variant proves the knowledge of each individual secret key. This is important to mitigate the possible rogue key attack (a.k.a. key cancellation attack).
 
@@ -114,3 +127,5 @@ To acompish this, we generalize the Schnorr's protocol in the following way for 
   * Signature preimage `k`
 * Verifier
   * Accept iff: `N + Sum(Pk[i] * e[i]) == G*k`
+
+# Wallet-side shaders
