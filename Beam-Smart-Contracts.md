@@ -32,7 +32,7 @@ We recommend using LLVM to compile into wasm. Currently our examples are built u
 
 In addition to the shader that implements the contract logic, the wallet should be able to realize it, provide the user with appropriate UX (such as a dashbaord), and be able to build appropriate transactions that operate the contract.
 
-We decided to implement this via shaders too. So that there are 2 kinds of shaders: node-side shaders that operate the contract, and wallet-side shaders, that provide the appropriate functionality in the user wallet.
+We decided to implement this via shaders too. So that there are 2 kinds of shaders: node-side shaders that operate the contract, and wallet-side shaders, that provide the appropriate functionality in the user wallet. By such anyone can create new contracts and integrate them into the wallet, without the need to modify the original wallet code.
 
 # Node-side
 
@@ -127,5 +127,28 @@ To acompish this, we generalize the Schnorr's protocol in the following way for 
   * Signature preimage `k`
 * Verifier
   * Accept iff: `N + Sum(Pk[i] * e[i]) == G*k`
+
+## Constraints and limitations
+
+As we mentioned, shaders are executed by the BVM in a sandbox (isolated environment) to ensure that bugs or malicious behavior won't affect blockchain integrity.
+
+### Maximum complexity
+The length of the execution (number of cycles) is limited, as well as specific support functions of the BVM have their limitations (such as max number of signatures to check, max length of the variable to store, and etc.). This is to keep execution time within sane bounds, and prevent the blockchain bloat.
+
+For most real-world cases those limitations are adequate.
+If, however, for some reason the shader method is complex, and those limitations can't be met, then we recommend splitting it into several smaller ones, while the intermediate calculation result is saved in some custom variables.
+
+### Repeatability
+In addition it's **critically** important to ensure that the shader executes in an exactly the same way on all the nodes, and produces exactly the same side effects (if not - attacker can easily cause chain split). Because of this:
+* All the memory that the shader can access is initialized the same way on all the nodes.
+   * Developers however should **not** assume that it's necessarily zero-initialized.
+* By design, there are **no** BVM functions for the shader that can yield different results. Such as generating randoms, getting current time, and so on.
+* <u>Native floating-point operations are currently not supported.</u>
+   * This is because there may be subtle differences in FPU (floating-point unit) behavior on different machines (like the positive/negative sign of zero). In the future we may support it, once all the potential problems are solved.
+   * Instead we recommend using multi-precision integer arithmetics.
+
+### Other considerations
+
+With all the precautions from our side, there is literally no guarantee that
 
 # Wallet-side shaders
