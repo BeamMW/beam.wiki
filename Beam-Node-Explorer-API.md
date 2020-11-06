@@ -34,7 +34,10 @@ _Response_:
   "hash": "7353b5e4ad29a2ffa5f7952749d1eb04acedd82215b1f4f01d75107165f4622b",
   "height": 20531,
   "low_horizon": 19090,
-  "timestamp": 1550158283
+  "timestamp": 1550158283,
+  "shielded_outputs_per_24h": 14,
+  "shielded_outputs_total": 16919,
+  "shielded_possible_ready_in_hours": 120
 }
 ```
 ***
@@ -76,6 +79,8 @@ _Response_:
   ],
   "prev": "4b9e35b467b416e0d307dd94bd2fdce6e720b6b3a029dca822ccab3ac57c6d22",
   "subsidy": 8000000000,
+  "rate_btc": "0.00001551",
+  "rate_usd": "0.231282",
   "timestamp": 1550157362
 }
 ```
@@ -115,6 +120,8 @@ _Response_:
     ],
     "prev": "09cf95acda1e9c3e8b1a45873fd9ef1d744d6645d16bd6b8c5e9ae8dfe2d0b1a",
     "subsidy": 8000000000,
+    "rate_btc": "0.00001551",
+    "rate_usd": "0.231282",
     "timestamp": 1550150788
   },
   {
@@ -143,6 +150,8 @@ _Response_:
     ],
     "prev": "9a8053f05ed7b6575770e002100025fa58452e307cf73d3594cbcd861fa5035a",
     "subsidy": 8000000000,
+    "rate_btc": "0.00001551",
+    "rate_usd": "0.231282",
     "timestamp": 1550150719
   },
   {
@@ -171,6 +180,8 @@ _Response_:
     ],
     "prev": "34ce853ef5d9b6878bb694b5eec0620217d2b5f68f36cfdfc9c3bd4f1ae67107",
     "subsidy": 8000000000,
+    "rate_btc": "0.00001551",
+    "rate_usd": "0.231282",
     "timestamp": 1550150667
   }
 ]
