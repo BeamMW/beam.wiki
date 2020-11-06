@@ -187,3 +187,58 @@ _Response_:
 ]
 ```
 ***
+### swap totals
+
+`GET http://x.x.x.x:port/swap_totals`
+
+_Description_: Return total amounts for all swap offers.
+
+_Response_:  
+```json
+{
+  "beams_offered": "15",
+  "bicoin_cash_offered": "3",
+  "bitcoin_offered": "0",
+  "bitcoin_sv_offered": "0",
+  "dash_offered": "0",
+  "dogecoin_offered": "0",
+  "litecoin_offered": "10",
+  "qtum_offered": "0",
+  "total_swaps_count": 2
+}
+```
+***
+### swap offers
+
+`GET http://x.x.x.x:port/swap_offers`
+
+_Description_: Return swap offers from offer board.
+
+_Response_:  
+```json
+[
+  {
+    "beam_amount": "3",
+    "height_expired": 253126,
+    "min_height": 252406,
+    "status": 0,
+    "status_string": "pending",
+    "swap_amount": "3",
+    "swap_currency": "BCH",
+    "time_created": "2020.11.06 18:31:54",
+    "txId": "1b726d0adffe45c993b801c8bb46184e"
+  },
+  {
+    "beam_amount": "12",
+    "height_expired": 253126,
+    "min_height": 252406,
+    "status": 0,
+    "status_string": "pending",
+    "swap_amount": "10",
+    "swap_currency": "LTC",
+    "time_created": "2020.11.06 18:31:39",
+    "txId": "1b837edae2904b658f95a7b5e84c7731"
+  }
+]
+```
+***
