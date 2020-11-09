@@ -199,7 +199,6 @@ _Response_:
   "beams_offered": "15",
   "bicoin_cash_offered": "3",
   "bitcoin_offered": "0",
-  "bitcoin_sv_offered": "0",
   "dash_offered": "0",
   "dogecoin_offered": "0",
   "litecoin_offered": "10",
