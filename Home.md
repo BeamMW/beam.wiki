@@ -17,9 +17,13 @@ For effective investigation please attach the following items for every issue:
 # BeamX (In progress...)
 
 [Overview](https://github.com/BeamMW/beam/wiki/Beam-Confidential-DeFi-Platform)
+
 [Introducing Beam Shaders](https://github.com/BeamMW/beam/wiki/Beam-Smart-Contracts)
+
 [Building Shaders](https://github.com/BeamMW/beam/wiki/Building-Beam-Shaders)
+
 [Running Shaders using CLI wallet](https://github.com/BeamMW/beam/wiki/Running-Beam-Shaders-using-CLI-Wallet)
+
 
 # Documentation
 
