@@ -30,7 +30,7 @@ The contract may do the following:
 To create a new contract the developers should implement the appropriate shader. Currently Beam supports wasm (WebAssembly). So _theoretically_ shader can be written in any programming language that can be compiled into wasm.
 We recommend using LLVM to compile into wasm. Currently our examples are built using LLVM (written in C++ and compiled using clang).
 
-In addition to the shader that implements the contract logic, the wallet should be able to realize it, provide the user with appropriate UX (such as a dashbaord), and be able to build appropriate transactions that operate the contract.
+In addition to the shader that implements the contract logic, the wallet should be able to realize it, provide the user with appropriate UX (such as a dashboard), and be able to build appropriate transactions that operate the contract.
 
 We decided to implement this via shaders too. So that there are 2 kinds of shaders: node-side shaders that operate the contract, and wallet-side shaders, that provide the appropriate functionality in the user wallet. By such anyone can create new contracts and integrate them into the wallet, without the need to modify the original wallet code.
 
