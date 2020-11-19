@@ -89,6 +89,6 @@ We suggest to create a folder called 'shaders' under the 'beamx' folder and put 
 
 Now let's see how we can run some apps!
 
-1. Get some coins from [Faucet contract]()
+1. Get some coins from [Faucet contract](https://github.com/BeamMW/beam/wiki/Using-BeamX-Faucet-contract-with-CLI-Wallet)
 2. Put some coins in a [Vault contract]()
 3. Play Roulette with [Roulette contract]()
