@@ -8,7 +8,7 @@ In this section we will use BeamX Faucet contract to get some coins on the BeamX
 
 2. Run the following command (assmuing app.wasm is located in shaders/faucet/app.wasm)
 
-`beam-wallet-beamx.exe shader --shader_manager_file shaders/faucet/app.wasm -n 127.0.0.1:8501 --shader_args="role=manager,action=view"`
+`beam-wallet-beamx.exe shader --shader_app_file shaders/faucet/app.wasm -n 127.0.0.1:8501 --shader_args="role=manager,action=view"`
 
 NOTE: We assume that your wallet is initialized and your node is running on local machine at port 8501 and that faucet app.wasm is located in the shaders/faucet folder. If your parameters are different please adjust them accordingly. Follow the [Getting Started Guide](https://github.com/BeamMW/beam/wiki/BeamX-Getting-Started) for more detailed instructions.
 
@@ -16,7 +16,7 @@ The result of this command will be the list of *contract ids* of shaders of type
 
 3. Now let's try to withdraw 3 beam coins from a specific faucet by running the following command
 
-`beam-wallet-beamx.exe shader --shader_manager_file shaders\faucet\app.wasm --shader_args="role=my_account,action=withdraw,cid=c327a42e9037d060b8158d635990a53ea4cde2e217ed70eb5faf93cac22e4771,amount=300000000" -n 127.0.0.1:8501`
+`beam-wallet-beamx.exe shader --shader_app_file shaders\faucet\app.wasm --shader_args="role=my_account,action=withdraw,cid=c327a42e9037d060b8158d635990a53ea4cde2e217ed70eb5faf93cac22e4771,amount=300000000" -n 127.0.0.1:8501`
 
 You can replace the cid parameter with a different contract id that you have received as a result of step 2.
 
@@ -30,7 +30,7 @@ This operation can result in several different outcomes:
 
 For that we will run the following command:
 
-`beam-wallet-beamx.exe shader --shader_manager_file shaders\faucet\app.wasm --shader_args="role=manager,action=view_params,cid=c327a42e9037d060b8158d635990a53ea4cde2e217ed70eb5faf93cac22e4771" -n 127.0.0.1:8501`
+`beam-wallet-beamx.exe shader --shader_app_file shaders\faucet\app.wasm --shader_args="role=manager,action=view_params,cid=c327a42e9037d060b8158d635990a53ea4cde2e217ed70eb5faf93cac22e4771" -n 127.0.0.1:8501`
 
 As a result you will get something like this:
 
@@ -47,13 +47,13 @@ No problem, however there are few things that you need to know:
 
 Now that these two things are out of the way, let's run the following command:
 
-`beam-wallet-beamx.exe shader --shader_manager_file shaders/faucet/app.wasm -n 127.0.0.1:8501 --shader_args="role=manager,action=create,backlogPeriod=13, withdrawLimit=520000000" --shader_contract_file shaders/faucet/contract.wasm`
+`beam-wallet-beamx.exe shader --shader_app_file shaders/faucet/app.wasm -n 127.0.0.1:8501 --shader_args="role=manager,action=create,backlogPeriod=13, withdrawLimit=520000000" --shader_contract_file shaders/faucet/contract.wasm`
 
 Assuming no one before you deployed a faucet that allowed to get up to 5.2 Beams every 13 blocks, you deployment will be successful and you will get a new contract id in returned value.
 
 No all that is left to do is to deposit some funds into your faucet and let people of the world know it exists (just give them the id)
 
-`beam-wallet-beamx.exe shader --shader_manager_file shaders\faucet\app.wasm --shader_args="role=my_account,action=deposit,cid=c327a42e9037d060b8158d635990a53ea4cde2e217ed70eb5faf93cac22e4771,amount=10000000000" -n 127.0.0.1:8501`
+`beam-wallet-beamx.exe shader --shader_app_file shaders\faucet\app.wasm --shader_args="role=my_account,action=deposit,cid=c327a42e9037d060b8158d635990a53ea4cde2e217ed70eb5faf93cac22e4771,amount=10000000000" -n 127.0.0.1:8501`
 
 This command will deposit 100 Beams from your wallet, assuming you got them
 
@@ -61,6 +61,6 @@ This command will deposit 100 Beams from your wallet, assuming you got them
 
 Good question. Just run the following command:
 
-`beam-wallet-beamx.exe shader --shader_manager_file shaders\faucet\app.wasm -n 127.0.0.1:8501`
+`beam-wallet-beamx.exe shader --shader_app_file shaders\faucet\app.wasm -n 127.0.0.1:8501`
 
 Basically, if you don't provide any shader parameters you will get a JSON describing all parameters and their values.
