@@ -62,7 +62,7 @@ Running this command will print out your owner key. You will need it in a second
 
 Run:
 
-beam-node-beamx --port=8501 --owner_key=<put here the owner key from the previous step without the brackets> --peer=us-node01.beamx.beam.mw:8100,us-node02.beamx.beam.mw:8100,us-node03.beamx.beam.mw:8100
+`beam-node-beamx --port=8501 --owner_key=<put here the owner key from the previous step without the brackets> --peer=us-node01.beamx.beam.mw:8100,us-node02.beamx.beam.mw:8100,us-node03.beamx.beam.mw:8100`
 
 Wait for the node to synchronize to the current blockchain height which you can see here: http://beamx.explorer.beam.mw/
 
