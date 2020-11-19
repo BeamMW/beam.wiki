@@ -16,6 +16,8 @@ For effective investigation please attach the following items for every issue:
 
 # BeamX (In progress...)
 
+[Getting Started](https://github.com/BeamMW/beam/wiki/BeamX-Getting-Started)
+
 [Overview](https://github.com/BeamMW/beam/wiki/Beam-Confidential-DeFi-Platform)
 
 [Introducing Beam Shaders](https://github.com/BeamMW/beam/wiki/Beam-Smart-Contracts)
