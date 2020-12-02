@@ -377,6 +377,30 @@ Cancel swap offer (cancels running transaction, return true if successfully canc
 }
 ```
 
+## swap_recommended_fee_rate
+
+`-->`
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 127,
+    "method": "swap_recommended_fee_rate",
+    "params": {
+        "coin": "btc"
+    }
+}
+```
+`<--`
+```json
+{
+    "id": 127,
+    "jsonrpc": "2.0",
+    "result": {
+        "feerate": 35123
+    }
+}
+```
+
 ### Swap offers statuses description
 ```
 Pending (0)     - waiting for someone accept your offer, or waiting when you accept offer
