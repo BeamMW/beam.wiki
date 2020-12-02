@@ -15,6 +15,7 @@ API will include the following methods:
 - [swap_accept_offer](#swap_accept_offer)
 - [swap_cancel_offer](#swap_cancel_offer)
 - [swap_get_balance](#swap_get_balance)
+- [swap_recommended_fee_rate](#swap_recommended_fee_rate)
 
 ## swap_offers_list
 Get all own swap offers with specified `status` and `swapCoin`. if `filter` not specified return all own swap offers.
