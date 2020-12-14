@@ -8,13 +8,22 @@ Place `wallet-api` binary located in the `wallet` folder near your `wallet.db` f
 
 ```
 Wallet API general options:
-  -h [ --help ]                     list of all options
-  -p [ --port ] arg (=10000)        port to start server on
-  -n [ --node_addr ] arg            address of node
-  --wallet_path arg (=wallet.db)    path to wallet file
-  --pass arg                        password for the wallet
-  --use_http arg (=0)               use JSON RPC over HTTP
-  --ip_whitelist arg                IP whitelist
+  -h [ --help ]                         list of all options
+  -p [ --port ] arg (=10000)            port to start server on
+  -n [ --node_addr ] arg                address of node
+  --wallet_path arg (=wallet.db)        path to wallet file
+  --pass arg                            password for the wallet
+  --use_http arg (=0)                   use JSON RPC over HTTP
+  --ip_whitelist arg                    IP whitelist
+  --log_cleanup_days arg (=5)           old logfiles cleanup period(days)
+  --node_poll_period arg (=0)           Node poll period in milliseconds. Set
+                                        to 0 to keep connection. Anyway poll
+                                        period would be no less than the
+                                        expected rate of blocks if it is less
+                                        then it will be rounded up to block
+                                        rate value.
+  --enable_assets                       enable confidential assets transactions
+  --enable_lelentus                     enable Lelantus MW transactions
 
 User authorization options:
   --use_acl arg (=0)                use Access Control List (ACL)
@@ -117,7 +126,7 @@ API has the following methods:
 If you build `wallet-api` with `BEAM_ATOMIC_SWAP_SUPPORT` then you can use additional methods. See [here](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-SWAP-API-(BETA)) for details.
 
 ## create_address
-Creates new receiver address with given comment and expiration.
+Creates new receiver regular address with given comment and expiration.
 
 `-->`
 ```json
@@ -127,14 +136,25 @@ Creates new receiver address with given comment and expiration.
     "method" : "create_address", 
     "params" :
     {
+        "type": "regular",
         "expiration" : "24h",
-        "comment" : "John Smith"
+        "comment" : "John Smith",
+        "new_style_regular" : true
     }
 }
 ```
-
+* `type` the type of address, possible values are
+  * `"regular"`
+  * `"offline"`
+  * `"max_privacy"`
+  * `"public_offline"`
+  the default value is `"regular"`, the details on address types are [here](https://github.com/BeamMW/beam/wiki/Lelantus-CLI)
 * `expiration` can be `expired/never/24h`. Optional, by default address expires in 24 hours.
 * `comment` any string, optional.
+* `new_style_regular` if it's `true` new style base58 address will be returned otherwise hexadecimal string will be returned, this option is ignored for the types different from `regular`
+* `offline_payments` the count of offline payments embedded into `offline` address, the default value is `10`, valid only for `offline` address type
+
+All of these address types could be passed as `address` parameter of [send](#tx_send) method, but you should use `--enable_lelantus` in the command line parameters of the `wallet-api` to be able to send and accept transactions via `offline`, `max_privacy` and `public_offline` addresses.
 
 `<--`
 ```json
