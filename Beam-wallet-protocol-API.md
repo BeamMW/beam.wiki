@@ -23,7 +23,7 @@ Wallet API general options:
                                         then it will be rounded up to block
                                         rate value.
   --enable_assets                       enable confidential assets transactions
-  --enable_lelentus                     enable Lelantus MW transactions
+  --enable_lelantus                     enable Lelantus MW transactions
 
 User authorization options:
   --use_acl arg (=0)                use Access Control List (ACL)
@@ -81,7 +81,7 @@ client.on('close', function() {
 ### Curl POST example
 If you use JSONRPC over HTTP you can perform POST requests using CURL. Specify 'use_http=1' in wallet-api.cfg to enable HTTP mode.
 
-Here is an example to get current *wallet status*.
+Here is an example to get the current *wallet status*.
 
 ```
 curl -d '{"jsonrpc":"2.0","id":1,"method":"wallet_status"}' -H "Content-Type: application/json" -X POST http://x.x.x.x:port/api/wallet
@@ -89,7 +89,7 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"wallet_status"}' -H "Content-Type: ap
 
 ## Assets Support
 
-v5.0 API implements confidential assets support. To ensure backward compatibility by default API does not return asset coins and asset transactions info. Asset operations (send, receive, issue, consume &c.) are disabled  as well. 
+v5.0 API implements confidential assets support. To ensure backward compatibility by default API does not return asset coins and asset transactions info. Asset operations (send, receive, issue, consume &c.) are disabled as well. 
 
 To enable assets you should start your API server with the `--enable_assets` CLI param.
 
