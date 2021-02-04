@@ -1,6 +1,6 @@
 # Beam wallet protocol API (BETA)
 
-Wallet API has the same structure as Node Stratum API protocol (JSON RPC 2.0 over TCP connection) and should have an online connection to the node. However it can work over HTTP if using `--api_use_http=1` option, send POST requests to `http://x.x.x.x:port/api/wallet` in this case.
+Wallet API has the same structure as Node Stratum API protocol (JSON RPC 2.0 over TCP connection) and should have an online connection to the node. However it can work over HTTP if using `--use_http=1` option, send POST requests to `http://x.x.x.x:port/api/wallet` in this case.
 
 ## How to use
 
@@ -1132,14 +1132,31 @@ OR
     "method": "invoke_contract", 
     "params":
     {
-        "contract_file": ".....",
+        "contract_file": "./faucetManager.wasm",
         "args": ""
     }
 }
 ```
 
+`<--`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 4,
+    "result": 
+    {
+        "is_valid": true,
+        "asset_id": 0,
+        "sender":   "9f28991ef543253c8b6a2caf15cf99e23fb9c2b4ca30dc463c8ceb354d7979e",
+        "receiver": "ef7d4255dd5e885200648abe5826d8e0ba0157d3e8cf9c42dcc8258b036986e5",
+        "amount":   2300000000,
+        "kernel":   "ee82afc25ee29c9c57bcb1018b725a3a94c0ceb1fa7984ea13de4982553e0d78"
+    }
+}
+```
+
 * `contract` contract code as raw bytes array, optional.
-* `contract_file` file name to read contract code from, optional.
+* `contract_file` file name to read contract code from, optional. Absolute or relative to the executable CWD.
 * `args` contract arguments, optional.
 
 `contract` parameter always takes precedence over the `contract_file`. 
@@ -1149,7 +1166,7 @@ OR
 If there was an invoke_shader before these two can be omitted. In this case contract body code from previous call would be used. In case of wallet_api code caching works on per-connection level. In case of applications caching works on per-application level.
 
 
-## Errors
+## API Errors Handling
 
 Errors are returned as:
 ```
