@@ -1104,6 +1104,49 @@ Verifies `payment_proof`.
 
 ## export_payment_proof
 
+Available from v6.0, can be used after Fork3. 
+
+Invokes application shader. Only application/wallet side shaders are accepted. Use CLI to call a contract shader. 
+
+`-->`
+```json
+{
+    "jsonrpc": "2.0", 
+    "id": 2,
+    "method": "invoke_contract", 
+    "params":
+    {
+        "contract": ".....",
+        "args": ""
+    }
+}
+```
+OR
+`-->`
+```json
+{
+    "jsonrpc": "2.0", 
+    "id": 2,
+    "method": "invoke_contract", 
+    "params":
+    {
+        "contract_file": ".....",
+        "args": ""
+    }
+}
+```
+
+* `contract` contract code as raw bytes array, optional.
+* `contract_file` file name to read contract code from, optional.
+* `args` contract arguments, optional.
+
+`contract` parameter always takes precedence over the `contract_file`. 
+
+### Code caching
+
+If there was an invoke_shader before these two can be omitted. In this case contract body code from previous call would be used. In case of wallet_api code caching works on per-connection level. In case of applications caching works on per-application level.
+
+
 ## Errors
 
 Errors are returned as:
