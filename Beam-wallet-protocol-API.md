@@ -1121,7 +1121,9 @@ Invokes application shader. Only application/wallet side shaders are accepted. U
     }
 }
 ```
+
 OR
+
 `-->`
 ```json
 {
