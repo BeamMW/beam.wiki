@@ -1161,6 +1161,35 @@ OR
 
 `contract` parameter always takes precedence over the `contract_file`. 
 
+### Shader Errors
+
+
+Please notice that API returns errors only if there is an API error (no shader code, parse error &c.). If there was an error inside the shader itself API call would be successful and shader output should be checked. For example:
+
+`-->`
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1236,
+    "method": "invoke_contract",
+    "params": {
+        "contract_file": "/home/op/projects/red-envelope/html/faucetManager.wasm",
+        "args": "role=manager"
+    }
+}
+```
+
+`<--`
+```json
+{
+  "id": 1236,
+  "jsonrpc": "2.0",
+  "result": {
+    "output": "{\"error\": \"Action not specified\"}"
+  }
+}
+```
+
 ### Code caching
 
 If there was an invoke_shader before these two can be omitted. In this case contract body code from previous call would be used. In case of wallet_api code caching works on per-connection level. In case of applications caching works on per-application level.
