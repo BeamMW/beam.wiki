@@ -1161,6 +1161,10 @@ OR
 
 `contract` parameter always takes precedence over the `contract_file`. 
 
+### Async Notice
+
+invoke_contract method is asynchronous in nature and can take up to several blocks to execute (depends on shader). Please setup your API connection correspondingly (keep alive HTTP or use websockets).
+
 ### Shader Errors
 
 
@@ -1173,7 +1177,7 @@ Please notice that API returns errors only if there is an API error (no shader c
     "id": 1236,
     "method": "invoke_contract",
     "params": {
-        "contract_file": "/home/op/projects/red-envelope/html/faucetManager.wasm",
+        "contract_file": "/home/op/projects/plugin-faucet/html/faucetManager.wasm",
         "args": "role=manager"
     }
 }
