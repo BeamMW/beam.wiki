@@ -1117,7 +1117,7 @@ Invokes application shader. Only application/wallet side shaders are accepted. U
     "params":
     {
         "contract": ".....",
-        "args": ""
+        "args": "role=manager,action=view"
     }
 }
 ```
@@ -1133,7 +1133,7 @@ OR
     "params":
     {
         "contract_file": "./faucetManager.wasm",
-        "args": ""
+        "args": "role=manager,action=view"
     }
 }
 ```
@@ -1141,23 +1141,20 @@ OR
 `<--`
 ```json
 {
-    "jsonrpc":"2.0", 
-    "id": 4,
-    "result": 
-    {
-        "is_valid": true,
-        "asset_id": 0,
-        "sender":   "9f28991ef543253c8b6a2caf15cf99e23fb9c2b4ca30dc463c8ceb354d7979e",
-        "receiver": "ef7d4255dd5e885200648abe5826d8e0ba0157d3e8cf9c42dcc8258b036986e5",
-        "amount":   2300000000,
-        "kernel":   "ee82afc25ee29c9c57bcb1018b725a3a94c0ceb1fa7984ea13de4982553e0d78"
-    }
+  "id": 1236,
+  "jsonrpc": "2.0",
+  "result": {
+    "output": "{\"contracts\": [{\"cid\": \"2b105519ee7e170d92abffbc1eb5426d4e20910af2f54bcee43eb84c74dcfa4b\",\"Height\": 27004},{\"cid\": 
+               \"55df189ac5c1f9b982fa34fb8050f005c331203023816ddbb2d641a96a3fcb2a\",\"Height\": 27001},{\"cid\": 
+               \"6add645863c29d9dc43ab9987af870cb91fd0dfb4e26ae09ca97ac8ff5372f6e\",\"Height\": 532}]}"
+  }
 }
 ```
 
 * `contract` contract code as raw bytes array, optional.
 * `contract_file` file name to read contract code from, optional. Absolute or relative to the executable CWD.
-* `args` contract arguments, optional.
+* `args` contract arguments, optional. Depends on the called shader. Consult shader-specific docs for details.
+* `output` contract output. Depends on the called shader.
 
 `contract` parameter always takes precedence over the `contract_file`. 
 
@@ -1177,7 +1174,7 @@ Please notice that API returns errors only if there is an API error (no shader c
     "id": 1236,
     "method": "invoke_contract",
     "params": {
-        "contract_file": "/home/op/projects/plugin-faucet/html/faucetManager.wasm",
+        "contract_file": "./faucetManager.wasm",
         "args": "role=manager"
     }
 }
