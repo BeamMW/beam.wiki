@@ -280,6 +280,9 @@ Instructions below are valid for a default Fedora 31-1.9 Headless Server install
     ```
     cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
     ```
-1. Use `cpack` to get .dmg file
+1. Use `cpack` to get .dmg file. Go to Beam project folder and call 
+    ```
+    cpack
+    ```
 1. You'll find binaries in `beam/wallet/cli`, and `beam/explorer` subfolders.
 
