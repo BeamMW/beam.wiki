@@ -24,6 +24,7 @@ Wallet API general options:
                                         rate value.
   --enable_assets                       enable confidential assets transactions
   --enable_lelantus                     enable Lelantus MW transactions
+  --api_version                         specify API version. Available since v6.0. Acceptable values: current, 6.0 &c.
 
 User authorization options:
   --use_acl arg (=0)                use Access Control List (ACL)
