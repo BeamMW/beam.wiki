@@ -123,6 +123,7 @@ API has the following methods:
 - [export_payment_proof](#export_payment_proof)
 - [verify_payment_proof](#verify_payment_proof)
 - [invoke_contract](#invoke_contract)
+- [calc_change](#calc_change)
 
 ## Atomic swaps API
 If you build `wallet-api` with `BEAM_ATOMIC_SWAP_SUPPORT` then you can use additional methods. See [here](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-SWAP-API-(BETA)) for details.
@@ -1158,6 +1159,36 @@ OR
 * `output` contract output. Depends on the called shader.
 
 `contract` parameter always takes precedence over the `contract_file`. 
+
+## calc_change
+Calculates change for given `amount`
+
+`-->`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 4,
+    "method":"calc_change", 
+    "params":
+    {
+        "amount" : 1234
+    }
+}
+```
+
+`<--`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 4,
+    "result":
+    {
+        "change": 12,
+        "change_str": "12"
+    }
+}
+```
+
 
 ### Async Notice
 
