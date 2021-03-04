@@ -1,5 +1,5 @@
 
-# Current version: Eager Electron 5.1.9898
+# Current version: Eager Electron 5.3.10410
 
 Download latest binaries here: https://www.beam.mw/downloads
 
