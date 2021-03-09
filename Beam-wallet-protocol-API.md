@@ -140,7 +140,7 @@ Creates new receiver regular address with given comment and expiration.
     "params" :
     {
         "type": "regular",
-        "expiration" : "24h",
+        "expiration" : "auto",
         "comment" : "John Smith",
         "new_style_regular" : true
     }
@@ -152,7 +152,9 @@ Creates new receiver regular address with given comment and expiration.
   * `"max_privacy"`
   * `"public_offline"`
   the default value is `"regular"`, the details on address types are [here](https://github.com/BeamMW/beam/wiki/Lelantus-CLI)
-* `expiration` can be `expired/never/24h`. Optional, by default address expires in 24 hours.
+* `expiration` 
+  * before v6.0 can be `expired/never/24h`. Optional, by default address expires in 24 hours.
+  * since  v6.0 can be `expired/never/auto`. Optional, by default address expiration is set to `auto` (2 months (61 days), renewed with every transaction received with this address), value of `24h` is retained for compatibility and is interpreted as `auto`.
 * `comment` any string, optional.
 * `new_style_regular` if it's `true` new style base58 address will be returned otherwise hexadecimal string will be returned, this option is ignored for the types different from `regular`
 * `offline_payments` the count of offline payments embedded into `offline` address, the default value is `10`, valid only for `offline` address type
@@ -266,7 +268,7 @@ Delete specific address from the wallet.
 ```
 
 ## edit_address
-Edit specific address. You can change the `comment` and/or `expiration` to `expired/never/24h`.
+Edit specific address. You can change the `comment` and/or `expiration`. Consult [create_address](#create_address) for more details on acceptable values.
 
 `-->`
 ```json
