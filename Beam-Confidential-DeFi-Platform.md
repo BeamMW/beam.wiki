@@ -81,7 +81,7 @@ So far we have described what we call Chain side Shaders - programs that are exe
 
 ### Wallet Web Application Platform
 
-Starting from 5.3 version, Beam Desktop (and in the future Mobile) Wallets will support built in Web Application Platform that will enable both Beam Team and third party developers to build web applications 
+Starting from v6.0, Beam Desktop (and in the future Mobile) Wallets will support built in Web Application Platform that will enable both Beam Team and third party developers to build web applications 
 
 ### The role of Wallet Side Shaders
 
