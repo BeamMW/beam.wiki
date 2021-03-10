@@ -157,17 +157,17 @@ Creates new receiver regular address with given comment and expiration.
 
 * `expiration` 
   * before v6.0 can be `expired/never/24h`. 
-  * since  v6.0 can be `expired/never/24h/auto`. Optional, by default address expiration is set to `24h` (2 months (61 days), renewed with 
+  * since  v6.0 can be `expired/never/24h/auto`.
 
-  optional, by default address expires in 24 hours. `auto` expiration means that address expires in 61 days (roughly 2 months). `auto` addresses are renewed for another 2 months when any transaction is received with this address.
+  Optional, by default address expires in 24 hours. `auto` expiration means that address expires in 61 days (roughly 2 months). `auto` addresses are renewed for another 2 months when any transaction is received with this address.
 
 * `comment` - any string, optional.
 
 * `new_style_regular` - if this flag is `true` new style base58 address will be returned otherwise hexadecimal string will be returned, this option is ignored for the types different `regular`. `type=regular` + `new_style_regular=true` = `type=regular_new`.
 
-* `offline_payments` the count of offline payments embedded into `offline` address, the default value is `10`, valid only for `offline` address type
+* `offline_payments` - number of offline payments embedded into an `offline` address, default value is `10`. Valid only for the `type=offline`.
 
-All of these address types could be passed as `address` parameter of [send](#tx_send) method, but you should use `--enable_lelantus` in the command line parameters of the `wallet-api` to be able to send and accept transactions via `offline`, `max_privacy` and `public_offline` addresses.
+All these address types could be passed as `address` parameter of [send](#tx_send) method and/or used with the cli/UI. `--enable_lelantus` should be used in the command line of the `wallet-api` to enable sending/receiving using`offline`, `max_privacy` and `public_offline` addresses.
 
 `<--`
 ```json
