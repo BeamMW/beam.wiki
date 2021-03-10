@@ -147,16 +147,24 @@ Creates new receiver regular address with given comment and expiration.
 }
 ```
 * `type` the type of address, possible values are
-  * `"regular"`
-  * `"offline"`
-  * `"max_privacy"`
-  * `"public_offline"`
-  the default value is `"regular"`, the details on address types are [here](https://github.com/BeamMW/beam/wiki/Lelantus-CLI)
+  * `regular` - regular old-style address
+  * `offline` 
+  * `max_privacy`
+  * `public_offline`
+  * `regular_new` - regular new-style address (base58)
+
+  Default value is `regular`. Details of address types are described [in this document](https://github.com/BeamMW/beam/wiki/Lelantus-CLI)
+
 * `expiration` 
-  * before v6.0 can be `expired/never/24h`. Optional, by default address expires in 24 hours.
-  * since  v6.0 can be `expired/never/auto`. Optional, by default address expiration is set to `auto` (2 months (61 days), renewed with every transaction received with this address), value of `24h` is retained for compatibility and is interpreted as `auto`.
-* `comment` any string, optional.
-* `new_style_regular` if it's `true` new style base58 address will be returned otherwise hexadecimal string will be returned, this option is ignored for the types different from `regular`
+  * before v6.0 can be `expired/never/24h`. 
+  * since  v6.0 can be `expired/never/24h/auto`. Optional, by default address expiration is set to `24h` (2 months (61 days), renewed with 
+
+  optional, by default address expires in 24 hours. `auto` expiration means that address expires in 61 days (roughly 2 months). `auto` addresses are renewed for another 2 months when any transaction is received with this address.
+
+* `comment` - any string, optional.
+
+* `new_style_regular` - if this flag is `true` new style base58 address will be returned otherwise hexadecimal string will be returned, this option is ignored for the types different `regular`. `type=regular` + `new_style_regular=true` = `type=regular_new`.
+
 * `offline_payments` the count of offline payments embedded into `offline` address, the default value is `10`, valid only for `offline` address type
 
 All of these address types could be passed as `address` parameter of [send](#tx_send) method, but you should use `--enable_lelantus` in the command line parameters of the `wallet-api` to be able to send and accept transactions via `offline`, `max_privacy` and `public_offline` addresses.
