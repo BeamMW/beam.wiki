@@ -1182,7 +1182,10 @@ Calculates change for given `amount`
     "method":"calc_change", 
     "params":
     {
-        "amount" : 1234
+        "amount" : 1234,
+        "asset_id": 2,
+        "fee": 10000,
+        "is_push_transaction": true
     }
 }
 ```
@@ -1194,12 +1197,24 @@ Calculates change for given `amount`
     "id": 4,
     "result":
     {
+        "asset_change": 12,
+        "asset_change_str": "12"
         "change": 12,
-        "change_str": "12"
+        "change_str": "12",
+        "explicit_fee": 1100000,
+        "explicit_fee": "1100000"
     }
 }
 ```
 
+where
+
+* `amount` is a requested amount we are going to send
+* `asset_id` asset id of the requested amount
+* `fee` explicit fee in GROTHs chosen by the user
+* `asset_change` change amount for requested `asset_id`
+* `change` change in for BEAM. `asset_change` and `change` are equal if `asset_id == 0`, i.e. BEAM
+* `explicit_fee` the fee which should be used
 
 ### Async Notice
 
