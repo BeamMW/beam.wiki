@@ -1215,6 +1215,7 @@ where
 * `asset_change` change amount for requested `asset_id`
 * `change` change in for BEAM. `asset_change` and `change` are equal if `asset_id == 0`, i.e. BEAM
 * `explicit_fee` the fee which should be used
+* `is_push_transaction` `true` if we are going to push transaction output into the shielded pool.
 
 ### Async Notice
 
