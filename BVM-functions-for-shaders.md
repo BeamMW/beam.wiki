@@ -181,14 +181,21 @@ void Secp_Point_mul_H(Secp_point& dst, const Secp_scalar& s, AssetID aid);
 
 ## General
 ```C++
-uint32_t LoadVar(const void* pKey, uint32_t nKey, void* pVal, uint32_t nVal);
-    // Load the value of the contract variable denoted by [pKey, nKey] into buffer pointed to by pVal.
-    // If the value is larger than nVal - it's truncated.
-    // Returns the actual value size. Returns 0 if such a variable doesn't exist.
-
-void SaveVar(const void* pKey, uint32_t nKey, const void* pVal, uint32_t nVal);
-    // Save the new value of the variable denoted by [pKey, nKey]
+uint32_t SaveVar(const void* pKey, uint32_t nKey, const void* pVal, uint32_t nVal, uint8_t nType);
+    // Save the new value of the variable denoted by {nType, [pKey, nKey]}
+    // if nVal is zero then the variable is deleted
     // Will Halt() if either variable key or value is invalid (too long).
+    // Returns the previous size of the value of the variable, or 0 if there was no such a variable
+    //
+    // Set nType to KeyTag::Internal for normal variables, or KeyTag::InternalStealth for 'hidden' (those are not stored in MMR).
+    // other variable types are not allowed read-only.
+
+uint32_t LoadVar(const void* pKey, uint32_t nKey, void* pVal, uint32_t nVal, uint8_t bStealth);
+    // Load the value of the contract variable denoted by {nType, [pKey, nKey]} into buffer pointed to by pVal.
+    // If the value is larger than nVal - it's truncated.
+    // Returns the actual (non-truncated) value size. Returns 0 if such a variable doesn't exist.
+    //
+    // nType can be anything. Means - the contract can read the auxiliary variables (such as total locked funds) that BVM uses for it.
 ```
 
 ## Cross-contract
