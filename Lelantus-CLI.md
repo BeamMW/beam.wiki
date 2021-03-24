@@ -18,11 +18,6 @@ To generate this type of address with 10 embedded payments use
 ./beam-wallet get_address --offline=10
 ```
 
-Starting with v6.0 `--offline` switch is renamed to `--offline_count`. The command line for 10 payments would look like
-```
-./beam-wallet get_address --offline_count=10
-```
-
 ### Max privacy address
 This address allows to make only one payment, there is no ability to get more payments, and there is a guaranty that shielded coins received by sending on this address will be extracted in the correct moment to achieve the max privacy effect. 
 To generate a new max privacy address use
