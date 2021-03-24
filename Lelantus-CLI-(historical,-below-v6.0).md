@@ -1,3 +1,7 @@
+## Historical notice
+
+This document is valid for version below v6.0 and is retained only for historical reasons. Refer [Lelantus historical page](https://github.com/BeamMW/beam/wiki/Lelantus-CLI-(v6.0-)).
+
 ## Overview
 Conceptually, Lelantus is a mean which allows to avoid UXTO linkability in transactions graph. To make UTXOs unlinked user should insert regular BEAM UTXO into _shielded pool_, converting these UTXOs into _shielded UTXOs_ and then, after some time extract them back as _unlinked_ UTXOs. _Shielded UTXO_ belonging to the wallet could be detected by the node with owner key (as regular utxo), and the user can use this info to extract these coins back.
 We are trying to hide the details of this process from the user, extracting from the _shielded pool_ is performed automatically when user sends beams, it influences the fee, but the user shouldn't think about unlinking.
@@ -71,5 +75,3 @@ With Lelantus we are able to without need to be online, this is also known as on
     2020.10.30 17:57:22    incoming                                     4   received max privacy    d5f1b5acee474b4cb187321431040306
     2020.10.30 11:15:22    incoming                                     2   received public offline
     ```
-
-
