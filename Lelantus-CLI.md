@@ -71,12 +71,15 @@ With Lelantus we are able to without need to be online, this is also known as on
     ```
     ./beam_wallet info
     ```
+    
     the shielded coins has type `shld`
+
     ```
-    |                                                ID |           BEAM |          GROTH | Maturity           | Status               | Type     |
-                                                   14724               34                0   95849                [Spent]                shld
-                                                   14725                7                0   95873                [Spent]                shld
+    |    ID |           BEAM |          GROTH | Maturity           | Status               | Type     |
+       14724               34                0   95849                [Spent]                shld
+       14725                7                0   95873                [Spent]                shld
     ```
+
 1. Also a new transaction record should appear with status `received max privacy`, `received offline` or `received public offline`, depending od what address type was used 
 
     ```
