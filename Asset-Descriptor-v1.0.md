@@ -37,4 +37,5 @@ Asset meta is a byte buffer associated with the asset and stored on chain.
 * `OPT_PDF_URL=` URL for the description paper
 * `OPT_FAVICON_URL=` URL of the favicon
 * `OPT_LOGO_URL=` URL of the logo in SVG vector format
+* `OPT_COLOR=` color in the hex format (#FF00FF for example) to be used by the UI to display this asset. If not specified default color would be generated. Currently default colors are based on the asset id
 
