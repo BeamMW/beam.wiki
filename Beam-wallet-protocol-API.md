@@ -1181,6 +1181,10 @@ invoke_contract method is asynchronous in nature and can take up to several bloc
 
 Please notice that API returns errors only if there is an API error (no shader code, parse error &c.). If there was an error inside the shader itself API call would be successful and shader output should be checked. For example:
 
+### Code caching
+
+If there was an invoke_shader before these two can be omitted. In this case contract body code from previous call would be used. In case of wallet_api code caching works on per-connection level. In case of applications caching works on per-application level.
+
 `-->`
 ```json
 {
@@ -1250,11 +1254,6 @@ where
 * `change` change in for BEAM. `asset_change` and `change` are equal if `asset_id == 0`, i.e. BEAM
 * `explicit_fee` the fee which should be used
 * `is_push_transaction` `true` if we are going to push transaction output into the shielded pool.
-
-### Code caching
-
-If there was an invoke_shader before these two can be omitted. In this case contract body code from previous call would be used. In case of wallet_api code caching works on per-connection level. In case of applications caching works on per-application level.
-
 
 ## API Errors Handling
 
