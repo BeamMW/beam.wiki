@@ -1183,7 +1183,7 @@ Please notice that API returns errors only if there is an API error (no shader c
 
 ### Code caching
 
-If there was an invoke_shader before these two can be omitted. In this case contract body code from previous call would be used. In case of wallet_api code caching works on per-connection level. In case of applications caching works on per-application level.
+If there was an invoke_shader before `contract`/`contract_file` can be omitted. In this case contract code from previous call would be used. In case of wallet_api code caching works on per-connection level. In case of applications caching works on per-application level.
 
 `-->`
 ```json
