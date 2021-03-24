@@ -26,7 +26,7 @@ It allows sending BEAMs without interactions with the receiver. It is a very lon
 
 To generate this type of address with 10 embedded payments use
 ```
-./beam-wallet get_address --offline=10
+./beam-wallet get_address --offline_count=10
 ```
 
 ### Max privacy address
@@ -49,15 +49,15 @@ With Lelantus we are able to without need to be online, this is also known as on
 ### Receiver
 1. Receiver have to generate a token with the needed quantity of vouchers (allowed number of payments)
     ```
-    ./beam-wallet get_address --offline=3 
+    ./beam-wallet get_address --offline_count=3 
     ```
 
 1. Send this token to the sender, and go offline 
 
 ### Sender 
-1. Sender can use the received token to make payments as many times as many vouchers this token has.
+1. Sender can use the received token with the `--offline` switch to make payments as many times as many vouchers this token has. If the `--ofline` switch is not specified, regular online transaction would be executed
     ```
-    ./beam_wallet insert_to_pool -r <token> -n <node address> -a <amount> -f <fee>
+    ./beam_wallet insert_to_pool -r <token> --offline -n <node address> -a <amount> -f <fee>
     ```
 
 ### Receiver
