@@ -147,14 +147,13 @@ Creates new receiver regular address with given comment and expiration.
 }
 ```
 * `type` the type of address, possible values are
-  * `regular` - regular old-style address
+  * `regular` - regular old-style address, default
   * `offline` 
   * `max_privacy`
   * `public_offline`
   * `regular_new` - since v6.0, regular new-style address (base58)
-  * `choice` - since v6.0, gives sender an opportunity to choose between regular and offline send operation. This is the default address type provided via "receive" UI dialog starting from v 6.0.
 
-  Default value is `regular`. Details of address types are described [in this document](https://github.com/BeamMW/beam/wiki/Lelantus-CLI)
+  Details of address types are described [in this document](https://github.com/BeamMW/beam/wiki/Lelantus-CLI). Since v6.0, UI gives sender an opportunity to choose between regular and offline send operation and the default address type provided via the "receive" UI dialog is an `offline` address with `offline_payments=1`
 
 * `expiration` 
   * before v6.0 can be `expired/never/24h`. 
