@@ -1172,6 +1172,39 @@ OR
 
 `contract` parameter always takes precedence over the `contract_file`. 
 
+### Async Notice
+
+invoke_contract method is asynchronous in nature and can take up to several blocks to execute (depends on shader). Please setup your API connection correspondingly (keep alive HTTP or use websockets).
+
+### Shader Errors
+
+
+Please notice that API returns errors only if there is an API error (no shader code, parse error &c.). If there was an error inside the shader itself API call would be successful and shader output should be checked. For example:
+
+`-->`
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1236,
+    "method": "invoke_contract",
+    "params": {
+        "contract_file": "./faucetManager.wasm",
+        "args": "role=manager"
+    }
+}
+```
+
+`<--`
+```json
+{
+  "id": 1236,
+  "jsonrpc": "2.0",
+  "result": {
+    "output": "{\"error\": \"Action not specified\"}"
+  }
+}
+```
+
 ## calc_change
 Calculates change for given `amount`
 
@@ -1217,39 +1250,6 @@ where
 * `change` change in for BEAM. `asset_change` and `change` are equal if `asset_id == 0`, i.e. BEAM
 * `explicit_fee` the fee which should be used
 * `is_push_transaction` `true` if we are going to push transaction output into the shielded pool.
-
-### Async Notice
-
-invoke_contract method is asynchronous in nature and can take up to several blocks to execute (depends on shader). Please setup your API connection correspondingly (keep alive HTTP or use websockets).
-
-### Shader Errors
-
-
-Please notice that API returns errors only if there is an API error (no shader code, parse error &c.). If there was an error inside the shader itself API call would be successful and shader output should be checked. For example:
-
-`-->`
-```json
-{
-    "jsonrpc": "2.0",
-    "id": 1236,
-    "method": "invoke_contract",
-    "params": {
-        "contract_file": "./faucetManager.wasm",
-        "args": "role=manager"
-    }
-}
-```
-
-`<--`
-```json
-{
-  "id": 1236,
-  "jsonrpc": "2.0",
-  "result": {
-    "output": "{\"error\": \"Action not specified\"}"
-  }
-}
-```
 
 ### Code caching
 
