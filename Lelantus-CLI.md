@@ -12,9 +12,15 @@ All of these addresses could be used with `send` command and should be passed vi
 
 ###  Offline address
 It allows sending BEAMs without interactions with the receiver. It is a very long base58 string, which contains embedded information for 10 payments(in UI), also it has SBBS address of the receiver, so, in the case when the receiver becomes online, the sender could get info for more payments.
+
 To generate this type of address with 10 embedded payments use
 ```
 ./beam-wallet get_address --offline=10
+```
+
+Starting with v6.0 `--offline` switch is renamed to `--offline_count`. The command line for 10 payments would look like
+```
+./beam-wallet get_address --offline_count=10
 ```
 
 ### Max privacy address
