@@ -317,7 +317,8 @@ Send BEAM or asset to a given address.
         "from": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
         "address": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
         "comment": "thank you!",
-        "asset_id": 1
+        "asset_id": 1,
+        "offline": false
     }
 }
 ```
@@ -328,6 +329,7 @@ Send BEAM or asset to a given address.
 * `comment` transaction comment, optional. 
 * `txId` optional, you can provide your own transaction ID.
 * `asset_id` asset id to send, optional. Present starting from v5.0 and can be used only after Fork 2. Omit or set to 0 for BEAM transaction. 
+* `offline` - since v6.0 offline addresses by default start the regular online transaction. Specify `"offline":true"` to start an offline transaction. Applied only for `offline` addresses and ignored for all other address types.
 
 You can preselect specific UTXOs for a transaction and fee via optional `coins` array parameter like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`. In case of asset transaction you can specify both asset coins (to send) and non-asset coins (to pay fee).
 
