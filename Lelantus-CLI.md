@@ -25,6 +25,7 @@ All of these addresses could be used with `send` command and should be passed vi
 It allows sending BEAMs without interactions with the receiver. It is a very long base58 string, which contains embedded information for 10 payments(in UI), also it has SBBS address of the receiver, so, in the case when the receiver becomes online, the sender could get info for more payments.
 
 To generate this type of address with 10 embedded payments use
+
 ```
 ./beam-wallet get_address --offline_count=10
 ```
@@ -32,6 +33,7 @@ To generate this type of address with 10 embedded payments use
 ### Max privacy address
 This address allows to make only one payment, there is no ability to get more payments, and there is a guaranty that shielded coins received by sending on this address will be extracted in the correct moment to achieve the max privacy effect. 
 To generate a new max privacy address use
+
 ```
 ./beam-wallet get_address --max_privacy 
 ```
@@ -39,6 +41,7 @@ To generate a new max privacy address use
 ### Public offline address
 This type of address is intended to be used to receive donations. It is permanent, relatively short, and provides less privacy comparing with others, the sender has an ability to detect if the sent shielded coin has been spent.
 This type of address could be obtained with the following command:
+
 ```
 ./beam-wallet get_address --public_offline 
 ```
@@ -48,6 +51,7 @@ With Lelantus we are able to without need to be online, this is also known as on
 
 ### Receiver
 1. Receiver have to generate a token with the needed quantity of vouchers (allowed number of payments)
+
     ```
     ./beam-wallet get_address --offline_count=3 
     ```
@@ -56,12 +60,14 @@ With Lelantus we are able to without need to be online, this is also known as on
 
 ### Sender 
 1. Sender can use the received token with the `--offline` switch to make payments as many times as many vouchers this token has. If the `--ofline` switch is not specified, regular online transaction would be executed
+
     ```
     ./beam_wallet insert_to_pool -r <token> --offline -n <node address> -a <amount> -f <fee>
     ```
 
 ### Receiver
 1. Receiver after a while should check if he has _shielded UTXOs_
+
     ```
     ./beam_wallet info
     ```
