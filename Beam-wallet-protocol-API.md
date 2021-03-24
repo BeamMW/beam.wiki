@@ -167,7 +167,7 @@ Creates new receiver regular address with given comment and expiration.
 
 * `offline_payments` - number of offline payments embedded into an `offline` address, default value is `10`. Valid only for the `type=offline`.
 
-All these address types could be passed as `address` parameter of the [send](#tx_send) method and/or used with the cli/UI. `--enable_lelantus` should be used in the command line of the `wallet-api` to enable sending/receiving using`offline`, `max_privacy` and `public_offline` addresses.
+All these address types could be passed as `address` parameter of the [send](#tx_send) method and/or used with the cli/UI. `--enable_lelantus` should be used in the command line of the `wallet-api` to enable sending/receiving using `offline`, `max_privacy` and `public_offline` transactions.
 
 `<--`
 ```json
