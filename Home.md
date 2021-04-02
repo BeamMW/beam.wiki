@@ -26,6 +26,8 @@ For effective investigation please attach the following items for every issue:
 
 [Running Shaders using CLI wallet](https://github.com/BeamMW/beam/wiki/Running-Beam-Shaders-using-CLI-Wallet)
 
+[BVM Specifications](https://github.com/BeamMW/beam/wiki/BVM-functions-for-shaders)
+
 
 # Documentation
 
