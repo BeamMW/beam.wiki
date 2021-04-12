@@ -402,24 +402,12 @@ Mints new asset coins. You must own the asset and info about the asset should be
     }
 }
 ```
-OR
-`-->`
-```json
-{
-    "jsonrpc": "2.0", 
-    "id": 2,
-    "method": "tx_asset_issue", 
-    "params":
-    {
-        "value": 6,
-        "asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth"
-    }
-}
-```
+
 * `value` how much asset to mint, in asset groth.
 * `fee` transaction fee in BEAM groth. Omit to use default fee.
-* `asset_id` OR `asset_meta` id/meta of asset to mint. 
+* `asset_id` asset id of the asset to mint. 
 * `txId` optional,  provide your own transaction ID.
+* `asset_meta` obsolete and removed since v6.0.
 
 You can preselect specific BEAM UTXOs for a transaction fee by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
 
@@ -455,25 +443,12 @@ Burns existing asset coins. You must own the asset itself as well as asset coins
     }
 }
 ```
-OR
 
-`-->`
-```json
-{
-    "jsonrpc": "2.0", 
-    "id": 2,
-    "method": "tx_asset_consume", 
-    "params":
-    {
-        "value": 6,
-        "asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth"
-    }
-}
-```
 * `value` how much asset to burn, in asset groth.
 * `fee` transaction fee in BEAM groth, omit for a default fee.
-* `asset_id` OR `asset_meta` id/meta of asset to mint. 
+* `asset_id` id of the asset to consume. 
 * `txId` optional, provide your own transaction ID
+* `asset_meta` obsolete and removed since v6.0
 
 You can preselect specific UTXOs to burn and to pay fee by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`. Both asset coins (to burn) and BEAM coins (to pay fee) can be in this array.
 
@@ -508,24 +483,10 @@ Retrieve full info about any registered asset and save in a local database. If a
     }
 }
 ```
-OR
-
-`-->`
-```json
-{
-    "jsonrpc":"2.0", 
-    "id": 2,
-    "method": "tx_asset_info",
-    "params": 
-    {
-        "asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth"
-    }
-}
-```
 
 * `asset_id` asset id to retrieve info about. Can be used for any asset even if you don't own it.
-* `asset_meta` asset metadata to retrieve info about. You can query info via meta only for assets you own.
 * `txId` optional, provide your own transaction ID
+* `asset_meta` obsolete and removed since v6.0
 
 Asset info transaction is free, i.e. doesn't incur any fees.
 
@@ -674,7 +635,7 @@ By default, the method returns only simple BEAM transactions. To get asset trans
 * `assets` bool, false by default. If true all BEAM & assets transactions (simple, asset issue, asset consume, asset info) are returned. Present starting from v5.0.
 * `filter.asset_id` return only asset transactions with given asset id. Present starting from v5.0.
 
-If `assets` is set to false and `filter.asset_id` is non-zero `assets` param overrides `filter.asset_id` and no transactions returned. Please note that asset_id might be 0 for failed asset_info transactions started via `asset_meta` parameter. 
+If `assets` is set to false and `filter.asset_id` is non-zero `assets` param overrides `filter.asset_id` and no transactions returned.
 
 `<--`
 ```json
@@ -975,23 +936,9 @@ Read asset info from local database. Asset info can be refreshed using [tx_asset
     }
 }
 ```
-OR
-
-`-->`
-```json
-{
-    "jsonrpc":"2.0", 
-    "id": 6,
-    "method": "get_asset_info",
-    "params" :
-    {
-        "asset_meta": "STD:N=Coin;SN=CN;UN=Cgro;NTHUN=Cgroth"
-    }
-}
-```
 
 * `asset_id` asset id to retrieve info about. Can be used for any asset even if you don't own it.
-* `asset_meta` asset metadata to retrieve info about. You can query info via meta only for assets you own.
+* `asset_meta` obsolete and removed since v6.0
 
 `<--`
 ```json
