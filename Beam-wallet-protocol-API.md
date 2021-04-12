@@ -947,7 +947,6 @@ By default method returns only BEAM coins. To get asset coins use
       "createTxId": "fd705ce6f8c345309c865dc93de9fec5",
       "id": "0000000183ed2de4d94e6bd56e6f726d01000000000000001dcd6500",
       "maturity": 19,
-      "session": 0,
       "spentTxId": "",
       "status": 1,
       "status_string": "available",
