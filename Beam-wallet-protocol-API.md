@@ -1092,11 +1092,18 @@ OR
     "method": "invoke_contract", 
     "params":
     {
-        "contract_file": "./faucetManager.wasm",
+        "contract_file": "....",
         "args": "role=manager,action=view"
     }
 }
 ```
+
+* `contract` contract code as raw bytes array, optional.
+* `contract_file` file name to read contract code from, optional. Absolute or relative to the executable CWD.
+* `args` contract arguments, optional. Depends on the called shader. Consult shader-specific docs for details.
+* `create_tx` bool, pass `true` create transaction automatically if contract wants it and return `txid`. Pass false to avoid transaction creation, get raw tx data that can be passed to [process_invoke_data](#process_invoke_data) later. By default is `true`.
+
+`contract` parameter always takes precedence over the `contract_file`. 
 
 `<--`
 ```json
@@ -1111,12 +1118,9 @@ OR
 }
 ```
 
-* `contract` contract code as raw bytes array, optional.
-* `contract_file` file name to read contract code from, optional. Absolute or relative to the executable CWD.
-* `args` contract arguments, optional. Depends on the called shader. Consult shader-specific docs for details.
-* `output` contract output. Depends on the called shader.
-
-`contract` parameter always takes precedence over the `contract_file`. 
+* `output` contract output. Depends on the called shader. Can be empty
+* `txid` transaction created by contract (if any)
+* `raw_data` raw data returned by the contract based on which transaction can be created using [process_invoke_data](#process_invoke_data)
 
 ### Async Notice
 
