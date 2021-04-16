@@ -1079,7 +1079,7 @@ Invokes application shader. Only application/wallet side shaders are accepted. U
     "method": "invoke_contract", 
     "params":
     {
-        "contract": [123, 123, 123, ...],
+        "contract": [123, 123, 123],
         "args": "role=manager,action=view"
     }
 }
@@ -1173,7 +1173,7 @@ Creates transaction requested by a contract
     "id": 1236,
     "method": "process_invoke_data",
     "params": {
-        "data": [123, 123, 123, ...]
+        "data": [123, 123, 123]
     }
 }
 ```
