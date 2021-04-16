@@ -1221,7 +1221,7 @@ Calculates change for given `amount`
     "result":
     {
         "asset_change": 12,
-        "asset_change_str": "12"
+        "asset_change_str": "12",
         "change": 12,
         "change_str": "12",
         "explicit_fee": 1100000,
