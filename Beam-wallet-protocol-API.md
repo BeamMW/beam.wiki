@@ -1162,10 +1162,9 @@ If there was an invoke_shader before `contract`/`contract_file` can be omitted. 
 }
 ```
 
-## process_invoke_data [process_invoke_data](#process_invoke_data)
+## process_invoke_data 
 
-
-Creates transaction requested by contract
+Creates transaction requested by a contract
 
 `-->`
 ```json
