@@ -729,6 +729,8 @@ If `assets` is set to false and `filter.asset_id` is non-zero `assets` param ove
 * reserved (4) - currently not returned 
 * reserved (5) - currently not returned 
 * asset info (6) - asset info transaction, receive full asset information from blockchain
+* push transaction (7) - lelantus push transaction, is used for offline/max privacy payments
+* contract (12) - starting with v6.0, transaction created by contract request, or to fund or execute node-base contract invocation
 
 **N.B.** tx_list does not return swap, asset register & asset unregister transactions. Transactions are sorted by height in a descending order.
 
@@ -1158,6 +1160,11 @@ If there was an invoke_shader before `contract`/`contract_file` can be omitted. 
   }
 }
 ```
+
+## calc_change
+Creates transaction requested by contract
+
+
 
 ## calc_change
 Calculates change for given `amount`
