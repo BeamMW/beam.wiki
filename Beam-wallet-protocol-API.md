@@ -123,6 +123,7 @@ API has the following methods:
 - [export_payment_proof](#export_payment_proof)
 - [verify_payment_proof](#verify_payment_proof)
 - [invoke_contract](#invoke_contract)
+- [process_invoke_data](#process_invoke_data)
 - [calc_change](#calc_change)
 
 ## Atomic swaps API
@@ -1078,7 +1079,7 @@ Invokes application shader. Only application/wallet side shaders are accepted. U
     "method": "invoke_contract", 
     "params":
     {
-        "contract": ".....",
+        "contract": [123, 123, 123, ...],
         "args": "role=manager,action=view"
     }
 }
@@ -1161,9 +1162,37 @@ If there was an invoke_shader before `contract`/`contract_file` can be omitted. 
 }
 ```
 
-## calc_change
+## process_invoke_data [process_invoke_data](#process_invoke_data)
+
+
 Creates transaction requested by contract
 
+`-->`
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1236,
+    "method": "process_invoke_data",
+    "params": {
+        "data": [123, 123, 123, ...]
+    }
+}
+```
+
+* `data` raw invoke data bytes array returned by [invoke_contract](#invoke_contract), mandatory
+
+`<--`
+```json
+{
+  "id": 1236,
+  "jsonrpc": "2.0",
+  "result": {
+    "txid": "..."
+  }
+}
+```
+
+* `txid` contract transaction id created as a result of the call
 
 
 ## calc_change
@@ -1230,7 +1259,8 @@ where
 * `data` is the contextual data for the error, usually more detailed description for general error codes
 
 
-Here is the list of the possible error codes(with messages):
+Here is the list of the possible error codes (with messages):
+
 * -32600 InvalidJsonRpc ("Invalid JSON-RPC.") 
 * -32601 NotFoundJsonRpc ("Procedure not found.")
 * -32602 InvalidParamsJsonRpc ("Invalid parameters.")
@@ -1254,6 +1284,8 @@ Here is the list of the possible error codes(with messages):
 * -32017 UnexpectedError ("Unexpected call")
 * -32018 ContractCompileError ("Failed to compile contract")
 * -32019 ContractError ("Contract call failed")
+* -32020 NotAllowedError ("Call is not allowed")
+* -32021 UserRejected ("Call is rejected by user")
 
 ## IP whitelisting
 
@@ -1281,7 +1313,9 @@ get_asset_info       - read access
 generate_tx_id       - read access
 export_payment_proof - read access
 verify_payment_proof - read access
+calc_change          - read access
 invoke_contract      - write access
+process_invoke_data  - write access
 ```
  
 ACL file should look like a list with the access keys and `read/write` rights:
