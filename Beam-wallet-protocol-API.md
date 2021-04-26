@@ -205,9 +205,20 @@ Just a simple validations, checks if the address isn't garbage and belongs to ou
     {
         "is_valid" : true,
         "is_mine" : false,
+        "type": "offline", 
+        "payments": 3
     }
 }
 ```
+
+* `type` since v6.0, the type of address, possible values are
+  * `regular` - regular old-style address, default
+  * `offline` 
+  * `max_privacy`
+  * `public_offline`
+  * `regular_new` (base58)
+
+* `payments` the number of payments left in case of `offline` 
 
 ## addr_list
 Get all the addresses in the wallet. 
