@@ -1383,6 +1383,7 @@ verify_payment_proof - read access
 calc_change          - read access
 invoke_contract      - write access
 process_invoke_data  - write access
+block_details        - read access
 ```
  
 ACL file should look like a list with the access keys and `read/write` rights:
