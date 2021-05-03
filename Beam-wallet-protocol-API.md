@@ -125,6 +125,7 @@ API has the following methods:
 - [invoke_contract](#invoke_contract)
 - [process_invoke_data](#process_invoke_data)
 - [calc_change](#calc_change)
+- [block_details](#block_details)
 
 ## Atomic swaps API
 If you build `wallet-api` with `BEAM_ATOMIC_SWAP_SUPPORT` then you can use additional methods. See [here](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-SWAP-API-(BETA)) for details.
@@ -1250,6 +1251,62 @@ where
 * `change` change in for BEAM. `asset_change` and `change` are equal if `asset_id == 0`, i.e. BEAM
 * `explicit_fee` the fee which should be used
 * `is_push_transaction` `true` if we are going to push transaction output into the shielded pool.
+
+## block_details
+Returns block header from blockchain
+
+`-->`
+```json
+{
+    "jsonrpc": "2.0", 
+    "id": 2,
+    "method": "block_details", 
+    "params":
+    {
+        "height": 200
+    }
+}
+```
+
+* `height` height of block.
+
+`<--`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 4,
+    "result":
+    {
+        "block_hash": "7aec20e5b56706d57a4dca1df4a4d3104dbdbf8d6005499845558b7a32694d02",
+        "chainwork": "000000000000000000000000000000000000000000000000000000c503b09ac0",
+        "definition": "0d3f4e63743760c6397d76086e1cc0ebe749c121206c8150738dc84edcd30092",
+        "difficulty": 118.4594497680664,
+        "height": 200,
+        "kernels": "705cdfa154eec35e4b4b0e2163ff9c81f8f035641ee4b0b95c3f3c5b0f170ffe",
+        "packed_difficulty": 114939514,
+        "pow": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004f04638c1f4cee1b7ad6d906",
+        "previous_block": "d195cc69fbd2b402cc33ecb303f5391f0010f34ee059f30b908ed10f0fe5a255",
+        "rules_hash": "340bbeabc390f481df1f84aedf0b679c1c7ed1f0e28d4340c9c49b4c41611f85",
+        "timestamp": 1619598150
+    }
+}
+```
+
+* `block_hash` is a block hash
+* `chainwork` is a chainwork
+* `definition` is a definition
+* `difficulty` is a difficulty
+* `height` is a block height
+* `kernels` is a kernels
+* `packed_difficulty` is a packed difficulty
+* `pow` is a pow
+* `previous_block` is hash of previous block
+* `rules_hash` is a rules hash
+* `timestamp` is a timestamp
+
+### Async Notice
+
+block_details method is asynchronous in nature. Please setup your API connection correspondingly (keep alive HTTP or use websockets).
 
 ## API Errors Handling
 
