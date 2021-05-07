@@ -28,7 +28,7 @@ First of, the cache is needed. As we mentioned it has size roughly **70MB** (as 
 One strategy to solve this problem (that we tried) is to provide contracts a special bvm function. It would be like this:
 
 ```C++
-hash256 get_EthashPathEndpoint(int epochNumber, hash512 seed);
+hash256 get_EthashDagEndpoint(int epochNumber, hash512 seed);
 ```
 
 The bvm implementation would generate and keep the cache for the specified Epoch in memory, and interpret the needed DAG for the contract. The rest of the header verification (seed derivation, difficulty test, etc.) can be done inside the contract.
@@ -41,10 +41,10 @@ This strategy however has the following drawbacks:
 
 # Our strategy
 
-First let's study the pseudo-code of the supposed `get_EthashPathEndpoint` is the following:
+First let's study the pseudo-code of the supposed `get_EthashDagEndpoint`:
 
 ```C++
-hash256 get_EthashPathEndpoint(int epochNumber, hash512 seed)
+hash256 get_EthashDagEndpoint(int epochNumber, hash512 seed)
 {
     Init MyState from seed;
     loop 64 times:
@@ -58,6 +58,38 @@ hash256 get_EthashPathEndpoint(int epochNumber, hash512 seed)
     return  MixHash;
 }
 ```
-
 Note that this code can basically be implemented in the contract. The `MyState` mutation and consequent `Index` derivation are pretty simple (use fast hash function). The problem of course is getting the element from the _Dataset_ at the requested `Index`.
+
+The idea is to provide those elements for the verification. Means in order to verify the header, in addition to the header itself, the prover would include those 64 1024-bit elements of the DAG for the contract. Then the contract would repeat the same DAG and compute the same `MixHash`.
+
+The question is how can the contract verify that the provided elements of the _Dataset_ are indeed correct. For this the Prover would include the Merkle multi-element proof (more about this later).
+
+So that the contract gets:
+1. The header.
+2. 64 elements from the _Dataset_.
+3. Merkle proof that proves that the above elements are indeed part of the _Dataset_, and (<u>importantly!</u>) they are at the asserted positions.
+
+So, in order to deploy and use contracts written in this way the following is needed:
+
+### Setup.
+For each epoch:
+* calculate the _Dataset_, build a Merkle tree, and save it locally.
+  * to reduce the space the lower levels of the tree may be omitted. Each omitted level save x2 space, and increases x2 the complexity of the consequent proof generations.
+* Calculate and save the Merkle tree root.
+	
+Practically the total number of Epochs can be limited to 1024. This will cover all the headers from the very beginning up to year 2030.
+	
+### Deploy the contract.
+For each Epoch the contract has (hard-coded) the following:
+* The size of the _Dataset_.
+* Merkle root.
+		
+Alternatively instead of storing this data for each Epoch, we can build yet another Merkle tree. By such the contract would only need a single Merkle root. Then, during the verification, one more Merkle proof would be necessary to verify this specific Epoch params.
+		
+### Using
+To invoke the contract method that is supposed verify the Ethereum header the following is performed by the caller:
+
+* Simulate the PoW verification locally. Obtain the 64 Elements that are needed for the DAG as well as deduce their indexes.
+* Build the Merkle multi-element proof for those elements, given their indexes.
+* Concatenate the elements and the Merkle proof, to form a single unified proof.
 
