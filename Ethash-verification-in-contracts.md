@@ -65,16 +65,16 @@ The idea is to provide those elements for the verification. Means in order to ve
 The question is how can the contract verify that the provided elements of the _Dataset_ are indeed correct. For this the Prover would include the Merkle multi-element proof (more about this later).
 
 So that the contract gets:
-1. The header.
-2. 64 elements from the _Dataset_.
-3. Merkle proof that proves that the above elements are indeed part of the _Dataset_, and (<u>importantly!</u>) they are at the asserted positions.
+* The header.
+* 64 elements from the _Dataset_.
+* Merkle proof that proves that the above elements are indeed part of the _Dataset_, and (<u>importantly!</u>) they are at the asserted positions.
 
 So, in order to deploy and use contracts written in this way the following is needed:
 
 ### Setup.
 For each epoch:
 * calculate the _Dataset_, build a Merkle tree, and save it locally.
-  * to reduce the space the lower levels of the tree may be omitted. Each omitted level save x2 space, and increases x2 the complexity of the consequent proof generations.
+  * to reduce the space the lower levels of the tree may be omitted. Each omitted level saves x2 space, and increases x2 the complexity of the consequent proof generations.
 * Calculate and save the Merkle tree root.
 	
 Practically the total number of Epochs can be limited to 1024. This will cover all the headers from the very beginning up to year 2030.
@@ -93,3 +93,52 @@ To invoke the contract method that is supposed verify the Ethereum header the fo
 * Build the Merkle multi-element proof for those elements, given their indexes.
 * Concatenate the elements and the Merkle proof, to form a single unified proof.
 
+## Merkle multi-element proof
+
+The goal is to prove that the specified subset of elements is a part of the original set. A naive way to accomplish this would be providing a separate Merkle proof for each element, which is essentially a set of hashes, by interpreting which the verifier should calculate and verify the Merkle root for each element individually. This is suboptimal however, since hashes are likely to repeat (i.e. show up in proof for different elements). Instead of doing this the prover would provide the minimal set of hashes, by using which the verifier would calculate the Merkle root only once.
+
+In our specific case the verifier knows both the original data set size, and the asserted indexes (positions) of the elements in its subset. We designed our protocol such that it proves not only the existence of those elements in the original set, but also their positions. The simplified verifier pseudo-code would look like this:
+
+```C++
+Hash get_Root(Set myElements, int rangeBegin, int rangeSize)
+{
+    if myElements is empty
+        // this is where the prover is supposed to provide the complementary sibling hash
+        return next Hash from the attached proof;
+		
+    if rangeSize == 1
+        // if the myElements contains more than 1 element (i.e. original set of elements contains collisions, unlikely but possible) - make sure they are all equal.
+        return Evaluate hash from myElements[0];
+	
+    // split the range
+    rangeSize /= 2;
+	
+    int pivot = rangeBegin + rangeSize;
+	
+    Split myElements into 2 subsets myElementsLo and myElementsHi, according to pivot;
+	
+    Hash hashLo = get_Root(myElementsLo, rangeBegin, rangeSize);
+    Hash hashHi = get_Root(myElementsHi, pivot, rangeSize);
+	
+    return Hash(hashLo | hashHi);
+}
+```
+
+The prover interprets this according to the same logic. It just doesn't evaluate anything, and provides the appropriate Merkle tree hashes when needed.
+
+# Pros and cons
+
+Pros:
+* No need for specialilzed support functions. Hence no additional threat of abuse and etc.
+* Header verification is reasonably fast.
+	
+Cons:
+* To invoke the contract the prover needs to generate and process the _Dataset_.
+* The proof size is considerable.
+  * The needed elements take 8K (64 elements, 1024 bits == 128 bytes each)
+  * The Merkle proof size varies, but seems to be around 1100-1200 hashes for all the elements.
+  * We decided to use 160-bit hashes, to reduce the proof size, yet have decent security.
+  * The overall proof size is about **30KB**
+
+Overall this solution seems very practical. The proof size, albeit considerable, is not prohibitively large. With our current block size limitation of 1MB it's possible to verify up to tens of Ethereum headers at once.
+The verification time is reasonably fast too (actually faster than normal verification even with cache prepared). Dominated by the hashing, for which there are native functions provided by the bvm.
