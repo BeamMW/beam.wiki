@@ -10,12 +10,12 @@ Ethash is designed to be memory-hard. Its hi-level design:
   * Its size is gradually increased with each _Epoch_, as of today its size is roughly **70MB**.
   * The cache generation is deliberately complex. Each element depends on the previous (so that it can't be parallelized), and CPU-intensive hash function is used.
   * As for today it takes **several seconds** to calculate on a typical desktop machine.
-* There is a much larger _Dataset_ that can be calculated from the cache.
+* There is a much larger data set that can be calculated from the cache (a.k.a. _DAG_).
   * As for today the cache size is roughly **4GB**
   * Each element calculation is deliberately complex. Involves CPU-intensive hash functions, and pseudo-random access of cache.
   * Elements however are independent
 
-The PoW puzzle is to find a _nonce_, from which a 64-element-long pseudo-random path is derived (so-called _DAG_), whose last element together with the _nonce_ reaches the difficulty target. It is assumed that effective miner should have the _Dataset_ in memory, and probe different pseudo-random DAGs until the needed difficulty target is reached. To verify the PoW only the cache is needed. The chosen DAG elements can effectively be calculated from the cache (since they are independent).
+The PoW puzzle is to find a _nonce_, from which a 64-element-long pseudo-random _Path_ is derived, whose last element together with the _nonce_ reaches the difficulty target. It is assumed that effective miner should have the _DAG_ in memory, and probe different pseudo-random paths until the needed difficulty target is reached. To verify the PoW only the cache is needed. The chosen path elements can effectively be calculated from the cache (since they are independent).
 
 So that, unlike most of the other blockchains, Ethash verification demands significant memory. Once the cache is prepared, the PoW verification is reasonably fast, but still may be considerable if many headers should be verified at once.
 
@@ -31,7 +31,7 @@ One strategy to solve this problem (that we tried) is to provide contracts a spe
 hash256 get_EthashDagEndpoint(int epochNumber, hash512 seed);
 ```
 
-The bvm implementation would generate and keep the cache for the specified Epoch in memory, and interpret the needed DAG for the contract. The rest of the header verification (seed derivation, difficulty test, etc.) can be done inside the contract.
+The bvm implementation would generate and keep the cache for the specified Epoch in memory, and interpret the needed path for the contract. The rest of the header verification (seed derivation, difficulty test, etc.) can be done inside the contract.
 
 This strategy however has the following drawbacks:
 * Adding very specialized functions to the bvm is a drawback. We prefer to keep the functions very generic, and avoid specialized functions unless there's no other option.
@@ -50,7 +50,7 @@ hash256 get_EthashDagEndpoint(int epochNumber, hash512 seed)
     loop 64 times:
     {
         derive Index from MyState;
-        get hash1024 Element from Dataset of the specified epoch at position Index;
+        get hash1024 Element from DAG of the specified epoch at position Index;
         mutate MyState by Element
     }
 
@@ -58,22 +58,22 @@ hash256 get_EthashDagEndpoint(int epochNumber, hash512 seed)
     return  MixHash;
 }
 ```
-Note that this code can basically be implemented in the contract. The `MyState` mutation and consequent `Index` derivation are pretty simple (use fast hash function). The problem of course is getting the element from the _Dataset_ at the requested `Index`.
+Note that this code can basically be implemented in the contract. The `MyState` mutation and consequent `Index` derivation are pretty simple (use fast hash function). The problem of course is getting the element from the _DAG_ at the requested `Index`.
 
-The idea is to provide those elements for the verification. Means in order to verify the header, in addition to the header itself, the prover would include those 64 1024-bit elements of the DAG for the contract. Then the contract would repeat the same DAG and compute the same `MixHash`.
+The idea is to provide those elements for the verification. Means in order to verify the header, in addition to the header itself, the prover would include those 64 1024-bit elements of the path for the contract. Then the contract would repeat the same path and compute the same `MixHash`.
 
-The question is how can the contract verify that the provided elements of the _Dataset_ are indeed correct. For this the Prover would include the Merkle multi-element proof (more about this later).
+The question is how can the contract verify that the provided elements of the _DAG_ are indeed correct. For this the Prover would include the Merkle multi-element proof (more about this later).
 
 So that the contract gets:
 * The header.
-* 64 elements from the _Dataset_.
-* Merkle proof that proves that the above elements are indeed part of the _Dataset_, and (<u>importantly!</u>) they are at the asserted positions.
+* 64 elements from the _DAG_.
+* Merkle proof that proves that the above elements are indeed part of the _DAG_, and (<u>importantly!</u>) they are at the asserted positions.
 
 So, in order to deploy and use contracts written in this way the following is needed:
 
 ### Setup.
 For each epoch:
-* calculate the _Dataset_, build a Merkle tree, and save it locally.
+* calculate the _DAG_, build a Merkle tree, and save it locally.
   * to reduce the space the lower levels of the tree may be omitted. Each omitted level saves x2 space, and increases x2 the complexity of the consequent proof generations.
 * Calculate and save the Merkle tree root.
 	
@@ -81,7 +81,7 @@ Practically the total number of Epochs can be limited to 1024. This will cover a
 	
 ### Deploy the contract.
 For each Epoch the contract has (hard-coded) the following:
-* The size of the _Dataset_.
+* The size of the _DAG_.
 * Merkle root.
 		
 Alternatively instead of storing this data for each Epoch, we can build yet another Merkle tree. By such the contract would only need a single Merkle root. Then, during the verification, one more Merkle proof would be necessary to verify this specific Epoch params.
@@ -89,7 +89,7 @@ Alternatively instead of storing this data for each Epoch, we can build yet anot
 ### Using
 To invoke the contract method that is supposed verify the Ethereum header the following is performed by the caller:
 
-* Simulate the PoW verification locally. Obtain the 64 Elements that are needed for the DAG as well as deduce their indexes.
+* Simulate the PoW verification locally. Obtain the 64 Elements that are needed for the path as well as deduce their indexes.
 * Build the Merkle multi-element proof for those elements, given their indexes.
 * Concatenate the elements and the Merkle proof, to form a single unified proof.
 
@@ -133,7 +133,7 @@ Pros:
 * Header verification is reasonably fast.
 	
 Cons:
-* To invoke the contract the prover needs to generate and process the _Dataset_.
+* To invoke the contract the prover needs to generate and process the _DAG_.
 * The proof size is considerable.
   * The needed elements take 8K (64 elements, 1024 bits == 128 bytes each)
   * The Merkle proof size varies, but seems to be around 1100-1200 hashes for all the elements.
