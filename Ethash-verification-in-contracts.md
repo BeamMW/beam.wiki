@@ -3,11 +3,12 @@ To implement trustless bridges between Beam and other blockchains there's a need
 Ethereum mined according to Ethash PoW algorithm. Turns out not only mining, but even the verification of Ethash is a complex task for a contract.
 
 **UPDATE: (2021-05-09)**
+
 Turns out a very similar idea has already been elaborated by [Kyber](https://blog.kyber.network/waterloo-a-decentralized-practical-bridge-between-eos-and-ethereum-c25b1698f010).
 
 And threre's a [Rainbow Ethereum-NEAR Rainbow Bridge](https://near.org/technology/) deployed using this technology.
 
-While the idea is very similar, there are significant differences in the implementation. Our version is somewhat more efficient (in both proof size and verification times) since we us a more sophisticated variation of the Merkle proofs.
+While the idea is very similar, there are significant differences in the implementation. Our version is somewhat more efficient (in both proof size and verification times) since we use a more sophisticated variation of the Merkle proofs.
 
 # Ethash
 
