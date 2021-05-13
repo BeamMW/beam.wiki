@@ -150,10 +150,10 @@ Creates new receiver regular address with given comment and expiration.
 ```
 * `type` the type of address, possible values are
   * `regular` - regular old-style address, default
-  * `offline` 
-  * `max_privacy`
-  * `public_offline`
-  * `regular_new` - since v6.0, regular new-style address (base58)
+  * `offline` - address offline transaction using Lelantus MW shielded pool, could be used more than once, there are no guaranties for extended privacy
+  * `max_privacy` - address for guarantied maximum privacy transaction. Could be used only once.
+  * `public_offline` - address for donation, could be used as many times as you wish
+  * `regular_new` - since v6.0, regular new-style address (base58), this address has SBBS internally 
 
   Details of address types are described [in this document](https://github.com/BeamMW/beam/wiki/Lelantus-CLI). Since v6.0, UI gives the sender an opportunity to choose between regular and offline send operation and the default address type provided via the "receive" UI dialog is an `offline` address with `offline_payments=1`
 
