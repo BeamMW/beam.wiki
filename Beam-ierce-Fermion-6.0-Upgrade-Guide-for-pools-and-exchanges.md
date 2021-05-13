@@ -9,6 +9,129 @@ API now has a support of the new address types which were introduced earlier in 
 
 ## Lelantus MW
 
+## New API
+
+## tx_asset_issue
+
+Available from v5.0, can be used after Fork2.
+
+Mints new asset coins. You must own the asset and info about the asset should be in a local database. Use [tx_asset_info](#tx_asset_info) to retrieve the latest asset info if necessary. Asset minting is free. You need to pay only regular transaction fee.
+
+`-->`
+```json
+{
+    "jsonrpc": "2.0", 
+    "id": 2,
+    "method": "tx_asset_issue", 
+    "params":
+    {
+        "value": 6,
+        "asset_id": 1
+    }
+}
+```
+
+* `value` how much asset to mint, in asset groth.
+* `fee` transaction fee in BEAM groth. Omit to use default fee.
+* `asset_id` asset id of the asset to mint. 
+* `txId` optional,  provide your own transaction ID.
+* `asset_meta` obsolete and removed since v6.0.
+
+You can preselect specific BEAM UTXOs for a transaction fee by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
+
+`<--`
+```json
+{
+    "jsonrpc": "2.0", 
+    "id": 2,
+    "result":
+    {
+        "txId" : "10c4b760c842433cb58339a0fafef3db"
+    }
+}
+```
+Returns transaction id or [error code](#Errors). 
+
+## tx_asset_consume
+
+Available from v5.0 and can be used after Fork2.
+
+Burns existing asset coins. You must own the asset itself as well as asset coins to burn them. You cannot burn asset coins that belong to another wallet. Info about the asset should be in a local database. Use [tx_asset_info](#tx_asset_info) to retrieve the latest asset info if necessary. Asset coins burning is absolutely free. You need to pay only regular transaction fee.
+
+`-->`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 2,
+    "method":"tx_asset_consume", 
+    "params":
+    {
+        "value": 6,
+        "asset_id": 1
+    }
+}
+```
+
+* `value` how much asset to burn, in asset groth.
+* `fee` transaction fee in BEAM groth, omit for a default fee.
+* `asset_id` id of the asset to consume. 
+* `txId` optional, provide your own transaction ID
+* `asset_meta` obsolete and removed since v6.0
+
+You can preselect specific UTXOs to burn and to pay fee by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`. Both asset coins (to burn) and BEAM coins (to pay fee) can be in this array.
+
+`<--`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 2,
+    "result":
+    {
+        "txId" : "10c4b760c842433cb58339a0fafef3db"
+    }
+}
+```
+Returns transaction id or [error code](#Errors). 
+
+## tx_asset_info
+
+Available from v5.0 and can be used after Fork2.
+
+Retrieve full info about any registered asset and save in a local database. If asset has been unregistered or has been never registered transaction would fail. After transaction is completed you can use [get_asset_info](#get_asset_info) to read/get asset info from the local database.
+
+`-->`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 2,
+    "method": "tx_asset_info",
+    "params": 
+    {
+        "asset_id": 1
+    }
+}
+```
+
+* `asset_id` asset id to retrieve info about. Can be used for any asset even if you don't own it.
+* `txId` optional, provide your own transaction ID
+* `asset_meta` obsolete and removed since v6.0
+
+Asset info transaction is free, i.e. doesn't incur any fees.
+
+`<--`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 2,
+    "result":
+    {
+        "txId" : "10c4b760c842433cb58339a0fafef3db"
+    }
+}
+```
+Returns transaction id or [error code](#Errors). 
+
+
 
 ## Updating wallet API
 1. Download new binaries of the wallet API.
