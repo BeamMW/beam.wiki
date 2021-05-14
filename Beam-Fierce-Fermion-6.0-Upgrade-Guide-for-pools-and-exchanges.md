@@ -13,7 +13,7 @@ In order to receive these transactions there are no need to make any changes, bu
 
 ## New address types
 
-We introduced new address types in CLI and Desktop wallet version 5.0, now they are available in API. We highly recommend to use these new addresses, this should bring better user experience both for sending and receiving, but for backward compatibility we preserved old address type.
+We introduced new address types in CLI and Desktop wallet version 5.0, now they are available in API. We highly recommend to use these new addresses, this should bring better user experience both for sending and receiving. For backward compatibility we preserved old address type.
 The difference between new addresses and old are the following
 * new addresses are `base58` encoded and have relatively long, old addresses are `hex` encoded and have length 64-67 characters
 * new addresses can hold additional data for transaction, this allows us to make new type of transactions mentioned before and add more when it will be needed
@@ -21,7 +21,6 @@ The difference between new addresses and old are the following
 
 ## Updating wallet API
 ### Download new binaries of the wallet API.
-
 
 ### Enable CA support
 
@@ -77,7 +76,7 @@ The difference between new addresses and old are the following
     }
     ```
   
-* add `"assets": true` parameter to `wallet_status` method, to get status of the wallet and its balance in different CAs and BEAM
+* to retrieve info about assets in your wallet pass `"assets": true` parameter to `wallet_status` method, to get status of the wallet and its balance in different CAs and BEAM
 
     `-->`
     ```json
@@ -85,11 +84,139 @@ The difference between new addresses and old are the following
         "jsonrpc":"2.0", 
         "id": 6,
         "method":"wallet_status",
-        "params": {
-            "assets" : true
+            "params": {
+                  "assets" : true
+            }
+    }
+    ```
+
+    `<--`
+    ```json
+    {
+      "id": 1236,
+      "jsonrpc": "2.0",
+      "result": {
+        "current_height": 112,
+        "current_state_hash": "b9e8b868de60f28e553a1499a569f481991e4cff9fe2191d09d71a03c7708296",
+        "difficulty": 378.36236572265625,
+        "prev_state_hash": "3f84da0b0390deaca908603b6061867def987575a1af9311248ffb01503a0f02",
+        "totals": [
+          {
+            "asset_id": 0,
+            "available": 303000000000,
+            "available_str": "303000000000",
+            "maturing": 8000000000,
+            "maturing_str": "8000000000",
+            "receiving": 0,
+            "receiving_str": "0",
+            "sending": 0,
+            "sending_str": "0"
+          },
+          {
+            "asset_id": 1,                    // <--------------- this could be used to send/split CA or to retrieve extended info
+            "available": 2000000000,
+            "available_str": "2000000000",
+            "maturing": 0,
+            "maturing_str": "0",
+            "receiving": 0,
+            "receiving_str": "0",
+            "sending": 0,
+            "sending_str": "0"
+          }
+        ]
+      }
+    }
+    ```
+
+* if you want to send or split CA you should specify `"asset_id"` in parameters
+
+    `-->`
+    ```json
+    {
+        "jsonrpc":"2.0", 
+        "id": 2,
+        "method":"tx_send", 
+        "params":
+        {
+            "value": 12342342,
+            "fee": 2,
+            "from": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
+            "address": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
+            "comment": "thank you!",
+            "asset_id": 1                   <------------------ NEW
         }
     }
-        ```
+    ```
+
+* if you want to get info about CA use
+
+    `-->`
+    ```json
+    {
+        "jsonrpc":"2.0", 
+        "id": 2,
+        "method": "tx_asset_info",
+        "params": 
+        {
+            "asset_id": 1
+        }
+    }
+    ```
+    `<--`
+    ```json
+    {
+        "jsonrpc":"2.0", 
+        "id": 2,
+        "result":
+        {
+            "txId" : "10c4b760c842433cb58339a0fafef3db"
+        }
+    }
+    ```
+* after this transaction become completed, you can read CA info from the local database
+
+    `-->`
+    ```json
+    {
+        "jsonrpc":"2.0", 
+        "id": 6,
+        "method": "get_asset_info",
+        "params" :
+        {
+            "asset_id": 1
+        }
+    }
+    ```
+
+    * `asset_id` asset id to retrieve info about. Can be used for any asset even if you don't own it.
+
+    `<--`
+    ```json
+    {
+        "id": 1236,
+        "jsonrpc": "2.0",
+        "result": 
+        {
+            "asset_id": 1,
+            "emission": 2000000000,
+            "emission_str": "2000000000",
+            "isOwned": 1,
+            "lockHeight": 39,
+            "metadata": "STD:N=NAME;SN=SNM;UN=UNIT;NTHUN=NTHUNIT",
+            "ownerId": "0ae08a49e018e98177774294107dc033790b87538e54a20e99c6b98f1dbd39ce",
+            "refreshHeight": 927
+        }
+    }
+    ```
+    Returns full asset info or [error code](#Errors).
+
+    * `asset_id` asset id
+    * `metadata` asset metadata
+    * `emission` & `emission_str` total asset emission. Maximum asset emission is 2<sup>128</sup>-1. To ensure compatibility with JavaScript raw number returned only if it is less than or equal to `Number.MAX_SAFE_INTEGER` (2<sup>53</sup>-1). If asset emission is greater than `Number.MAX_SAFE_INTEGER` only corresponding string representation is returned.
+    * `isOwned` is 1 if you own this asset
+    * `lockHeight` last block when asset emission turned to/from 0.
+    * `refreshHeight` block at which asset information has been received. Please note, that all returned fields are valid only for this and previous blocks. In next blocks emission might change, asset become unregistered &c. Use [tx_asset_info](#tx_asset_info) to retrieve the most recent info.
+
 
 ### Enable new types of transaction
 * run new binary with `--enable_lelantus`. With this flag your wallet is able to send UTXO via shielded pool.
