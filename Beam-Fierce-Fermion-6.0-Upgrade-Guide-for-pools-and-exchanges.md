@@ -42,7 +42,7 @@ Confidential Assets (CA) are tokens mint on the Beam blockchain. Beam supports C
    ```
    enable_assets=true
    ```
-* to retrieve info about assets us `wallet_status` method, it will return an array of the info about assets in the wallet, including BEAM
+* to retrieve info about assets use `wallet_status` method, it will return an array of the info about assets in the wallet, including BEAM
 
     `-->`
     ```json
