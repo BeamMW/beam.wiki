@@ -51,10 +51,7 @@ Confidential Assets (CA) are tokens mint on the Beam blockchain. Beam supports C
     {
         "jsonrpc":"2.0", 
         "id": 6,
-        "method":"wallet_status",
-            "params": {
-                  "assets" : true
-            }
+        "method":"wallet_status"
     }
     ```
 
