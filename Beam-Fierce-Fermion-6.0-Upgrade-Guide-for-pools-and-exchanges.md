@@ -2,7 +2,8 @@
 
 ## TLDR;
 
-1. Starting from 6.0 Beam address should be validated using the following RegEx:
+1. Starting from 6.0 Beam address should be validated using the following regular expression:
+
     ```
     /[0-9a-zA-Z]{1,1000}/
     ```
@@ -10,6 +11,7 @@
 1. Each assets has an `asset_id`, 0 is for Beam and 1,2,3... for new Assets.
 1. A complete list of existing assets is [here](https://explorer.beam.mw/assets)
 1. To enable assets add the following line to the `wallet-api` config file
+
     ```
     enable_assets=true
     ```
@@ -67,10 +69,10 @@ Confidential Assets (CA) are tokens mint on the Beam blockchain. Beam supports C
         "difficulty": 378.36236572265625,
         "prev_state_hash": "3f84da0b0390deaca908603b6061867def987575a1af9311248ffb01503a0f02",
         "available": 303000000000,
-	"receiving": 123,
-	"sending": 0,
-	"maturing": 8000000000,
-	"locked": 30,
+        "receiving": 123,
+        "sending": 0,
+        "maturing": 8000000000,
+        "locked": 30,
         "totals": [
           {
             "asset_id": 0,
