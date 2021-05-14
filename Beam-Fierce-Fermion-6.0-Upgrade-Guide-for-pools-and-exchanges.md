@@ -20,7 +20,7 @@ The difference between new addresses and old are the following
 
 
 ## Updating wallet API
-### Download new binaries of the wallet API.
+### Download new binaries of the wallet API
 
 ### Enable CA support
 
