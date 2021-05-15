@@ -883,9 +883,7 @@ Get list of all unlocked UTXOs.
 ```
 
 * `asset_id` asset id if coin belongs to an asset and 0 for BEAM coins. By default method returns only BEAM coins. To get asset coins assets should be enabled.
-* `filter.asset_id` return only asset coins with given asset id, 0 for BEAM coins. Present starting from v5.0.
-
-`assets` param overrides `filter.asset_id`. If `assets` is set to false and `filter.asset_id` is non-zero then no UTXOs are returned.
+* `filter.asset_id` return only asset coins with given asset id, 0 for BEAM coins. Present starting from v5.0. Assets should be enabled.
 
 `-->`
 ```json
