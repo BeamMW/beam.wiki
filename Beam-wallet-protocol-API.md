@@ -92,11 +92,9 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"wallet_status"}' -H "Content-Type: ap
 
 v5.0 API implements confidential assets support. To ensure backward compatibility by default API does not return asset coins and asset transactions info. Asset operations (send, receive, issue, consume &c.) are disabled as well. 
 
-To enable assets you should start your API server with the `--enable_assets` CLI param.
+To enable assets you should start your API server with the `--enable_assets` CLI param or set this flag to true in the config file. If you do not enable assets support your old code should be able to use new API without any changes.
 
-In API requests you should explicitly enable assets support via corresponding request parameter (`"assets": true`) or by providing non-zero `asset_id`. In some cases enabling assets support would significantly change method's response. If you do not enable assets support your old code should be able to use new v5.0 API without any changes.
-
-However in most responses additional `asset_id` field is returned by default even if assets support is not enabled in the request. It is always 0 for BEAM and can be safely ignored.
+In most responses additional `asset_id` field is returned by default even if assets support is not enabled. It is always 0 for BEAM and can be safely ignored.
 
 ## API
 
@@ -420,7 +418,7 @@ Mints new asset coins. You must own the asset and info about the asset should be
 * `fee` transaction fee in BEAM groth. Omit to use default fee.
 * `asset_id` asset id of the asset to mint. 
 * `txId` optional,  provide your own transaction ID.
-* `asset_meta` obsolete and removed since v6.0.
+* `asset_meta` obsolete and removed in v6.0.
 
 You can preselect specific BEAM UTXOs for a transaction fee by adding `coins` array parameter, like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`
 
@@ -633,8 +631,7 @@ Get the transactions list.
             "height":1055,
         },
         "skip" : 0,
-        "count" : 10,
-        "assets": true
+        "count" : 10
     }
 }
 ```
@@ -643,12 +640,9 @@ Get the transactions list.
 * `count` optional, number of transactions to get. By default, all transactions are returned.
 * `skip` number of transactions to skip, 0 by default.
 
-By default, the method returns only simple BEAM transactions. To get asset transactions use
+If assets are not enabled, the method returns only BEAM transactions. To get asset transactions you should enable assets.
 
-* `assets` bool, false by default. If true all BEAM & assets transactions (simple, asset issue, asset consume, asset info) are returned. Present starting from v5.0.
-* `filter.asset_id` return only asset transactions with given asset id. Present starting from v5.0.
-
-If `assets` is set to false and `filter.asset_id` is non-zero `assets` param overrides `filter.asset_id` and no transactions returned.
+* `filter.asset_id` return only asset transactions with given asset id. Present starting from v5.0. Assets should be enabled.
 
 `<--`
 ```json
@@ -785,17 +779,14 @@ Get current wallet status.
 * `locked` not used at the moment, ignore
 * `difficulty` the latest blockchain PoW difficulty
 
-Starting from v5.0 assets support has been added. This significantly changes API response. By default even in v5.0 response has the old format described above. To get extended wallet status specify `params.assets = true` in  the request.
+Starting from v5.0 assets support has been added. This slightly changes API response: totals array is added which provides amounts for each assets including BEAM (asset id 0). To get the totals array assets should be enabled.
 
 `-->`
 ```json
 {
 	"jsonrpc":"2.0", 
 	"id": 6,
-	"method":"wallet_status",
-        "params": {
-              "assets" : true
-        }
+	"method":"wallet_status"
 }
 ```
 
@@ -805,19 +796,23 @@ Starting from v5.0 assets support has been added. This significantly changes API
   "id": 1236,
   "jsonrpc": "2.0",
   "result": {
-    "current_height": 112,
-    "current_state_hash": "b9e8b868de60f28e553a1499a569f481991e4cff9fe2191d09d71a03c7708296",
-    "difficulty": 378.36236572265625,
-    "prev_state_hash": "3f84da0b0390deaca908603b6061867def987575a1af9311248ffb01503a0f02",
+    "current_height" : 1055,
+    "current_state_hash" : "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
+    "prev_state_hash" : "bd39333a66a8b7cb3804b5978d42312c841dbfa03a1c31fc2f0627eeed6e43f2",
+    "available": 100500,
+    "receiving": 123,
+    "sending": 0,
+    "maturing": 50,
+    "difficulty": 2.93914,
     "totals": [
       {
         "asset_id": 0,
-        "available": 303000000000,
-        "available_str": "303000000000",
-        "maturing": 8000000000,
-        "maturing_str": "8000000000",
-        "receiving": 0,
-        "receiving_str": "0",
+        "available": 100500,
+        "available_str": "100500",
+        "maturing": 50,
+        "maturing_str": "50",
+        "receiving": 123,
+        "receiving_str": "123",
         "sending": 0,
         "sending_str": "0"
       },
@@ -887,11 +882,7 @@ Get list of all unlocked UTXOs.
 }
 ```
 
-* `asset_id` asset id if coin belongs to an asset and 0 for BEAM coins.
-
-By default method returns only BEAM coins. To get asset coins use 
-
-* `assets` bool, false by default. If true all BEAM & assets coins are returned. Present starting from v5.0. 
+* `asset_id` asset id if coin belongs to an asset and 0 for BEAM coins. By default method returns only BEAM coins. To get asset coins assets should be enabled.
 * `filter.asset_id` return only asset coins with given asset id, 0 for BEAM coins. Present starting from v5.0.
 
 `assets` param overrides `filter.asset_id`. If `assets` is set to false and `filter.asset_id` is non-zero then no UTXOs are returned.
