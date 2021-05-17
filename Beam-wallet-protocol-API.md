@@ -1226,7 +1226,7 @@ Calculates change for given `amount`
         "change": 12,
         "change_str": "12",
         "explicit_fee": 1100000,
-        "explicit_fee": "1100000"
+        "explicit_fee_str": "1100000"
     }
 }
 ```
