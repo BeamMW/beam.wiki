@@ -25,9 +25,6 @@
 
 Confidential Assets (CA) are tokens mint on the Beam blockchain. Beam supports Confidential Assets since hard fork 2, but this feature had limited ability to be used in real life applications. Starting from the version 6.0 Beam Wallet adds ability to create smart contracts which make CA more usable and very important feature in Beam infrastructure. We already have [API](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API#assets-support) to work with CA, but it was disabled by default. If you wish to accept and create transactions with CA you should enable this feature in the wallet API and update your codebase to handle CA correctly. 
 
-## Updating wallet API
-### Download new binaries of the wallet API
-
 ### Enable CA support
 
 * run new binary with `--enable_assets`. With this flag your wallet starts to accept transactions with Confidential Assets 
