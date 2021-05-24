@@ -1,10 +1,10 @@
 
-# Current version: Eager Electron 5.3.10410
+# Current version: Eager Electron 6.0.11638
 
 Download latest binaries here: https://www.beam.mw/downloads
 
 ## IMPORTANT
-[Upgrade guide for pools and services](https://github.com/BeamMW/beam/wiki/Beam-Eager-Electron-5.0-Upgrade-Guide-for-pools-and-exchanges)
+[Upgrade guide for pools and exchanges](https://github.com/BeamMW/beam/wiki/Beam-Fierce-Fermion-6.0-Upgrade-Guide-for-pools-and-exchanges)
 
 
 In case you encounter any problem, please open a GitHub ticket at https://github.com/BeamMW/beam/issues or email us at testnet@beam.mw
@@ -14,7 +14,7 @@ For effective investigation please attach the following items for every issue:
 * Configuration file
 * Command line parameters of the executed binary
 
-# BeamX (In progress...)
+# Beam Confidential DeFi Platform (In progress...)
 
 [Getting Started](https://github.com/BeamMW/beam/wiki/BeamX-Getting-Started)
 
