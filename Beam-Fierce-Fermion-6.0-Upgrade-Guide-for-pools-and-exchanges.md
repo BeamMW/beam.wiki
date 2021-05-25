@@ -82,7 +82,7 @@ The difference between new addresses and old are the following
     }
     ```
     The values for `"type"` parameter are the same as described earlier. If you don't specify `"type"` `"regular"` is used by default to keep backward compatibility.
-1. If you want to send to _offline_ and _max privacy_ addresses run API with `--enable_assets`.
+1. If you want to send to _offline_ and _max privacy_ addresses run API with `--enable_lelantus`.
 
     ```
     ./wallet-api --enable_lelantus -n <node address>
