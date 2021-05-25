@@ -14,12 +14,12 @@
     * `wallet_status`
     * `tx_send`
     * `tx_split`
-    * `calc_change`
 1. New API methods have been added
     * `tx_asset_issue`
     * `tx_asset_consume`
     * `tx_asset_info`
     * `get_asset_info`
+    * `calc_change`
 
 ## Confidential Assets
 
