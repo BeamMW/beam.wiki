@@ -178,3 +178,117 @@ Confidential Assets (CA) are tokens mint on the Beam blockchain. Beam supports C
     * `isOwned` is 1 if you own this asset
     * `lockHeight` last block when asset emission turned to/from 0.
     * `refreshHeight` block at which asset information has been received. Please note, that all returned fields are valid only for this and previous blocks. In next blocks emission might change, asset become unregistered &c. Use [tx_asset_info](#tx_asset_info) to retrieve the most recent info.
+
+* For minting new asset coins use `tx_asset_issue`. You must own the asset and info about the asset should be in a local database. `tx_asset_info` to retrieve the latest asset info if necessary. Asset minting is free. You need to pay only regular transaction fee.
+
+	`-->`
+	```json
+	{
+	    "jsonrpc": "2.0", 
+	    "id": 2,
+	    "method": "tx_asset_issue", 
+	    "params":
+	    {
+	        "value": 6,
+	        "asset_id": 1
+	    }
+	}
+	```
+
+	* `value` how much asset to mint, in asset groth.
+	* `fee` transaction fee in BEAM groth. Omit to use default fee.
+	* `asset_id` asset id of the asset to mint. 
+	* `txId` optional,  provide your own transaction ID.
+
+	`<--`
+	```json
+	{
+	    "jsonrpc": "2.0", 
+	    "id": 2,
+	    "result":
+	    {
+	        "txId" : "10c4b760c842433cb58339a0fafef3db"
+	    }
+	}
+	```
+	Returns transaction id or [error code](#Errors). 
+
+* to burn existing asset coins use `tx_asset_consume`. You must own the asset itself as well as asset coins to burn them. You cannot burn asset coins that belong to another wallet. Info about the asset should be in a local database. 
+
+	`-->`
+	```json
+	{
+	    "jsonrpc":"2.0", 
+	    "id": 2,
+	    "method":"tx_asset_consume", 
+	    "params":
+	    {
+	        "value": 6,
+	        "asset_id": 1
+	    }
+	}
+	```
+
+	* `value` how much asset to burn, in asset groth.
+	* `fee` transaction fee in BEAM groth, omit for a default fee.
+	* `asset_id` id of the asset to consume. 
+	* `txId` optional, provide your own transaction ID
+
+
+	`<--`
+	```json
+	{
+	    "jsonrpc":"2.0", 
+	    "id": 2,
+	    "result":
+	    {
+	        "txId" : "10c4b760c842433cb58339a0fafef3db"
+	    }
+	}
+	```
+        Returns transaction id or [error code](#Errors). 
+
+* if yoiu want to calculate the change amount for transaction use `calc_change`, it calculates the change value for given `amount` in for given `asset_id`
+
+	`-->`
+	```json
+	{
+	    "jsonrpc":"2.0", 
+	    "id": 4,
+	    "method":"calc_change", 
+	    "params":
+	    {
+	        "amount" : 1234,
+	        "asset_id": 2,
+	        "fee": 10000,
+	        "is_push_transaction": true
+	    }
+	}
+	```
+
+	`<--`
+	```json
+	{
+	    "jsonrpc":"2.0", 
+	    "id": 4,
+	    "result":
+	    {
+	        "asset_change": 12,
+	        "asset_change_str": "12",
+	        "change": 12,
+	        "change_str": "12",
+	        "explicit_fee": 1100000,
+	        "explicit_fee_str": "1100000"
+	    }
+	}
+	```
+
+	where
+
+	* `amount` is a requested amount we are going to send
+	* `asset_id` asset id of the requested amount
+	* `fee` explicit fee in GROTHs chosen by the user
+	* `asset_change` change amount for requested `asset_id`
+	* `change` change in for BEAM. `asset_change` and `change` are equal if `asset_id == 0`, i.e. BEAM
+	* `explicit_fee` the fee which should be used
+	* `is_push_transaction` `true` if we are going to push transaction output into the shielded pool.
