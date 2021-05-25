@@ -3,7 +3,7 @@
 ## TLDR;
 
 1. In version 6.0 Beam supports Confidential Assets
-1. Each assets has an `asset_id`, 0 is for Beam and 1,2,3... for new Assets.
+1. Each asset has an `asset_id`, 0 is for Beam and 1,2,3... for new Assets.
 1. A complete list of existing assets is [here](https://explorer.beam.mw/assets)
 1. To enable assets add the following line to the `wallet-api` config file
 
