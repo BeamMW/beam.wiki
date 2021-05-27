@@ -355,7 +355,7 @@ You can preselect specific UTXOs for a transaction and fee via optional `coins` 
     }
 }
 ```
-Returns transaction id or [error code](#Errors).
+Returns transaction id or [error code](#api-errors-handling).
 
 ## tx_split
 Creates a specific set of outputs with given values.
@@ -433,7 +433,7 @@ You can preselect specific BEAM UTXOs for a transaction fee by adding `coins` ar
     }
 }
 ```
-Returns transaction id or [error code](#Errors). 
+Returns transaction id or [error code](#api-errors-handling). 
 
 ## tx_asset_consume
 
@@ -474,7 +474,7 @@ You can preselect specific UTXOs to burn and to pay fee by adding `coins` array 
     }
 }
 ```
-Returns transaction id or [error code](#Errors). 
+Returns transaction id or [error code](#api-errors-handling). 
 
 ## tx_asset_info
 
@@ -512,7 +512,7 @@ Asset info transaction is free, i.e. doesn't incur any fees.
     }
 }
 ```
-Returns transaction id or [error code](#Errors). 
+Returns transaction id or [error code](#api-errors-handling). 
 
 ## tx_cancel
 Cancels running transaction
@@ -539,7 +539,7 @@ Cancels running transaction
     "result": true
 }
 ```
-Returns `true` if successfully canceled or [error code](#Errors) with the reason.
+Returns `true` if successfully canceled or [error code](#api-errors-handling) with the reason.
 
 ## tx_delete
 Removes transaction from the local history. Cannot remove running transaction
@@ -566,7 +566,7 @@ Removes transaction from the local history. Cannot remove running transaction
     "result": true
 }
 ```
-Returns `true` if the transaction was successfully deleted or [error code](#Errors) with the reason.
+Returns `true` if the transaction was successfully deleted or [error code](#api-errors-handling) with the reason.
 
 ## tx_status
 Get status & extended information about a single transaction by its transaction id. The example below is given for a simple transaction. Different transaction types have different status records. Consult [tx_list](#tx_list) method description for details.
@@ -962,7 +962,7 @@ Read asset info from local database. Asset info can be refreshed using [tx_asset
     }
 }
 ```
-Returns full asset info or [error code](#Errors).
+Returns full asset info or [error code](#api-errors-handling).
 
 * `asset_id` asset id
 * `metadata` asset metadata
