@@ -17,7 +17,7 @@ The difference between new addresses and old are the following
 1. Starting from 6.0 Beam address should be validated using the following regular expression:
 
     ```
-    /[0-9a-zA-Z]{1,1000}/
+    /[0-9a-zA-Z]{64,3500}/
     ```
 1. Minimal fee has changed
     * For the _regular_ transaction has been increased up to 100,000 Groth
@@ -62,7 +62,7 @@ The difference between new addresses and old are the following
 
 1. regex for the newer address is:
     ```
-    /[0-9a-zA-Z]{1,1000}/
+    /[0-9a-zA-Z]{64,3500}/
     ```
     it allows both old-style and new-style addresses.
 1. in order to generate new-style address pass `"type"` parameter to `create_address` method
