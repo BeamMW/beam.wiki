@@ -9,7 +9,7 @@ Beam Fierce Fermion 6.0 includes breaking Hard Fork that will be activated on he
     * Maximum privacy transaction
     * Offline transaction
 
-    In order to receive these transactions there are no need to make any changes, but if you want to send them you have to explicitly enable them in the wallet, and distinguish new address types.
+    In order to receive these transactions there are no need to make any changes in code, but your wallet should be connected to the node with `owner_key`. If you want to send them you have to explicitly enable them in the wallet, and distinguish new address types.
 1. New address types in wallet API. We highly recommend to use these new addresses, this should bring better user experience both for sending and receiving. For backward compatibility we preserved old address type.
 The difference between new addresses and old are the following
     * new addresses are `base58` encoded and have relatively long, old addresses are `hex` encoded and have length 64-67 characters
