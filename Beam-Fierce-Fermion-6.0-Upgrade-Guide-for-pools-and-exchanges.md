@@ -60,6 +60,24 @@ The difference between new addresses and old are the following
 
     If you don't want to support newer type of transactions you could simply allow `regular` addresses.
 
+    NOTE: `offline` address has all the data to make _regular_ online transaction using MimbleWimble protocol. You can make both type of transaction using this type of address. If you want to send regular online transaction you should pass `offline: false`
+    ```json
+    {
+        "jsonrpc":"2.0", 
+        "id": 2,
+        "method":"tx_send", 
+        "params":
+        {
+            "value": 12342342,
+            "fee": 2,
+            "from": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
+            "address": "2DWjfstQoaLMYYgvc4NBTTGqRdyM3nvWxP9bDHN....",  // <-- offline address 
+            "comment": "thank you!",
+            "asset_id": 1,
+            "offline": false   // <-- make regular online payment
+        }
+    }
+
 1. regex for the newer address is:
     ```
     /[0-9a-zA-Z]{64,3500}/
