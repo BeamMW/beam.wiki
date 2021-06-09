@@ -1,6 +1,6 @@
 # Beam Fierce Fermion 6.0 Upgrade Guide for pools and exchanges
 
-Beam Fierce Fermion 6.0 includes breaking Hard Fork that will be activated on height 1,280,000 (around 13th of June 2021). It is important to complete all upgrade before that date.
+Beam Fierce Fermion 6.0 includes breaking Hard Fork that will be activated on height 1,280,000 (around 15:30 UTC, 13th of June 2021). It is important to complete all upgrade before that date.
 
 ## What new in version 6.0 
 1. Smart contracts.
@@ -9,8 +9,8 @@ Beam Fierce Fermion 6.0 includes breaking Hard Fork that will be activated on he
     * Maximum privacy transaction
     * Offline transaction
 
-    In order to receive these transactions there are no need to make any changes in code, but your wallet should be connected to the node with `owner_key`. If you want to send them you have to explicitly enable them in the wallet, and distinguish new address types.
-1. New address types in wallet API. We highly recommend to use these new addresses, this should bring better user experience both for sending and receiving. For backward compatibility we preserved old address type.
+    In order to receive these transactions, there are no need to make any changes in code, but your wallet should be connected to the node with `owner_key`. If you want to send them you have to explicitly enable them in the wallet, and distinguish new address types.
+1. New address types in wallet API. We highly recommend to use these new addresses, this should bring better user experience both for sending and receiving. For backward compatibility, we preserved old address type.
 The difference between new addresses and old are the following
     * new addresses are `base58` encoded and have relatively long, old addresses are `hex` encoded and have length 64-67 characters
     * new addresses can hold additional data for transaction, this allows us to make new type of transactions mentioned before and add more when it will be needed
