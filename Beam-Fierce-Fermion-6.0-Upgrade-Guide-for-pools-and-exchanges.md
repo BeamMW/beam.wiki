@@ -1,6 +1,6 @@
 # Beam Fierce Fermion 6.0 Upgrade Guide for pools and exchanges
 
-Beam Fierce Fermion 6.0 includes breaking Hard Fork that will be activated on height 1,280,00 (around 13th of June 2021). It is important to complete all upgrade before that date.
+Beam Fierce Fermion 6.0 includes breaking Hard Fork that will be activated on height 1,280,000 (around 13th of June 2021). It is important to complete all upgrade before that date.
 
 ## What new in version 6.0 
 1. Smart contracts.
