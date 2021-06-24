@@ -9,7 +9,9 @@ Sections below apply to the all API versions above 6.0.
 
 Wallet API has the same structure as Node Stratum API protocol (JSON RPC 2.0 over TCP connection) and should have an online connection to the node. However it can work over HTTP using `--use_http=1` option. Send POST requests to `http://x.x.x.x:port/api/wallet` in this case.
 
-Wallet API general options:
+## Wallet API options
+
+### Wallet API general options:
 
 ```
   -h [ --help ]                         list of all options
