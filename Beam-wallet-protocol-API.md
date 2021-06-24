@@ -9,7 +9,7 @@ Sections below apply to the all API versions above 6.0.
 
 Wallet API has the same structure as Node Stratum API protocol (JSON RPC 2.0 over TCP connection) and should have an online connection to the node. However it can work over HTTP using `--use_http=1` option. Send POST requests to `http://x.x.x.x:port/api/wallet` in this case.
 
-## Running API Server
+## Running API Server in TCP mode
 
 Place `wallet-api` binary located in the `wallet` folder near your `wallet.db` file and run with the following arguments:
 
@@ -45,4 +45,44 @@ TLS protocol options:
   --tls_reject_unauthorized (=true) server will reject any connection which is not authorized with the list of supplied CAs
 ```
 
-For example `./wallet-api --node_addr=172.104.249.212:8101 --pass=123` 
+For example `./wallet-api --node_addr=172.104.249.212:8101 --pass=123`
+
+## Accessing API Server via TCP
+
+Here is an example NodeJS code to get all UTXOs from the Wallet API server that is running in TCP mode
+
+```js
+var net = require('net');
+
+var client = new net.Socket();
+client.connect(10000, '127.0.0.1', function() {
+	console.log('Connected');
+	client.write(JSON.stringify(
+		{
+			jsonrpc: '2.0',
+			id: 123,
+			method: 'get_utxo',
+			params: {}
+		}) + '\n');
+});
+
+var acc = '';
+
+client.on('data', function(data) {
+	acc += data;
+
+	// searching for \n symbol to find end of response
+	if(data.indexOf('\n') != -1)
+	{
+		var res = JSON.parse(acc);
+
+		console.log('Received:', res);
+
+		client.destroy(); // kill client after server's response
+	}
+});
+
+client.on('close', function() {
+	console.log('Connection closed');
+});
+``` 
