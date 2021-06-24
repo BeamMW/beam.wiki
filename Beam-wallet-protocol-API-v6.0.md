@@ -28,12 +28,6 @@ List of the possible error codes (with messages):
 * -32020 NotAllowedError ("Call is not allowed")
 * -32021 UserRejected ("Call is rejected by user")
 
-
-
-
-
-
-
 ## Assets Support
 
 v5.0 API implements confidential assets support. To ensure backward compatibility by default API does not return asset coins and asset transactions info. Asset operations (send, receive, issue, consume &c.) are disabled as well. 
@@ -42,7 +36,7 @@ To enable assets you should start your API server with the `--enable_assets` CLI
 
 In most responses additional `asset_id` field is returned by default even if assets support is not enabled. It is always 0 for BEAM and can be safely ignored.
 
-## API
+## API Methods
 
 API has the following methods:
 
