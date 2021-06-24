@@ -1230,7 +1230,7 @@ OR
 
 ### Async Notice
 
-invoke_contract method is asynchronous in nature and can take up to several blocks to execute (depends on shader). Please setup your API connection correspondingly (keep alive HTTP or use websockets).
+invoke_contract method is asynchronous in nature and can take up to several blocks to execute (depends on shader). Please setup your API connection correspondingly (keep alive HTTP or use socket).
 
 ### Shader Errors
 
@@ -1397,4 +1397,4 @@ Returns block header from blockchain
 
 ### Async Notice
 
-block_details method is asynchronous in nature. Please setup your API connection correspondingly (keep alive HTTP or use websockets).
+block_details method is asynchronous in nature. Please setup your API connection correspondingly (keep alive HTTP or use socket).
