@@ -221,7 +221,7 @@ v6.0+ API implements confidential assets support. To ensure backward compatibili
 To enable assets:
 
 * start your API server with the `--enable_assets` option or set this flag to true in the config file. 
-* Add `parms:{"assets":true}` to the method calls.
+* Add `parms:{"assets":true}` to method calls.
 
 Methods that can return asset entities (for example `wallet_status` or `get_utxo`) do not return them by default even if assets support is enabled via `--enable-assets` and stick to BEAM only. You need to  to get asset coins/balances/&c. Check respective methods description to get more info.
 
