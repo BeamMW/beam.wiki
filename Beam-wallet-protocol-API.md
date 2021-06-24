@@ -96,7 +96,7 @@ Run via cli with '--use_http=1':
 Or add 'use_http=1' to the wallet-api.cfg to enable HTTP mode.
 
 
-### Accessing API Server via HTTP
+## Accessing API Server via HTTP
 
 You can perform POST requests using CURL. Here is an example to get the current *wallet status*.
 
