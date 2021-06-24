@@ -44,7 +44,7 @@ TLS protocol options:
 
 ## Running API Server in TCP mode
 
-Place `wallet-api` binary located in the `wallet` folder near your `wallet.db`. By default API is run in TCP mode. For example: 
+Place `wallet-api` binary located in the `wallet` folder near your `wallet.db`. By default API launches in TCP mode. For example: 
 
 `./wallet-api --node_addr=172.104.249.212:8101 --pass=123`
 
