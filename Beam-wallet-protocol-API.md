@@ -144,3 +144,52 @@ For testing you can download the sample certificate and key files from here:
 ## IP whitelisting
 
 Add `--ip_whitelist=192.168.0.1,192.168.0.2` parameter to restrict access to the API server to certain IP addresses. Connections from other IP address would be rejected.
+
+## User authorization
+
+API methods can have access rights control if you enable _Access Control List_ (ACL) using `--use_acl=1` option. Below is the list of all API methods with the access rights required to call the respective method:
+
+```
+create_address       - write access
+validate_address     - read access
+addr_list            - read access
+delete_address       - write access
+edit_address         - write access
+tx_send              - write access
+tx_status            - read access
+tx_split             - write access
+tx_asset_issue       - write access
+tx_asset_consume     - write access
+tx_asset_info        - write access
+tx_cancel            - write access
+get_utxo             - read access
+tx_list              - read access
+wallet_status        - read access
+get_asset_info       - read access
+generate_tx_id       - read access
+export_payment_proof - read access
+verify_payment_proof - read access
+calc_change          - read access
+invoke_contract      - write access
+process_invoke_data  - write access
+block_details        - read access
+```
+ 
+ACL file should look like a list with the access keys and `read/write` rights:
+
+```
+472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67 : write
+bd39333a66a8b7cb3804b5978d42312c841dbfa03a1c31fc2f0627eeed6e43f2 : read
+f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2 : read
+```
+
+Don't forget to send th user `key` in every JSONRPC request to the API if access control is enabled:
+
+``` json
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "wallet_status",
+    "key": "bd39333a66a8b7cb3804b5978d42312c841dbfa03a1c31fc2f0627eeed6e43f2"
+}
+```
