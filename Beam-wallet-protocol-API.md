@@ -145,7 +145,7 @@ For testing you can download the sample certificate and key files from here:
 
 Add `--ip_whitelist=192.168.0.1,192.168.0.2` parameter to restrict access to the API server to certain IP addresses. Connections from other IP address would be rejected.
 
-## User authorization
+## Users authorization
 
 API methods can have access rights control if you enable _Access Control List_ (ACL) using `--use_acl=1` option. Below is the list of all API methods with the access rights required to call the respective method:
 
