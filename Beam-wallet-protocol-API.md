@@ -85,4 +85,10 @@ client.on('data', function(data) {
 client.on('close', function() {
 	console.log('Connection closed');
 });
-``` 
+```
+
+## Running API Server in HTTP mode 
+
+Example code: 
+
+`./wallet-api --node_addr=172.104.249.212:8101 --pass=123 --use_http=1`
