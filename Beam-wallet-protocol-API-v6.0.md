@@ -65,9 +65,11 @@ API has the following methods:
 - [calc_change](#calc_change)
 - [block_details](#block_details)
 
+## SWAP API Methods
+
 If you build `wallet-api` with `BEAM_ATOMIC_SWAP_SUPPORT` then you can use additional [SWAP API methods](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-SWAP-API-(BETA)).
 
-## create_address
+### create_address
 Creates new receiver regular address with given comment and expiration.
 
 `-->`
