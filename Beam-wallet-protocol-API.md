@@ -213,3 +213,14 @@ where
 * `data` is the contextual data for the error, usually more detailed description for general error codes
 
 To get the list of the possible error codes check the respective API version.
+
+## Assets Support
+
+v5.0 API implements confidential assets support. To ensure backward compatibility by default API does not return asset coins and asset transactions info. Asset operations (send, receive, issue, consume &c.) are disabled as well. 
+
+To enable assets you should start your API server with the `--enable_assets` option or set this flag to true in the config file. If you do not enable assets support your old code should be able to use new API without any changes.
+
+In most responses additional `asset_id` field is returned by default even if assets support is not requested. It is always 0 for BEAM and can be safely ignored.
+
+Methods that can return asset coins/transactions/balances/&c. (for example `wallet_status` or `get_utxo`) do not return assets by default. You need to add `parms:{"assets":true}` to get asset coins/balanes/&c. Check respective methods description to get more info.
+
