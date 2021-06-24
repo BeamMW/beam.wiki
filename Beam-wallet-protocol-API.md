@@ -9,12 +9,9 @@ Sections below apply to the all API versions above 6.0.
 
 Wallet API has the same structure as Node Stratum API protocol (JSON RPC 2.0 over TCP connection) and should have an online connection to the node. However it can work over HTTP using `--use_http=1` option. Send POST requests to `http://x.x.x.x:port/api/wallet` in this case.
 
-## Running API Server in TCP mode
-
-Place `wallet-api` binary located in the `wallet` folder near your `wallet.db` file and run with the following arguments:
+Wallet API general options:
 
 ```
-Wallet API general options:
   -h [ --help ]                         list of all options
   -p [ --port ] arg (=10000)            port to start server on
   -n [ --node_addr ] arg                address of node
@@ -45,7 +42,11 @@ TLS protocol options:
   --tls_reject_unauthorized (=true) server will reject any connection which is not authorized with the list of supplied CAs
 ```
 
-For example `./wallet-api --node_addr=172.104.249.212:8101 --pass=123`
+## Running API Server in TCP mode
+
+Place `wallet-api` binary located in the `wallet` folder near your `wallet.db`. By default API is run in TCP mode. For example: 
+
+`./wallet-api --node_addr=172.104.249.212:8101 --pass=123`
 
 ## Accessing API Server via TCP
 
