@@ -183,7 +183,7 @@ bd39333a66a8b7cb3804b5978d42312c841dbfa03a1c31fc2f0627eeed6e43f2 : read
 f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2 : read
 ```
 
-Don't forget to send th user `key` in every JSONRPC request to the API if access control is enabled:
+Don't forget to send user `key` in every JSONRPC request to the API if access control is enabled:
 
 ``` json
 {
