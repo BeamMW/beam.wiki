@@ -193,3 +193,23 @@ Don't forget to send user `key` in every JSONRPC request to the API if access co
     "key": "bd39333a66a8b7cb3804b5978d42312c841dbfa03a1c31fc2f0627eeed6e43f2"
 }
 ```
+
+## API Errors Handling
+
+Errors are returned as:
+
+```
+  error: {
+    code: -32003,
+    data: "It's not your own address.",
+    message: 'Invalid address.'
+  }
+```
+
+where 
+
+* `code` is a unique identifier of the error
+* `message` textual description of the error
+* `data` is the contextual data for the error, usually more detailed description for general error codes
+
+To get the list of the possible error codes check the respective API version.
