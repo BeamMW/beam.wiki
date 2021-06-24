@@ -137,5 +137,6 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"wallet_status"}'
 Add `--use_tls=1` to enable TLS encryption. You have supply the valid 3rd-party certificate or create a self signed certificate. Pass them to the API server using `--tls_cert` and `--tls_key` options.
 
 For testing you can download the sample certificate and key files from here:  
+
 [Certificate  File](https://documentation.beam.mw/en/latest/_downloads/stratum.crt)  
 [Certificate  Private Key  File](https://documentation.beam.mw/en/latest/_downloads/stratum.key)
