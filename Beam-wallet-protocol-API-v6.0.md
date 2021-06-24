@@ -1,24 +1,8 @@
 # Beam wallet protocol API (BETA)
 
-## API Errors Handling
+## API Error codes
 
-Errors are returned as:
-```
-  error: {
-    code: -32003,
-    data: "It's not your own address.",
-    message: 'Invalid address.'
-  }
-```
-
-where 
-
-* `code` is a unique identifier of the error
-* `message` textual description of the error
-* `data` is the contextual data for the error, usually more detailed description for general error codes
-
-
-Here is the list of the possible error codes (with messages):
+List of the possible error codes (with messages):
 
 * -32600 InvalidJsonRpc ("Invalid JSON-RPC.") 
 * -32601 NotFoundJsonRpc ("Procedure not found.")
@@ -46,60 +30,10 @@ Here is the list of the possible error codes (with messages):
 * -32020 NotAllowedError ("Call is not allowed")
 * -32021 UserRejected ("Call is rejected by user")
 
-## IP whitelisting
 
-Add `--ip_whitelist=192.168.0.1,192.168.0.2` parameter to enable access to the API by IP address.
 
-## User authorization
-The API methods can have access rights if you enable _Access Control List_ (ACL) in the command line using `--use_acl=1` parameter)
-```
-create_address       - write access
-validate_address     - read access
-addr_list            - read access
-delete_address       - write access
-edit_address         - write access
-tx_send              - write access
-tx_status            - read access
-tx_split             - write access
-tx_asset_issue       - write access
-tx_asset_consume     - write access
-tx_asset_info        - write access
-tx_cancel            - write access
-get_utxo             - read access
-tx_list              - read access
-wallet_status        - read access
-get_asset_info       - read access
-generate_tx_id       - read access
-export_payment_proof - read access
-verify_payment_proof - read access
-calc_change          - read access
-invoke_contract      - write access
-process_invoke_data  - write access
-block_details        - read access
-```
- 
-ACL file should look like a list with the access keys and `read/write` rights:
-```
-472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67 : write
-bd39333a66a8b7cb3804b5978d42312c841dbfa03a1c31fc2f0627eeed6e43f2 : read
-f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2 : read
-```
-Also, don't forget to send a user `key` in every JSONRPC request to the API:
-``` json
-{
-    "jsonrpc": "2.0",
-    "id": 1,
-    "method": "wallet_status",
-    "key": "bd39333a66a8b7cb3804b5978d42312c841dbfa03a1c31fc2f0627eeed6e43f2"
-}
-```
 
-## TLS encryption
-Add `--use_tls=1` to enable TLS encryption. Also, you have to buy certificates or create self signed certificates on your local machine and pass them using `--tls_cert` and `--tls_key` parameters.
 
-If you are only testing you can download the sample certificate and key files from here:  
-[Certificate  File](https://documentation.beam.mw/en/latest/_downloads/stratum.crt)  
-[Certificate  Private Key  File](https://documentation.beam.mw/en/latest/_downloads/stratum.key)
 
 
 ## Assets Support
