@@ -1,5 +1,3 @@
-# Beam wallet protocol API (BETA)
-
 ## API Error codes
 
 List of the possible error codes (with messages):
