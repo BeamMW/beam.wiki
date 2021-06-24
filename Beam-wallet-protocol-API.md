@@ -131,3 +131,10 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"wallet_status"}'
      -H "Content-Type: application/json" 
      -X POST http://x.x.x.x:port/api/wallet
 ```
+
+## TLS encryption
+Add `--use_tls=1` to enable TLS encryption. You have supply the valid 3rd-party certificate or create a self signed certificate on your local. Pass them using `--tls_cert` and `--tls_key` parameters.
+
+For testing you can download the sample certificate and key files from here:  
+[Certificate  File](https://documentation.beam.mw/en/latest/_downloads/stratum.crt)  
+[Certificate  Private Key  File](https://documentation.beam.mw/en/latest/_downloads/stratum.key)
