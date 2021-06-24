@@ -89,6 +89,17 @@ client.on('close', function() {
 
 ## Running API Server in HTTP mode 
 
-Example code: 
+Run via cli with '--use_http=1': 
 
 `./wallet-api --node_addr=172.104.249.212:8101 --pass=123 --use_http=1`
+
+Or add 'use_http=1' to the wallet-api.cfg to enable HTTP mode.
+
+
+### Accessing API Server via HTTP
+
+You can perform POST requests using CURL. Here is an example to get the current *wallet status*.
+
+```
+curl -d '{"jsonrpc":"2.0","id":1,"method":"wallet_status"}' -H "Content-Type: application/json" -X POST http://x.x.x.x:port/api/wallet
+```
