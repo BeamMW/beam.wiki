@@ -140,3 +140,7 @@ For testing you can download the sample certificate and key files from here:
 
 [Certificate  File](https://documentation.beam.mw/en/latest/_downloads/stratum.crt)  
 [Certificate  Private Key  File](https://documentation.beam.mw/en/latest/_downloads/stratum.key)
+
+## IP whitelisting
+
+Add `--ip_whitelist=192.168.0.1,192.168.0.2` parameter to restrict access to the API server to certain IP addresses. Connections from other IP address would be rejected.
