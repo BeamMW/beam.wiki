@@ -48,6 +48,25 @@ TLS protocol options:
 
 ### wallet-api.cfg file
 
+The `wallet-api.cfg` file is another way to supply options for the API server. All the options listed above supported. The `wallet-api.cfg` file is expected to be located in the current working directory (`$PWD`). Here is an example of the `wallet-api.cfg` file:
+
+```
+# password for the wallet
+pass=1
+
+# address of node
+node_addr=127.0.0.1:8888
+
+# port to start server on
+port=10000
+
+# path to wallet file
+wallet_path=/home/user/wallet.db
+
+# use JSON RPC over HTTP
+use_http=1
+```
+
 ## Running API Server in TCP mode
 
 By default API launches in TCP mode. For example: 
