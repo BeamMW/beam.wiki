@@ -11,7 +11,7 @@ Wallet API has the same structure as Node Stratum API protocol (JSON RPC 2.0 ove
 
 ## Running Wallet API
 
-Place `wallet-api` binary located in the `wallet` folder near your `wallet.db` and run it. You can specify options in CLI or using `wallet-api.cfg` file. Minimal options required are your `wallet.db` password (`--pass`) and the node to connect to (`-n=`)
+Place `wallet-api` binary located in the `wallet` folder near your `wallet.db` and run it. You can specify options in CLI or using `wallet-api.cfg` file. Minimal options required are your `wallet.db` password (`--pass`) and the node to connect to (`&nbsp;-&nbsp;n=`)
 
 ### Wallet API general options
 
