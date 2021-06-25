@@ -1,2 +1,1 @@
-🚧 Work in progress 🚧
-Please be patient.
+🚧 Work in progress. Please be patient. 🚧
