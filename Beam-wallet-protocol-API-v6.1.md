@@ -3,6 +3,8 @@
 ### New methods
 
 - [get_version](#get_version)
+- [ev_subscribe](#ev_subscribe)
+- [ev_unsubscribe](#ev_unsubscribe)
 
 ## API Error codes
 
