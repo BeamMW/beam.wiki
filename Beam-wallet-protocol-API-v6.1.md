@@ -65,6 +65,8 @@ API has the following methods:
 - [calc_change](#calc_change)
 - [block_details](#block_details)
 - [get_version](#get_version)
+- [ev_subscribe](#ev_subscribe)
+- [ev_unsubscribe](#ev_unsubscribe)
 
 ## SWAP API Methods
 
