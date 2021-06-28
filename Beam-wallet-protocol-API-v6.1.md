@@ -1,4 +1,6 @@
-## New API Methods
+## What's new in v6.1
+
+### New methods
 
 - [get_version](#get_version)
 
