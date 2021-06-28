@@ -1236,3 +1236,35 @@ Returns block header from blockchain
 ### Async Notice
 
 block_details method is asynchronous in nature. Please setup your API connection correspondingly (keep alive HTTP or use socket).
+
+## get_version
+
+Returns version info
+
+`-->`
+```json
+{
+    "jsonrpc": "2.0", 
+    "id": 1,
+    "method": "get_version"
+}
+```
+
+`<--`
+```json
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "api_version": "6.1",
+    "api_version_major": 6,
+    "api_version_minor": 1,
+    "beam_branch_name": "master",
+    "beam_commit_hash": "f7dcfab5341e84a58918f2fde0fc2be9c09264eb",
+    "beam_version": "6.1.11462",
+    "beam_version_major": 6,
+    "beam_version_minor": 1,
+    "beam_version_rev": 11462
+  }
+}
+```
