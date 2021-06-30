@@ -6,6 +6,10 @@
 - [ev_subscribe](#ev_subscribe)
 - [ev_unsubscribe](#ev_unsubscribe)
 
+### Changed methods
+
+- [wallet_status](#wallet status) no returns `is_in_sync` & `timestamp`
+
 ## API Error codes
 
 List of the possible error codes (with messages):
