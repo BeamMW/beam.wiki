@@ -272,7 +272,7 @@ Send BEAM or asset to a given address.
 * `address` receiver's SBBS address or token. Token is an extension of SBBS address. It is a _base58_ encoded byte buffer which contains serialized parameters of a transaction. At least it contains SBBS `address` and `identity`.
 * `comment` transaction comment, optional. 
 * `txId` optional, you can provide your own transaction ID.
-* `asset_id` asset id to send, optional. Present starting from v5.0 and can be used only after Fork 2. Omit or set to 0 for BEAM transaction. 
+* `asset_id` asset id to send, optional. Present starting from v5.0 and can be used only after Fork 2. Omit or set to 0 for BEAM transaction. If `asset_id` is non-zero assets must be enabled (`--enable_assets`) or method would fail.
 * `offline` - since v6.0 offline addresses by default start the regular online transaction. Specify `"offline":true"` to start an offline transaction. Applied only for `offline` addresses and ignored for all other address types.
 
 You can preselect specific UTXOs for a transaction and fee via optional `coins` array parameter like `"coins" : ["00057e8eca5673476e6f726d000000000000015d3ef79800", "00057e8eca1233476e6f726d000000000000015d3ef79800"]`. In case of asset transaction you can specify both asset coins (to send) and non-asset coins (to pay fee).
@@ -325,11 +325,11 @@ NOTE: The `session` parameter is not IMPLEMENTED and was removed!
 * `fee` is always in BEAM groth. Omit for default fee.
 * `coins` amounts of coins your want to have after split.
 * `txId` optional, provide your own transaction ID.
-* `asset_id` asset id to split, optional. Omit or set to 0 to split BEAM coins. Present starting from v5.0 and can be used only after Fork 2.
+* `asset_id` asset id to split, optional. Omit or set to 0 to split BEAM coins. Present starting from v5.0 and can be used only after Fork 2. If `asset_id` is non-zero assets must be enabled (`--enable_assets`) or method would fail.
 
 ## tx_asset_issue
 
-Available from v5.0, can be used after Fork2.
+Available from v5.0, can be used after Fork2. Assets must be enabled (`--enable_assets`) or method would fail.
 
 Mints new asset coins. You must own the asset and info about the asset should be in a local database. Use [tx_asset_info](#tx_asset_info) to retrieve the latest asset info if necessary. Asset minting is free. You need to pay only regular transaction fee.
 
@@ -370,7 +370,7 @@ Returns transaction id or [error code](#api-errors-handling).
 
 ## tx_asset_consume
 
-Available from v5.0 and can be used after Fork2.
+Available from v5.0, can be used after Fork2. Assets must be enabled (`--enable_assets`) or method would fail.
 
 Burns existing asset coins. You must own the asset itself as well as asset coins to burn them. You cannot burn asset coins that belong to another wallet. Info about the asset should be in a local database. Use [tx_asset_info](#tx_asset_info) to retrieve the latest asset info if necessary. Asset coins burning is absolutely free. You need to pay only regular transaction fee.
 
@@ -411,7 +411,7 @@ Returns transaction id or [error code](#api-errors-handling).
 
 ## tx_asset_info
 
-Available from v5.0 and can be used after Fork2.
+Available from v5.0, can be used after Fork2. Assets must be enabled (`--enable_assets`) or method would fail.
 
 Retrieve full info about any registered asset and save in a local database. If asset has been unregistered or has been never registered transaction would fail. After transaction is completed you can use [get_asset_info](#get_asset_info) to read/get asset info from the local database.
 
@@ -502,7 +502,8 @@ Removes transaction from the local history. Cannot remove running transaction
 Returns `true` if the transaction was successfully deleted or [error code](#api-errors-handling) with the reason.
 
 ## tx_status
-Get status & extended information about a single transaction by its transaction id. The example below is given for a simple transaction. Different transaction types have different status records. Consult [tx_list](#tx_list) method description for details.
+
+Get status & extended information about a single transaction by its transaction id. The example below is given for a simple transaction. Different transaction types have different status records. Consult [tx_list](#tx_list) method description for details. This method can be called for previously started asset-involving transactions even if assets are not enabled in the current session. 
  
 `-->`
 ```json
@@ -573,9 +574,9 @@ Get the transactions list.
 * `count` optional, number of transactions to get. By default, all transactions are returned.
 * `skip` number of transactions to skip, 0 by default.
 
-If assets are not enabled, the method returns only BEAM transactions. To get asset transactions you should enable assets.
+If assets are not enabled, the method returns only BEAM transactions. To get asset transactions you should enable assets (`--enable_assets`).
 
-* `filter.asset_id` return only asset transactions with given asset id. Present starting from v5.0. Assets should be enabled.
+* `filter.asset_id` return only asset transactions with given asset id. Present starting from v5.0. If assets are not enabled and `filter.asset_id` is non-zero nothing would be returned.
 
 `<--`
 ```json
@@ -815,7 +816,7 @@ Get list of all unlocked UTXOs.
 }
 ```
 
-* `asset_id` asset id if coin belongs to an asset and 0 for BEAM coins. By default method returns only BEAM coins. To get asset coins assets should be enabled.
+* `asset_id` asset id if coin belongs to an asset and 0 for BEAM coins. By default method returns only BEAM coins. To get asset coins assets should be enabled (`--enable_assets`)
 * `filter.asset_id` return only asset coins with given asset id, 0 for BEAM coins. Present starting from v5.0. Assets should be enabled.
 
 `-->`
@@ -859,7 +860,7 @@ Get list of all unlocked UTXOs.
 
 ## get_asset_info
 
-Read asset info from local database. Asset info can be refreshed using [tx_asset_info](#tx_asset_info). It is also automatically refreshed during asset transactions (but not always) to ensure that asset operations are safe.
+Read asset info from local database. Asset info can be refreshed using [tx_asset_info](#tx_asset_info). It is also automatically refreshed during asset transactions (but not always) to ensure that asset operations are safe. This method can be called even if assets are not enabled. 
 
 `-->`
 ```json
@@ -1167,7 +1168,7 @@ Calculates change for given `amount`
 where
 
 * `amount` is a requested amount we are going to send
-* `asset_id` asset id of the requested amount
+* `asset_id` optional asset id of the requested amount. Default is 0 (BEAM). This method can be used for non-BEAM coins even if assets are not enabled.
 * `fee` explicit fee in GROTHs chosen by the user
 * `asset_change` change amount for requested `asset_id`
 * `change` change in for BEAM. `asset_change` and `change` are equal if `asset_id == 0`, i.e. BEAM
