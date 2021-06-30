@@ -713,7 +713,7 @@ Get current wallet status.
 * `locked` not used at the moment, ignore
 * `difficulty` the latest blockchain PoW difficulty
 
-Starting from v5.0 assets support has been added. This slightly changes API response: totals array is added which provides amounts for each assets including BEAM (asset id 0). To get the totals array assets should be enabled.
+Starting from v5.0 assets support has been added. This slightly changes API response: totals array is added which provides amounts for each assets including BEAM (asset id 0). To get the totals array assets should be enabled (`--enable_assets`).
 
 `-->`
 ```json
