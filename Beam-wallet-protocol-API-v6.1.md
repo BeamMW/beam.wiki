@@ -718,7 +718,9 @@ Get current wallet status.
 	{
 	    "current_height" : 1055,
 	    "current_state_hash" : "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
+            "current_state_timestamp": 1625060769,
 	    "prev_state_hash" : "bd39333a66a8b7cb3804b5978d42312c841dbfa03a1c31fc2f0627eeed6e43f2",
+            "is_in_sync": true,
 	    "available": 100500,
 	    "receiving": 123,
 	    "sending": 0,
@@ -733,6 +735,8 @@ Get current wallet status.
 * `maturing` sum of UTXOs currently maturing
 * `locked` not used at the moment, ignore
 * `difficulty` the latest blockchain PoW difficulty
+* `current_state_timestamp` is a UNIX timestamp in seconds
+* `is_in_sync` true is wallet is in sync with blockchain
 
 Starting from v5.0 assets support has been added. This slightly changes API response: totals array is added which provides amounts for each assets including BEAM (asset id 0). To get the totals array assets should be enabled (`--enable_assets`).
 
@@ -753,7 +757,9 @@ Starting from v5.0 assets support has been added. This slightly changes API resp
   "result": {
     "current_height" : 1055,
     "current_state_hash" : "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
+    "current_state_timestamp": 1625060769,
     "prev_state_hash" : "bd39333a66a8b7cb3804b5978d42312c841dbfa03a1c31fc2f0627eeed6e43f2",
+    "is_in_sync": true,
     "available": 100500,
     "receiving": 123,
     "sending": 0,
