@@ -8,7 +8,7 @@
 
 ### Changed methods
 
-- [wallet_status](#wallet_status) now returns `is_in_sync` & `timestamp`
+- [wallet_status](#wallet_status) - returns additional `is_in_sync` & `timestamp` fields
 
 ## API Error codes
 
