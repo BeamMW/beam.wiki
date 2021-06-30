@@ -218,7 +218,7 @@ To get the list of the possible error codes check the respective API version.
 
 v6.0+ API implements confidential assets support. To ensure backward compatibility by default API does not return asset entities (coins, blances, txs &c). Asset operations (send, receive, issue, consume &c.) are disabled as well. Also all incoming/outgoing transactions that involve assets would be rejected by the Wallet API as well. If you do not enable assets support your old code should be able to use new API without any changes.
 
-_**To enable assets start your API server with the `--enable_assets` option or set this flag to true in the config file. **_
+**To enable assets start your API server with the `--enable_assets` option or set this flag to true in the config file.**
 
 Methods that can return asset entities (for example `wallet_status` or `get_utxo`) do not return them by default even if assets support is enabled via `--enable-assets` and stick to BEAM only. You need to add `parms:{"assets":true}` to get asset coins/balances/&c. Check respective methods description to get more info.
 
