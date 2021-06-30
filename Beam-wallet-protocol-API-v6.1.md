@@ -1,5 +1,7 @@
 ## What's new in v6.1
 
+- Wallet is now able to send change events such as state changed, transaction changed &c.
+
 ### New methods
 
 - [get_version](#get_version)
@@ -9,6 +11,10 @@
 ### Changed methods
 
 - [wallet_status](#wallet_status) - returns additional `is_in_sync`, `current_state_timestamp` & `prev_state_timestamp` fields
+
+### New events
+
+- ev_state_changed
 
 ## API Error codes
 
