@@ -220,7 +220,7 @@ v6.0+ API implements confidential assets support. To ensure backward compatibili
 
 **To enable assets start your API server with the `--enable_assets` option or set this flag to true in the config file.**
 
-Methods that can return asset entities (for example `wallet_status` or `get_utxo`) might have different return format if assets are enabled. Please check the respective method's documentation for details.
+Methods that can return asset entities (for example `wallet_status` or `get_utxo`) might have different return format if assets are enabled. Please check the respective methods' documentation for details.
 
 In most method responses responses an additional `asset_id` field is returned by default even if assets support is not enabled. It is always 0 for BEAM and can be safely ignored.
 
