@@ -1309,18 +1309,64 @@ In this case the following sequence of events would be generated:
   "jsonrpc": "2.0",
   "result": {
     "current_height": 105,
-    "current_state_hash": "c020be883fb974f9309cd669ee0d2d4fcf557d871946d9aba440d7a06faa0433",
+    "current_state_hash": "76de9b9bcbc1b1a4775d54f2b98c3edc222f5a86698209200e459043fe218a29",
     "current_state_timestamp": 1625146903,
     "done": 0,
     "is_in_sync": true,
-    "prev_state_hash": "6a7a22c448ffbe49d04deb4079695e4dd550fba9b44c160619329f52481799e5",
+    "prev_state_hash": "3a2a3bd55615d3de86b86c920f715ad47973be7dbc2fde2d4c39b937e96177e1",
     "tip_height": 106,
-    "tip_prev_state_hash": "c020be883fb974f9309cd669ee0d2d4fcf557d871946d9aba440d7a06faa0433",
-    "tip_state_hash": "ecd126de9a13ba77197bca48f69559b965a2588893a44a7adf58fa61c130fd25",
+    "tip_prev_state_hash": "76de9b9bcbc1b1a4775d54f2b98c3edc222f5a86698209200e459043fe218a29",
+    "tip_state_hash": "7bb40b96ee4606c3e8f085aa633b66c14f041178142eb1077521621cde47e3b1",
     "tip_state_timestamp": 1625146951,
     "total": 1
   }
 }
 ```
 
-API tells that there is 1 new block to sync (`total` is 1) and nothing has been yet done (`done` is 0). Current height is 105 (`current_height`), target height is 106 (`tip_height`) and our wallet is still in a 'synce tolerance range' (`is_in_sync` is true). If `is_in_sync` is false all the requested/pending transaction would be delayed until the wallet is synced.
+In event 1 API tells that there is 1 new block to sync (`total` is 1) and nothing has been yet done (`done` is 0). Current height is 105 (`current_height`), target height is 106 (`tip_height`) and our wallet is still in a 'synce tolerance range' (`is_in_sync` is true). If `is_in_sync` is false all the requested/pending transaction would be delayed until the wallet is synced.
+
+`2. <--`
+```json
+{
+  "id": "ev_sync_progress",
+  "jsonrpc": "2.0",
+  "result": {
+    "current_height": 105,
+    "current_state_hash": "76de9b9bcbc1b1a4775d54f2b98c3edc222f5a86698209200e459043fe218a29",
+    "current_state_timestamp": 1625146903,
+    "done": 1,
+    "is_in_sync": true,
+    "prev_state_hash": "3a2a3bd55615d3de86b86c920f715ad47973be7dbc2fde2d4c39b937e96177e1",
+    "tip_height": 106,
+    "tip_prev_state_hash": "76de9b9bcbc1b1a4775d54f2b98c3edc222f5a86698209200e459043fe218a29",
+    "tip_state_hash": "7bb40b96ee4606c3e8f085aa633b66c14f041178142eb1077521621cde47e3b1",
+    "tip_state_timestamp": 1625146951,
+    "total": 1
+  }
+}
+```
+
+In event 2 API tells that 1 block has been downloaded (`done` is 1) and since `total` is 1 too we can conclude that everything is downloaded now though state is not yet processed and wallet state has not yet moved to the next block (`current_height` is still not changed and is 105).
+
+`3. <--`
+```json
+{
+  "id": "ev_sync_progress",
+  "jsonrpc": "2.0",
+  "result": {
+    "current_height": 106,
+    "current_state_hash": "7bb40b96ee4606c3e8f085aa633b66c14f041178142eb1077521621cde47e3b1",
+    "current_state_timestamp": 1625146903,
+    "done": 0,
+    "is_in_sync": true,
+    "prev_state_hash": "76de9b9bcbc1b1a4775d54f2b98c3edc222f5a86698209200e459043fe218a29",
+    "tip_height": 106,
+    "tip_prev_state_hash": "76de9b9bcbc1b1a4775d54f2b98c3edc222f5a86698209200e459043fe218a29",
+    "tip_state_hash": "7bb40b96ee4606c3e8f085aa633b66c14f041178142eb1077521621cde47e3b1",
+    "tip_state_timestamp": 1625146951,
+    "total": 0
+  }
+}
+```
+
+In event 3 API tells that the wallet state is moved to the last tip (`total` == `done` == 0 AND `tip_state_hash` == `current_state_hash` AND `tip_height` == `current_height`). 
