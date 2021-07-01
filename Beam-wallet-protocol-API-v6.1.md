@@ -14,7 +14,7 @@
 
 ### New events
 
-- ev_state_changed
+- [ev_sync_progress](#ev_sync_progress)
 
 ## API Error codes
 
@@ -1292,3 +1292,35 @@ Returns version info
 
 * `api_xxx` API version info
 * `beam_xxx` BEAM version info on top of which API is built (https://github.com/BeamMW/beam)
+
+## ev_sync_progress
+
+Event is generated while wallet is being synced with the blockchain. Let's consider the following situation:
+
+- current wallet height is 105'158
+- block 105'158 has been just mined
+
+In this case the following sequence of events would be generated:
+
+`1. <--`
+```json
+{
+  id: 'ev_sync_progress',
+  jsonrpc: '2.0',
+  result: {
+    current_height: 105158,
+    current_state_hash: 'c020be883fb974f9309cd669ee0d2d4fcf557d871946d9aba440d7a06faa0433',
+    current_state_timestamp: 1625146903,
+    done: 0,
+    is_in_sync: true,
+    prev_state_hash: '6a7a22c448ffbe49d04deb4079695e4dd550fba9b44c160619329f52481799e5',
+    tip_height: 105159,
+    tip_prev_state_hash: 'c020be883fb974f9309cd669ee0d2d4fcf557d871946d9aba440d7a06faa0433',
+    tip_state_hash: 'ecd126de9a13ba77197bca48f69559b965a2588893a44a7adf58fa61c130fd25',
+    tip_state_timestamp: 1625146951,
+    total: 1
+  }
+}
+```
+
+API tells that there are new block to sync (`total` is 1) and nothing has been yet done (`done` is 0). Current height is 105'158 and it is in a 'synce tolerance range' (`is_in_sync` is true)
