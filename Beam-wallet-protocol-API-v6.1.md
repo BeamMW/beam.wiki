@@ -1346,7 +1346,7 @@ In event 1 API tells that there is 1 new block to sync (`total` is 1) and nothin
 }
 ```
 
-In event 2 API tells that 1 block has been downloaded (`done` is 1) and since `total` is 1 too we can conclude that everything is downloaded now though state is not yet processed and wallet state has not yet moved to the next block (`current_height` is still not changed and is 105).
+In event 2 API tells that 1 block has been downloaded (`done` is 1) and since `total` is 1 too we can conclude that everything is downloaded now though not yet processed and wallet state has not yet moved to the next block (`current_height` is still not changed and is 105).
 
 `3. <--`
 ```json
