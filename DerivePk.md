@@ -17,3 +17,13 @@ Generates a public key derived from given `ID`
 * none
 
 ## Example 
+
+```C++
+
+// suppose we have GetContractID() which returns our contract ID 
+ContractID cid = GetContractID();
+PubKey key;
+Env::DerivePk(key, &cid, sizeof(cid));
+// at this point key contains public key derived from cid
+
+```
