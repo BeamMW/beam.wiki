@@ -261,3 +261,4 @@ uint8_t AssetEmit(AssetID aid, Amount amount, uint8_t bEmit);
     // Note: The emitted/burned asset is NOT automatically added/subtracted to/from the current transaction. It's only locked/unlocked to the current contract.
     // To move it to the current transaction call FundsLock() / FundsUnlock() explicitly.
 ```
+# Application-only functions
