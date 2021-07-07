@@ -1,4 +1,4 @@
-# Env::DocCloseGroup
+# Env::DocAddText
 
 ```C++
 void DocAddText(const char* szID , const char* val);
