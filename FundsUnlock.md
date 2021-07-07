@@ -4,7 +4,6 @@
 void FundsUnlock(AssetID aid , Amount amount);
 ```
 Unlocks the specified `amount` of asset specified by `aid` to the current transaction
-    // Will Halt() if the contract doesn't currently have sufficient amount of this asset locked.
 
 ## Parameters
 * `aid `  : asset id 
