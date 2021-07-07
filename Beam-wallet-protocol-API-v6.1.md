@@ -1374,7 +1374,7 @@ In event 3 API tells that the wallet state is moved to the last tip (`total` == 
 
 ## ev_system_state
 
-Generated when wallet state moves to the next state, i.e. new block is mined and wallet has downloaded, acknowledged and processed it.
+Generated when wallet moves to the next state, i.e. new block is mined and wallet has downloaded, acknowledged and processed it.
 
 `<--`
 ```json
