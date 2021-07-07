@@ -1422,6 +1422,7 @@ Generated when wallet moves to the next state, for example when new block is min
 ## ev_addrs_changed
 
 Event is generated when any address is changed/removed/updated &c.
+
 `<--`
 ```json
 {
