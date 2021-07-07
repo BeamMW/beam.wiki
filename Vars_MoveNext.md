@@ -17,8 +17,6 @@ Reads the next variable specified by `iSlot`
 * 1 if successful
 * 0 otherwise
 
-* `nVal` receives the exact size of the value
-
 ## Notes
 * the slot number should be obtained with [Vars_Enum](Vars_Enum) function
 * this function copies `nKey` bytes to `pKey` and then overrides `nKey` with exact size of the key
