@@ -3,7 +3,7 @@
 ```C++
 void CallFar(const ContractID& cid , uint32_t iMethod , void* pArgs , uint32_t nArgs , uint8_t bInheritContext);
 ```
-Calls the contract specified by `cid`. Invoke method `iMethod` with arguments specified by `pArgs`
+Calls the contract specified by `cid`. Invokes method `iMethod` with arguments specified by `pArgs`
 
 ## Parameters
 * `cid`  : id of the contact to be called
