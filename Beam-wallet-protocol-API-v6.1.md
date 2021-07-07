@@ -1294,6 +1294,8 @@ Returns version info
 
 ## API Events
 
+API generates the following events:
+
 - [ev_sync_progress](#ev_sync_progress)
 - [ev_system_state](#ev_system_state)
 
