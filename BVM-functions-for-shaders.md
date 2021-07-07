@@ -178,101 +178,28 @@ void Secp_Point_mul_H(Secp_point& dst, const Secp_scalar& s, AssetID aid);
 ```
 
 # Contract-only functions
-* [LoadVar](LoadVar)
+
+## General
+* [LoadVar](LoadVar) 
 * [SaveVar](SaveVar)
 * [EmitLog](EmitLog)
+
+## Cross-contract
 * [CallFar](CallFar)
 * [get_CallDepth](get_CallDepth)
 * [get_CallerCid](get_CallerCid)
+* [RefAdd](RefAdd)
+* [RefRelease](RefRelease)
+
+## Funds and signature management
 * [AddSig](AddSig)
 * [FundsLock](FundsLock)
 * [FundsUnlock](FundsUnlock)
-* [RefAdd](RefAdd)
-* [RefRelease](RefRelease)
+
+## Asset management
 * [AssetCreate](AssetCreate)
 * [AssetEmit](AssetEmit)
 * [AssetDestroy](AssetDestroy)
 
-## General
-```C++
-uint32_t SaveVar(const void* pKey, uint32_t nKey, const void* pVal, uint32_t nVal, uint8_t nType);
-    // Save the new value of the variable denoted by {nType, [pKey, nKey]}
-    // if nVal is zero then the variable is deleted
-    // Will Halt() if either variable key or value is invalid (too long).
-    // Returns the previous size of the value of the variable, or 0 if there was no such a variable
-    //
-    // Set nType to KeyTag::Internal for normal variables, or KeyTag::InternalStealth for 'hidden' (those are not stored in MMR).
-    // other variable types are not allowed read-only.
 
-uint32_t LoadVar(const void* pKey, uint32_t nKey, void* pVal, uint32_t nVal, uint8_t bStealth);
-    // Load the value of the contract variable denoted by {nType, [pKey, nKey]} into buffer pointed to by pVal.
-    // If the value is larger than nVal - it's truncated.
-    // Returns the actual (non-truncated) value size. Returns 0 if such a variable doesn't exist.
-    //
-    // nType can be anything. Means - the contract can read the auxiliary variables (such as total locked funds) that BVM uses for it.
-```
-
-## Cross-contract
-* [RefAdd](RefAdd)
-```C++
-void CallFar(const ContractID& cid, uint32_t iMethod, void* pArgs);
-    // Call the contract specified by cid. Invoke method iMethod with arguments specified by pArgs
-    // The pArgs must be a valid pointer to stack memory (heap or code segments are not allowed). Will Halt() otherwise.
-    //
-    // Note: the execution of the callee has full access to the stack and heap memory. Call only trusted contracts
-
-uint32_t get_CallDepth();
-    // Returns the current number of contracts in the call chain. (1 if this contract was invoked directly from a block/transaction)
-
-void get_CallerCid(uint32_t iCaller, ContractID& cid);
-    // Sets cid to the callee contract ID at the depth specified by iCaller
-    // Set iCaller==0 to get the current contract ID
-    // will Halt() if iCaller is invalid
-
-uint8_t RefAdd(const ContractID& cid);
-    // Adds explicit reference to the contract specified by cid
-    // Returns 1 if successful, 0 if the contract doesn't exist
-    // Can be called many times, the reference counter is increased appropriately
-
-uint8_t RefRelease(const ContractID& cid);
-    // Releases explicit reference to the contract specified by cid
-    // Will Halt() if there was no reference
-```
-
-## Funds and signature management
-
-```C++
-void AddSig(const PubKey& pubKey);
-    // Adds the specified public key to the list of signatures mandatory for the current transaction kernel.
-
-void FundsLock(AssetID aid, Amount amount);
-    // Locks the specified amount of asset specified by aid from the current transaction.
-
-void FundsUnlock(AssetID aid, Amount amount);
-    // Unlocks the specified amount of asset specified by aid to the current transaction.
-    // Will Halt() if the contract doesn't currently have sufficient amount of this asset locked.
-```
-
-## Asset management
-```C++
-AssetID AssetCreate(const void* pMeta, uint32_t nMeta);
-    // Creates a new asset type withe metadata specified by [pMeta, nMeta]
-    // Returns the resulting asset ID if successful. Returns 0 otherwise.
-    // Will fail in case of duplication (if this contract already created asset with this exact metadata)
-
-uint8_t AssetDestroy(AssetID aid);
-    // Destroys the asset type specified by aid.
-    // Will Halt() if asset specified by aid was not created by this contract
-    // Returns 1 if successful, 0 otherwise.
-    // Will fail if the asset can't be destroyed (not fully burned, lock time didn't elapse, etc.)
-
-uint8_t AssetEmit(AssetID aid, Amount amount, uint8_t bEmit);
-    // Emit or burn the specified amount of the specified asset type
-    // Will Halt() if asset specified by aid was not created by this contract
-    // Returns 1 if successful, 0 otherwise.
-    // Will fail in case of overflow (i.e. attempt to burn more than was emitted)
-    //
-    // Note: The emitted/burned asset is NOT automatically added/subtracted to/from the current transaction. It's only locked/unlocked to the current contract.
-    // To move it to the current transaction call FundsLock() / FundsUnlock() explicitly.
-```
 # Application-only functions
