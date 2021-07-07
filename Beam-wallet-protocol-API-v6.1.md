@@ -943,7 +943,7 @@ Returns full asset info or [error code](#api-errors-handling).
 * `refreshHeight` block at which asset information has been received. Please note, that all returned fields are valid only for this and previous blocks. In next blocks emission might change, asset become unregistered &c. Use [tx_asset_info](#tx_asset_info) to retrieve the most recent info.
 * `metadata_kv` true if metadata was parsed successfully as key=value pairs
 * `metadata_pairs` present only if `metadata_kv` is true, actual parsed key=value pairs
-* `metadata_std_min` true if metadata is k=v pairs and minimal necessary pairs are present, i.e. N(Name), UN(Unit Name), SN(Short Name), NTHUN (Smallest Unit Nmae)
+* `metadata_std_min` true if metadata is k=v pairs and minimal necessary pairs are present, i.e. N(Name), UN(Unit Name), SN(Short Name), NTHUN (Smallest Unit Name)
 * `metadata_std` true if metadata is k=v pairs and fully adheres to the [Asset Descriptor Specification](https://github.com/BeamMW/beam/wiki/Asset-Descriptor-v1.0
 
 ## generate_tx_id
