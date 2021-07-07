@@ -15,6 +15,7 @@
 ### New events
 
 - [ev_sync_progress](#ev_sync_progress)
+- [ev_system_state](#ev_system_state)
 
 ## API Error codes
 
@@ -1370,3 +1371,26 @@ In event 2 API tells that 1 block has been downloaded (`done` is 1) and since `t
 ```
 
 In event 3 API tells that the wallet state is moved to the last tip (`total` == `done` == 0 AND `tip_state_hash` == `current_state_hash` AND `tip_height` == `current_height`). 
+
+## ev_system_state
+
+Generated when wallet state moves to the next state, i.e. new block is mined and wallet has downloaded, acknowledged and processed it.
+
+`<--`
+```json
+{
+  id: "ev_system_state",
+  jsonrpc: "2.0",
+  result: {
+    current_height: 113738,
+    current_state_hash: "4bbf9eb9cc409ce17c49cc7952edfed7583e8636e3e5d84b2034779034cb439c",
+    current_state_timestamp: 1625663362,
+    is_in_sync: true,
+    prev_state_hash: "4995999f065eb5f04687fe9a43b93d7e344e99d17f2e2703260904f70aabfbd0",
+    tip_height: 113738,
+    tip_prev_state_hash: "4995999f065eb5f04687fe9a43b93d7e344e99d17f2e2703260904f70aabfbd0",
+    tip_state_hash: "4bbf9eb9cc409ce17c49cc7952edfed7583e8636e3e5d84b2034779034cb439c",
+    tip_state_timestamp: 1625663362
+  }
+}
+```
