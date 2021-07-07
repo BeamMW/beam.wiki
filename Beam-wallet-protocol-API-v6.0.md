@@ -68,14 +68,14 @@ Creates new receiver address.
 `-->`
 ```json
 {
-    "jsonrpc" : "2.0", 
-    "id" : 1,
-    "method" : "create_address", 
-    "params" :
+    "jsonrpc": "2.0", 
+    "id": 1,
+    "method": "create_address", 
+    "params":
     {
         "type": "regular",
-        "expiration" : "auto",
-        "comment" : "John Smith",
+        "expiration": "auto",
+        "comment": "John Smith",
         "new_style_regular" : true
     }
 }
