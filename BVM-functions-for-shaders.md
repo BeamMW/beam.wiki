@@ -178,6 +178,20 @@ void Secp_Point_mul_H(Secp_point& dst, const Secp_scalar& s, AssetID aid);
 ```
 
 # Contract-only functions
+* [LoadVar](LoadVar)
+* [SaveVar](SaveVar)
+* [EmitLog](EmitLog)
+* [CallFar](CallFar)
+* [get_CallDepth](get_CallDepth)
+* [get_CallerCid](get_CallerCid)
+* [AddSig](AddSig)
+* [FundsLock](FundsLock)
+* [FundsUnlock](FundsUnlock)
+* [RefAdd](RefAdd)
+* [RefRelease](RefRelease)
+* [AssetCreate](AssetCreate)
+* [AssetEmit](AssetEmit)
+* [AssetDestroy](AssetDestroy)
 
 ## General
 ```C++
