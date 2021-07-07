@@ -1292,7 +1292,7 @@ Returns version info
 * `api_xxx` API version info
 * `beam_xxx` BEAM version info on top of which API is built (https://github.com/BeamMW/beam)
 
-#API Events
+## API Events
 
 - [ev_sync_progress](#ev_sync_progress)
 - [ev_system_state](#ev_system_state)
