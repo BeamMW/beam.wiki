@@ -1,4 +1,5 @@
 [Home](Home)<br>
+
 **API**
 * [Mining](https://github.com/BeamMW/beam/wiki/Beam-mining-protocol-API-(Stratum))
 * [Wallet](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API)
