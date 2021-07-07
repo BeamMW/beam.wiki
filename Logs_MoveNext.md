@@ -1,13 +1,8 @@
 # Env::Logs_MoveNext
 
 ```C++
-uint8_t Logs_MoveNext(uint32_t iSlot,
-                      void* pKey,
-                      uint32_t& nKey,
-                      void* pVal,
-                      uint32_t& nVal,
-                      HeightPos& pos,
-                      uint8_t nRepeat);
+uint8_t Logs_MoveNext(uint32_t iSlot, void* pKey, uint32_t& nKey,
+                      void* pVal, uint32_t& nVal, HeightPos& pos, uint8_t nRepeat);
 ```
 Reads the next variable specified by `iSlot`
 
