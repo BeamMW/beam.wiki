@@ -1,7 +1,8 @@
 # Env::VarGetProof
 
 ```C++
-uint32_t VarGetProof(const void* pKey , uint32_t nKey , const void** ppVal , uint32_t* pnVal , const Merkle::Node** ppProof);
+uint32_t VarGetProof(const void* pKey , uint32_t nKey ,
+                     const void** ppVal , uint32_t* pnVal , const Merkle::Node** ppProof);
 ```
 Gets Merkle proof for the variable with given key
 
