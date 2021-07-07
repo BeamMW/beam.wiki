@@ -16,7 +16,9 @@
 
 - [ev_sync_progress](#ev_sync_progress)
 - [ev_system_state](#ev_system_state)
+- [ev_addrs_changed](#ev_addrs_changed)
 - [ev_asset_changed](#ev_asset_changed)
+
 
 ## API Error codes
 
@@ -1313,6 +1315,7 @@ API generates the following events:
 
 - [ev_sync_progress](#ev_sync_progress)
 - [ev_system_state](#ev_system_state)
+- [ev_addrs_changed](#ev_addrs_changed)
 - [ev_asset_changed](#ev_asset_changed)
 
 ## ev_sync_progress
@@ -1415,6 +1418,52 @@ Generated when wallet moves to the next state, for example when new block is min
   }
 }
 ```
+
+## ev_addrs_changed
+
+Event is generated when any address is changed/removed/updated &c.
+`<--`
+```json
+{
+  "id": "ev_addrs_changed",
+  "jsonrpc": "2.0",
+  "result": {
+      "change": 3,
+      "change_str": "reset",
+      "addrs": [
+          {
+              "address": "8xQnvWwS78RsbXmvV1wm2Spkye76z...",
+              "category": "",
+              "comment": "",
+              "create_time": 1553174321,
+              "duration": 1520,
+              "expired": true,
+              "own": true,
+              "own_id": 16730903,
+              "own_id_str": "16730903",
+              "identity": "2d8738b0424ad50631e902fab655e7e1795fbb8d92d47c4c8df7336870fcadf5",
+              "type": "offline",
+              "wallet_id": "22813f28ae198b1aa28aed3d0dc69a7c75f0a3c8b72c5950c997d0a569e74f90b61"
+          },
+          {
+              "address": "19e6ce53a137a1aa59ef19538c181acc5cd06cbfc7b985901345328786f8ae300a7",
+              "category": "",
+              "create_time": 1553174321,
+              "duration": 1520,
+              "expired": true,
+              "comment": "",
+              "own": true,
+              "own_id": 16730903,
+              "own_id_str": "16730903",
+              "identity": "9d99a7e3d1a6a73fbfa01efe63020135654f7b1561d65c74266fe9db6e80b096",
+              "type": "regular",
+              "wallet_id": "19e6ce53a137a1aa59ef19538c181acc5cd06cbfc7b985901345328786f8ae300a7"
+          }
+      ]
+  }
+}
+```
+
 
 ## ev_asset_changed
 
