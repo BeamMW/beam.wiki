@@ -62,7 +62,8 @@ API has the following methods:
 If you build `wallet-api` with `BEAM_ATOMIC_SWAP_SUPPORT` then you can use additional [SWAP API methods](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-SWAP-API-(BETA)).
 
 ## create_address
-Creates new receiver regular address with given comment and expiration.
+
+Creates new receiver address.
 
 `-->`
 ```json
@@ -86,7 +87,7 @@ Creates new receiver regular address with given comment and expiration.
   * `public_offline` - address for donation, could be used as many times as you wish
   * `regular_new` - since v6.0, regular new-style address (base58), this address has SBBS internally 
 
-  Details of address types are described [in this document](https://github.com/BeamMW/beam/wiki/Lelantus-CLI). Since v6.0, UI gives the sender an opportunity to choose between regular and offline send operation and the default address type provided via the "receive" UI dialog is an `offline` address with `offline_payments=1`
+  Details of some address types are described [in this document](https://github.com/BeamMW/beam/wiki/Lelantus-CLI). Since v6.0, UI gives the sender an opportunity to choose between regular and offline send operation and the default address type provided via the "receive" UI dialog is an `offline` address with `offline_payments=1`
 
 * `expiration` 
   * before v6.0 can be `expired/never/24h`. 
@@ -98,9 +99,9 @@ Creates new receiver regular address with given comment and expiration.
 
 * `new_style_regular` - if this flag is `true` new style base58 address will be returned otherwise hexadecimal string will be returned, this option is ignored for the types different `regular`. `type=regular` + `new_style_regular=true` = `type=regular_new`.
 
-* `offline_payments` - number of offline payments embedded into an `offline` address, default value is `10`. Valid only for the `type=offline`.
+* `offline_payments` - number of offline payments embedded into an `offline` address, default value is `1`. Valid only for the `type=offline`.
 
-All these address types could be passed as `address` parameter of the [send](#tx_send) method and/or used with the cli/UI. `--enable_lelantus` should be used in the command line of the `wallet-api` to enable sending/receiving using `offline`, `max_privacy` and `public_offline` transactions.
+All these address types could be passed as `address` parameter of the [send](#tx_send) method and/or used with the cli/UI. `--enable_lelantus` should be used in the command line of the `wallet-api` to enable sending/receiving using `offline`, `max_privacy` and `public_offline` transactions. To generate `offline`/`max_privacy`/`public_offline` addresses API must be connected to the own node (node with the wallet's viewer key).
 
 `<--`
 ```json
