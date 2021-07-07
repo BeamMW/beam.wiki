@@ -144,14 +144,8 @@ Just a simple validations, checks if the address isn't garbage and belongs to ou
 }
 ```
 
-* `type` since v6.0, the type of address, possible values are
-  * `regular` - regular old-style address, default
-  * `offline` 
-  * `max_privacy`
-  * `public_offline`
-  * `regular_new` (base58)
-
-* `payments` the number of payments left in case of `offline` 
+* `type` type of address. Check [create_address](#create_address) for details
+* `payments` number of offline payments left for the `offline` address
 
 ## addr_list
 Get all the addresses in the wallet. 
