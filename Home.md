@@ -1,5 +1,5 @@
 
-# Current version: Eager Electron 6.0.11638
+# Current version: Fierce Fermion 6.0.11638
 
 Download latest binaries here: https://www.beam.mw/downloads
 
