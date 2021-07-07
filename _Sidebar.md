@@ -7,5 +7,5 @@
     * [version 6.1](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v6.1)
 * [Explorer](https://github.com/BeamMW/beam/wiki/Beam-Node-Explorer-API)
 * [BVM](https://github.com/BeamMW/beam/wiki/BVM-functions-for-shaders)
-   * [Contact only funtions](https://github.com/BeamMW/beam/wiki/BVM-functions-for-shaders#contract-only-functions)
+   * [Contract only funtions](https://github.com/BeamMW/beam/wiki/BVM-functions-for-shaders#contract-only-functions)
    * [Application only funtions](https://github.com/BeamMW/beam/wiki/BVM-functions-for-shaders#application-only-functions)
