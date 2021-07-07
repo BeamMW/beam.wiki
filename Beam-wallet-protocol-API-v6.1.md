@@ -7,7 +7,6 @@
 - [get_version](#get_version)
 - [ev_subscribe](#ev_subscribe)
 - [ev_unsubscribe](#ev_unsubscribe)
-- [ev_asset_changed](#ev_asset_changed)
 
 ### Changed methods
 
@@ -18,6 +17,7 @@
 
 - [ev_sync_progress](#ev_sync_progress)
 - [ev_system_state](#ev_system_state)
+- [ev_asset_changed](#ev_asset_changed)
 
 ## API Error codes
 
@@ -1417,7 +1417,7 @@ Generated when wallet moves to the next state, for example when new block is min
 }
 ```
 
-## ev_sync_progress
+## ev_asset_changed
 
 Event is generated when asset is changed, i.e. metadata refreshed or metadata dropped due to asset delisting or internal metadata processing error. 
 
