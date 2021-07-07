@@ -204,15 +204,19 @@ void Secp_Point_mul_H(Secp_point& dst, const Secp_scalar& s, AssetID aid);
 
 # Application-only functions
 
+## Variable management
 * [Vars_Enum](Vars_Enum)
 * [Vars_MoveNext](Vars_MoveNext)
 * [Vars_Close](Vars_Close)
 * [VarGetProof](VarGetProof)
+## Log management
 * [Logs_Enum](Logs_Enum)
 * [Logs_MoveNext](Logs_MoveNext)
 * [Logs_Close](Logs_Close)
 * [LogGetProof](LogGetProof)
+## Key management
 * [DerivePk](DerivePk)
+## Application response
 * [DocAddGroup](DocAddGroup)
 * [DocCloseGroup](DocCloseGroup)
 * [DocAddText](DocAddText)
@@ -225,4 +229,5 @@ void Secp_Point_mul_H(Secp_point& dst, const Secp_scalar& s, AssetID aid);
 * [DocGetNum32](DocGetNum32)
 * [DocGetNum64](DocGetNum64)
 * [DocGetBlob](DocGetBlob)
+## Transaction management
 * [GenerateKernel](GenerateKernel)
