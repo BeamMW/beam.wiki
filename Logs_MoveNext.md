@@ -1,12 +1,18 @@
 # Env::Logs_MoveNext
 
 ```C++
-uint8_t Logs_MoveNext(uint32_t iSlot , void* pKey , uint32_t& nKey , void* pVal , uint32_t& nVal , HeightPos& pos , uint8_t nRepeat);
+uint8_t Logs_MoveNext(uint32_t iSlot,
+                      void* pKey,
+                      uint32_t& nKey,
+                      void* pVal,
+                      uint32_t& nVal,
+                      HeightPos& pos,
+                      uint8_t nRepeat);
 ```
 Reads the next variable specified by `iSlot`
 
 ## Parameters
-* `iSlot` : enumeration slot returned by [Vars_Enum](Vars_Enum)
+* `iSlot` : enumeration slot returned by [Logs_Enum](Logs_Enum)
 * `pKey` : pointer to the key buffer
 * `nKey` : the size of the key buffer
 * `pVal` : pointer to the value buffer
