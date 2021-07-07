@@ -216,7 +216,7 @@ void Secp_Point_mul_H(Secp_point& dst, const Secp_scalar& s, AssetID aid);
 * [LogGetProof](LogGetProof)
 ## Key management
 * [DerivePk](DerivePk)
-## Application response
+## Application JSON response
 * [DocAddGroup](DocAddGroup)
 * [DocCloseGroup](DocCloseGroup)
 * [DocAddText](DocAddText)
