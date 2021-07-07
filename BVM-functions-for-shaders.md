@@ -199,6 +199,7 @@ uint32_t LoadVar(const void* pKey, uint32_t nKey, void* pVal, uint32_t nVal, uin
 ```
 
 ## Cross-contract
+* [RefAdd](RefAdd)
 ```C++
 void CallFar(const ContractID& cid, uint32_t iMethod, void* pArgs);
     // Call the contract specified by cid. Invoke method iMethod with arguments specified by pArgs
