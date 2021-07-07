@@ -9,7 +9,7 @@ Releases explicit reference to the contract specified by `cid`
 * `cid `  : id of the contract we want to release
 
 ## Return value
-* none
+* always 1
 
 ## Notes
 * will `Halt()` if there is no reference
