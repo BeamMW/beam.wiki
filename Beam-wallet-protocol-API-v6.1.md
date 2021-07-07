@@ -11,6 +11,7 @@
 ### Changed methods
 
 - [wallet_status](#wallet_status) returns additional `is_in_sync` & `current_state_timestamp` fields
+- [get_asset_info](#get_asset_info) returns additional `metadata_kv`, `metadata_std_min`, `metadata_std` & `metadata_pairs` fields
 
 ### New events
 
@@ -916,7 +917,17 @@ Read asset info from local database. Asset info can be refreshed using [tx_asset
         "emission_str": "2000000000",
         "isOwned": 1,
         "lockHeight": 39,
-        "metadata": "STD:N=NAME;SN=SNM;UN=UNIT;NTHUN=NTHUNIT",
+        "metadata": "STD:SCH_VER=1;N=YAN Coin;SN=YAN;UN=Yan;NTHUN=Yanik",
+        "metadata_kv": true,
+        "metadata_pairs": {
+            "N": "YAN Coin",
+            "NTHUN": "Yanik",
+            "SCH_VER": "1",
+            "SN": "YAN",
+            "UN": "Yan"
+        },
+        "metadata_std_min": true,
+        "metadata_std": true,
         "ownerId": "0ae08a49e018e98177774294107dc033790b87538e54a20e99c6b98f1dbd39ce",
         "refreshHeight": 927
     }
@@ -930,6 +941,10 @@ Returns full asset info or [error code](#api-errors-handling).
 * `isOwned` is 1 if you own this asset
 * `lockHeight` last block when asset emission turned to/from 0.
 * `refreshHeight` block at which asset information has been received. Please note, that all returned fields are valid only for this and previous blocks. In next blocks emission might change, asset become unregistered &c. Use [tx_asset_info](#tx_asset_info) to retrieve the most recent info.
+* `metadata_kv` true if metadata was parsed successfully as key=value pairs
+* `metadata_pairs` present only if `metadata_kv` is true, actual parsed key=value pairs
+* `metadata_std_min` true if metadata is k=v pairs and minimal necessary pairs are present, i.e. N(Name), UN(Unit Name), SN(Short Name), NTHUN (Smallest Unit Nmae)
+* `metadata_std` true if metadata is k=v pairs and fully adheres to the [Asset Descriptor Specification](https://github.com/BeamMW/beam/wiki/Asset-Descriptor-v1.0
 
 ## generate_tx_id
 Generates ID for a transaction.
