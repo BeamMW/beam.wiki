@@ -14,9 +14,9 @@ Loads the value of the contract variable denoted by `{nType, [pKey, nKey]}` into
 
 
 ## Return value
-the actual (non-truncated) value size or 0 if such a variable doesn't exist.
+* the actual (non-truncated) value size or 0 if such a variable doesn't exist.
 
 ## Notes
-If the value is larger than `nVal` - it's truncated.
+* If the value is larger than `nVal` - it's truncated.
 
 ## Example 
