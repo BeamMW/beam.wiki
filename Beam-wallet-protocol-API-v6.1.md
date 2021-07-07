@@ -1420,11 +1420,21 @@ Generated when wallet moves to the next state, for example when new block is min
 
 Event is generated when asset is changed, i.e. metadata refreshed or metadata dropped due to asset delisting or internal metadata processing error. 
 
-`Metadata dropped: <-`
+Metadata dropped: 
+`<-`
 ```json
-``
+{
+  "id": "ev_asset_changed",
+  "jsonrpc: "2.0",
+  "result": { 
+      "asset_id": 121, 
+      "dropped": true 
+  }
+}
+```
 
-`Metadata udated: <-`
+Metadata udated: 
+`<-`
 ```json
 ```
 
