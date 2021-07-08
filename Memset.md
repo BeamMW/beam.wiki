@@ -1,4 +1,4 @@
-# Env::Memcpy
+# Env::Memset
 
 ```C++
 void* Memset(void* pDst , uint8_t val , uint32_t size);
