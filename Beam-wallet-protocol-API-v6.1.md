@@ -1544,5 +1544,3 @@ Metadata updated:
 ```
 * `change`, `change_str` - check [ev_XXX_changed Events](#ev_xxx_changed-events) section for details
 * `assets` array of changed assets, most up to date meta. Check [get_asset_info](#get_asset_info) for more details
-
-For detailed fields description consult the [get_asset_info](#get_asset_info) method documentation.
