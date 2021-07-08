@@ -1320,7 +1320,7 @@ API generates the following events:
 - [ev_addrs_changed](#ev_addrs_changed)
 - [ev_asset_changed](#ev_asset_changed)
 
-## ex_XXX_changed Events
+## ev_XXX_changed Events
 
 These events are generated when some entity/set of entities are changed. Every `changed` event includes the following mandatory fields
 
@@ -1479,7 +1479,7 @@ Event is generated when any address is changed/removed/updated &c.
 }
 ```
 
-* change`, `change_str` - check [ex_XXX_changed Events](ex_xxx_changed-events) section for details
+* `change`, `change_str` - check [ev_XXX_changed Events](ev_XXX_changed Events) section for details
 * `addrs` - array of changed addresses
 
 ## ev_asset_changed
