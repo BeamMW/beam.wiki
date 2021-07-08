@@ -171,7 +171,8 @@ Just a simple validations, checks if the address isn't garbage and belongs to ou
 * `payments` number of offline payments left for the `offline` address
 
 ## addr_list
-Get all the addresses in the wallet. 
+Get addresses stored in the wallet database.
+
 `-->`
 ```json
 {
@@ -184,7 +185,7 @@ Get all the addresses in the wallet.
     }
 }
 ```
-* `own`, optional bool. Set to true to get only own addresses. By default is false.
+* `own`, optional bool. If `true` returns only own addresses, if `false` returns only peer addresses. By default is false.
 
 `<--`
 ```json
@@ -202,13 +203,19 @@ Get all the addresses in the wallet.
         "own": true,
         "own_id": 16730903,
         "own_id_str": "16730903",
-        "identity": "2d8738b0424ad50631e902fab655e7e1795fbb8d92d47c4c8df7336870fcadf5"
+        "identity": "2d8738b0424ad50631e902fab655e7e1795fbb8d92d47c4c8df7336870fcadf5",
+        "type": "regular",
+        "wallet_id": "29510b33fac0cb20695fd3b836d835451e600c4224d8fb335dc1a68271deb9b6b5b"
     }] 
 }
 ```
+
+* `address` token that should be distributed among users and used to send funds to
 * `own_id` unsigned 64 bit index used to generate given address
 * `own_id_str` string representation of index used to generate given address (for JavaScript)
 * `identity` identity linked to the given address.
+* `type` token type. Consult [create_address](#create_address) method for detailed description
+* `wallet_id` - Wallet ID (SBBS address) associated with the given token. This is the same as an SBBS address in CLI/UI. Note that not all token types have an associated SBBS address. For example non-own `max_privacy` addresses do not have `wallet_id`. While own `max_privacy` ones do it is recommended not to publish it. SBBS address can be safely published for `regular`, `regular_new` and `offline` addresses.
 
 ### Identity
 Starting from version 4.2 we introduce an additional entity in order to make transfer more reliable. It is called `identity`. The main goal of `identity` is to proof and ensure that transaction performs between claimed participants also it could be done using untrusted 3rd parties. The main scenario is _hardware wallet_ when host machine could be compromised, since it has ability to generate SBBS addresses, it can sign payment proof or accept transaction without need to ask hardware wallet about any secret, but if we give our identity to the other side (in addition to SBBS address), and this identity can be generated using hardware wallet only, then only hardware wallet can sign or approve transaction.
