@@ -148,7 +148,8 @@ Just a simple validations, checks if the address isn't garbage and belongs to ou
 * `payments` number of offline payments left for the `offline` address
 
 ## addr_list
-Get all the addresses in the wallet. 
+Get addresses stored in the wallet database.
+
 `-->`
 ```json
 {
@@ -161,7 +162,7 @@ Get all the addresses in the wallet.
     }
 }
 ```
-* `own`, optional bool. Set to true to get only own addresses. By default is false.
+* `own`, optional bool. If `true` returns only own addresses, if `false` returns only peer addresses. By default is false.
 
 `<--`
 ```json
@@ -185,6 +186,7 @@ Get all the addresses in the wallet.
     }] 
 }
 ```
+
 * `address` token that should be distributed among users and used to send funds to
 * `own_id` unsigned 64 bit index used to generate given address
 * `own_id_str` string representation of index used to generate given address (for JavaScript)
