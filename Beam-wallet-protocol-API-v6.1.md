@@ -1325,10 +1325,10 @@ API generates the following events:
 These events are generated when some entity/set of entities are changed. Every `changed` event includes the following mandatory fields
 
 * `change` - numerical change type, possible values are
-    * 0, added - newly added entities are in the array
-    * 1 - removed - removed entities are in the array
-    * 2 - updated - updated entities are in the array
-    * 3 - reset - discard all the previously stored entities, new ones are in the array
+    * `0`, `added` - newly added entities are in the array
+    * `1`, `removed` - removed entities are in the array
+    * `2`, `updated` - updated entities are in the array
+    * `3`, `reset` - discard all the previously stored entities, new ones are in the array
 * `change_str` - string representation of the `change` field, values are listed abov
 * array of changed entities (name differs based on the entity type)
 
