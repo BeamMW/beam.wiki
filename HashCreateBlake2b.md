@@ -4,8 +4,6 @@
 HashObj* HashCreateBlake2b(const void* pPersonal , uint32_t nPersonal , uint32_t nResultSize);
 ```
 Allocates the Blake-2B hash processor
-    // pPersonal, nPersonal - the hash personalization (opaque buffer)
-    // nResultSize - the expected hash result size
 
 ## Parameters
 * `pPersonal` : pointer to the memory buffer with hash personalization (opaque buffer)
