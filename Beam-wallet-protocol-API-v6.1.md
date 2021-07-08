@@ -1322,7 +1322,7 @@ API generates the following events:
 
 ## ev_XXX_changed Events
 
-These events are generated when some entity/set of entities are changed. Every `changed` event includes the following mandatory fields
+These events are generated when some entity/set of entities is changed. Every `changed` event includes the following mandatory fields
 
 * `change` - numerical change type, possible values are
     * `0`, `added` - newly added entities are in the array
