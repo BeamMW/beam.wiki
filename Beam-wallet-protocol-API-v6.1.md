@@ -1484,7 +1484,7 @@ Event is generated when any address is changed/removed/updated &c.
 
 ## ev_assets_changed
 
-Event is generated when asset is changed, i.e. metadata refreshed or metadata dropped due to asset delisting or internal metadata processing error. Note that metadata can be dropped while asset is still on chain but local metadata becomes invalid, for example in certain situations during rollback. If you have any asset coins in wallet but no valid metadata for a given asset id refresh it using [tx_asset_info](#tx_asset_info). Metadata is also automatically refreshed during the send/receive/issue/consume operations if necessary.
+Event is generated when an asset is changed, i.e. metadata refreshed or metadata dropped due to the asset delisting or internal metadata processing error. Note that metadata can be dropped while an asset is still on chain but local metadata becomes invalid, for example in certain situations during rollback. If you have any asset coins in wallet but no valid metadata for a given asset id refresh it using [tx_asset_info](#tx_asset_info). Metadata is also automatically refreshed during the send/receive/issue/consume operations if necessary.
 
 Metadata dropped: 
 
