@@ -1495,7 +1495,7 @@ Metadata dropped:
   "jsonrpc": "2.0",
   "result": { 
       "change": 3,
-      "change_str": "removed"
+      "change_str": "removed",
       "assets": [
          {"asset_id": 121}, 
          {"asset_id": 122} 
