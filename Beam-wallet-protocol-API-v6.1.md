@@ -17,7 +17,7 @@
 - [ev_sync_progress](#ev_sync_progress)
 - [ev_system_state](#ev_system_state)
 - [ev_addrs_changed](#ev_addrs_changed)
-- [ev_asset_changed](#ev_asset_changed)
+- [ev_assets_changed](#ev_assets_changed)
 
 
 ## API Error codes
@@ -1318,7 +1318,7 @@ API generates the following events:
 - [ev_sync_progress](#ev_sync_progress)
 - [ev_system_state](#ev_system_state)
 - [ev_addrs_changed](#ev_addrs_changed)
-- [ev_asset_changed](#ev_asset_changed)
+- [ev_assets_changed](#ev_assets_changed)
 
 ## ev_XXX_changed Events
 
@@ -1482,30 +1482,37 @@ Event is generated when any address is changed/removed/updated &c.
 * `change`, `change_str` - check [ev_XXX_changed Events](#ev_xxx_changed-events) section for details
 * `addrs` - array of changed addresses
 
-## ev_asset_changed
+## ev_assets_changed
 
-Event is generated when asset is changed, i.e. metadata refreshed or metadata dropped due to asset delisting or internal metadata processing error. 
+Event is generated when asset is changed, i.e. metadata refreshed or metadata dropped due to asset delisting or internal metadata processing error. Note that metadata can be dropped while asset is still on chain but local metadata becomes invalid, for example in certain situations during rollback. If you have any asset coins in wallet but no valid metadata for a given asset id refresh it using [tx_asset_info](#tx_asset_info). Metadata is also automatically refreshed during the send/receive/issue/consume operations if necessary.
 
 Metadata dropped: 
 
 `<-`
 ```json
 {
-  "id": "ev_asset_changed",
+  "id": "ev_assets_changed",
   "jsonrpc": "2.0",
   "result": { 
-      "asset_id": 121, 
-      "dropped": true 
+      "change": 3,
+      "change_str": "removed"
+      "assets": [
+         {"asset_id": 121}, 
+         {"asset_id": 122} 
+      ]
   }
 }
 ```
+
+* `change`, `change_str` - check [ev_XXX_changed Events](#ev_xxx_changed-events) section for details
+* `assets` - array of changed assets. In case of the `removed` event only asset ids are provided
 
 Metadata updated: 
 
 `<-`
 ```json
 {
-    "id": "ev_asset_changed",
+    "id": "ev_assets_changed",
     "jsonrpc": "2.0",
     "result": 
     {
