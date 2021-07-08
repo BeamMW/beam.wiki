@@ -1320,6 +1320,18 @@ API generates the following events:
 - [ev_addrs_changed](#ev_addrs_changed)
 - [ev_asset_changed](#ev_asset_changed)
 
+## ex_XXX_changed Events
+
+These events are generated when some entity/set of entities are changed. Every `changed` event includes the following mandatory fields
+
+* `change` - numerical change type, possible values are
+    * 0, added - newly added entities are in the array
+    * 1 - removed - removed entities are in the array
+    * 2 - updated - updated entities are in the array
+    * 3 - reset - discard all the previously stored entities, new ones are in the array
+* `change_str` - string representation of the `change` field, values are listed abov
+* array of changed entities (name differs based on the entity type)
+
 ## ev_sync_progress
 
 Event is generated while wallet is being synced with the blockchain. Let's consider the following situation:
@@ -1420,14 +1432,6 @@ Generated when wallet moves to the next state, for example when new block is min
   }
 }
 ```
-
-## ex_XXX_changed Events
-
-These events are generated when some entity/set of entities are changed. Every `change` event includes the following mandatory files
-
-* change
-* change_str
-* array of changed entities (name differs based on the entity type)
 
 ## ev_addrs_changed
 
