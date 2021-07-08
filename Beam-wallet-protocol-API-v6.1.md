@@ -1421,6 +1421,14 @@ Generated when wallet moves to the next state, for example when new block is min
 }
 ```
 
+## ex_XXX_changed Events
+
+These events are generated when some entity/set of entities are changed. Every `change` event includes the following mandatory files
+
+* change
+* change_str
+* array of changed entities (name differs based on the entity type)
+
 ## ev_addrs_changed
 
 Event is generated when any address is changed/removed/updated &c.
