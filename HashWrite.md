@@ -14,7 +14,7 @@ Add data to the hash processor referenced by the handle
 * none
 
 ## Notes
-* Halt() if parameters are invalid
+* none
 
 
 ## Example 
