@@ -1479,6 +1479,8 @@ Event is generated when any address is changed/removed/updated &c.
 }
 ```
 
+* change`, `change_str` - check [ex_XXX_changed Events](ex_xxx_changed-events) section for details
+* `addrs` - array of changed addresses
 
 ## ev_asset_changed
 
