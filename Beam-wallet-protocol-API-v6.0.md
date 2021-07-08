@@ -857,7 +857,7 @@ Get list of all unlocked UTXOs.
 }
 ```
 
-* `type` can be `fees`, `mine`, `norm`, `chng`
+* `type` can be `fees` (comission), `mine` (coinbase), `norm` (usual coin, for example received via transaction), `chng` (change), `shld` (shielded)
 * `status` can be `unavailable (0)`, `available (1)`, `maturing (2)`, `outgoing (3)`, `incoming (4)`, `spent (6)`, `consumed (7)`. `consumed` status is returned only for asset coins starting from v5.0. It means that the coin has been burned (consumed). 
 
 ## get_asset_info
