@@ -1494,7 +1494,7 @@ Metadata dropped:
   "id": "ev_assets_changed",
   "jsonrpc": "2.0",
   "result": { 
-      "change": 3,
+      "change": 1,
       "change_str": "removed",
       "assets": [
          {"asset_id": 121}, 
@@ -1514,28 +1514,35 @@ Metadata updated:
 {
     "id": "ev_assets_changed",
     "jsonrpc": "2.0",
-    "result": 
-    {
-        "asset_id": 1,
-        "emission": 2000000000,
-        "emission_str": "2000000000",
-        "isOwned": 1,
-        "lockHeight": 39,
-        "metadata": "STD:SCH_VER=1;N=YAN Coin;SN=YAN;UN=Yan;NTHUN=Yanik",
-        "metadata_kv": true,
-        "metadata_pairs": {
-            "N": "YAN Coin",
-            "NTHUN": "Yanik",
-            "SCH_VER": "1",
-            "SN": "YAN",
-            "UN": "Yan"
-        },
-        "metadata_std_min": true,
-        "metadata_std": true,
-        "ownerId": "0ae08a49e018e98177774294107dc033790b87538e54a20e99c6b98f1dbd39ce",
-        "refreshHeight": 927
+    "result": {
+        "change": 3,
+        "change_str": "updated",
+        assets:[
+           {
+              "asset_id": 1,
+              "emission": 2000000000,
+              "emission_str": "2000000000",
+              "isOwned": 1,
+              "lockHeight": 39,
+              "metadata": "STD:SCH_VER=1;N=YAN Coin;SN=YAN;UN=Yan;NTHUN=Yanik",
+              "metadata_kv": true,
+              "metadata_pairs": {
+                 "N": "YAN Coin",
+                 "NTHUN": "Yanik",
+                 "SCH_VER": "1",
+                 "SN": "YAN",
+                 "UN": "Yan"
+              },
+              "metadata_std_min": true,
+              "metadata_std": true,
+              "ownerId": "0ae08a49e018e98177774294107dc033790b87538e54a20e99c6b98f1dbd39ce",
+              "refreshHeight": 927
+          }
+       ]
     }
 }
 ```
+* `change`, `change_str` - check [ev_XXX_changed Events](#ev_xxx_changed-events) section for details
+* `assets` array of changed assets, most up to date meta. Check [get_asset_info](#get_asset_info) for more details
 
 For detailed fields description consult the [get_asset_info](#get_asset_info) method documentation.
