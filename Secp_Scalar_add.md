@@ -3,8 +3,7 @@
 ```C++
 void Secp_Scalar_add(Secp_scalar& dst , const Secp_scalar& a , const Secp_scalar& b);
 ```
-Addition: sets `dst = a + b;`
-    // dst, a, b don't have to be distinct
+Addition: sets `dst = a + b`
 
 ## Parameters
 * `dst ` : destination scalar object handle (opaque pointer), the result is stored here
