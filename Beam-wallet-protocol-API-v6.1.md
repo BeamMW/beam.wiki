@@ -1517,7 +1517,7 @@ Metadata updated:
     "result": {
         "change": 3,
         "change_str": "updated",
-        assets:[
+        "assets": [
            {
               "asset_id": 1,
               "emission": 2000000000,
