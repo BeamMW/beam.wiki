@@ -18,6 +18,7 @@
 - [ev_system_state](#ev_system_state)
 - [ev_addrs_changed](#ev_addrs_changed)
 - [ev_assets_changed](#ev_assets_changed)
+- [ev_utxos_changed](#ev_utxos_changed)
 
 
 ## API Error codes
@@ -1319,6 +1320,7 @@ API generates the following events:
 - [ev_system_state](#ev_system_state)
 - [ev_addrs_changed](#ev_addrs_changed)
 - [ev_assets_changed](#ev_assets_changed)
+- [ev_utxos_changed](#ev_utxos_changed)
 
 ## ev_XXX_changed Events
 
@@ -1544,3 +1546,35 @@ Metadata updated:
 ```
 * `change`, `change_str` - check [ev_XXX_changed Events](#ev_xxx_changed-events) section for details
 * `assets` array of changed assets, most up to date meta. Check [get_asset_info](#get_asset_info) for more details
+
+## ev_utxos_changed
+
+Event is generated when UTXOs/Coins are changed
+
+`<-`
+```json
+{
+    "id": "ev_assets_changed",
+    "jsonrpc": "2.0",
+    "result": {
+        "change": 3,
+        "change_str": "updated",
+        "utxos": [
+            {
+                "id": 123,
+                "asset_id": 0,
+                "amount": 12345,
+                "maturity": 60,
+                "type": "mine",
+                "createTxId": "10c4b760c842433cb58339a0fafef3db",
+                "spentTxId": "",
+                "status": 2,
+                "status_string": "maturing"
+            } 
+        ]
+    }
+}
+```
+
+* `change`, `change_str` - check [ev_XXX_changed Events](#ev_xxx_changed-events) section for details
+* `coins` array of changed utxos, most up to date meta. Check [get_utxo](#get_utxo) for more details
