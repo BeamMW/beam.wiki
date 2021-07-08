@@ -1,26 +1,39 @@
 # Common functions (for both Contract and App shaders)
 
+## General
+* [Halt](Halt)
+* [get_Height](get_Height)
+* [get_HdrInfo](get_HdrInfo)
+* [get_HdrFull](get_HdrFull)
+* [get_RulesCfg](get_RulesCfg)
+
+## Raw memory utility functions
+
 * [Memcpy](Memcpy)
 * [Memset](Memset)
 * [Memcmp](Memcmp)
 * [Memis0](Memis0)
 * [Strlen](Strlen)
 * [Strcmp](Strcmp)
+
+## Memory allocation
+	
 * [StackAlloc](StackAlloc)
 * [StackFree](StackFree)
 * [Heap_Alloc](Heap_Alloc)
 * [Heap_Free](Heap_Free)
-* [Halt](Halt)
-* [HashWrite](HashWrite)
-* [HashGetValue](HashGetValue)
-* [HashFree](HashFree)
-* [get_Height](get_Height)
-* [get_HdrInfo](get_HdrInfo)
-* [get_HdrFull](get_HdrFull)
-* [get_RulesCfg](get_RulesCfg)
+
+## Hash functions:
+
 * [HashCreateSha256](HashCreateSha256)
 * [HashCreateBlake2b](HashCreateBlake2b)
 * [HashCreateKeccak](HashCreateKeccak)
+* [HashWrite](HashWrite)
+* [HashGetValue](HashGetValue)
+* [HashFree](HashFree)
+* [VerifyBeamHashIII](VerifyBeamHashIII)
+
+## secp256k1 (elliptic curve cryptography) functions:
 * [Secp_Scalar_alloc](Secp_Scalar_alloc)
 * [Secp_Scalar_free](Secp_Scalar_free)
 * [Secp_Scalar_import](Secp_Scalar_import)
@@ -41,107 +54,6 @@
 * [Secp_Point_mul_G](Secp_Point_mul_G)
 * [Secp_Point_mul_J](Secp_Point_mul_J)
 * [Secp_Point_mul_H](Secp_Point_mul_H)
-* [VerifyBeamHashIII](VerifyBeamHashIII)
-
-## General
-
-```C++
-void Halt();
-    // explicitly stop shader execution. Does not return.
-
-Height get_Height();
-    // Returns the current blockchain height (genesis block height is 1)
-
-void get_HdrInfo(BlockHeader::Info& hdr);
-    // Must set hdr.m_Height before invocation. Will Halt() if the specified height is invalid.
-    // Fills the structure with the appropriate header info.
-		
-void get_HdrFull(BlockHeader::Full& hdr);
-    // Must set hdr.m_Height before invocation. Will Halt() if the specified height is invalid.
-    // Fills the structure with the appropriate header info.
-
-Height get_RulesCfg(Height h, HashValue& res);
-    // Sets res to the Rules hash used for the specified blockchain height, according to the consensus parameters
-    // h may be arbitrary (i.e. can indicate future height)
-    // Returns the minimum height to which those Rules apply, i.e. height of the beginning of the Fork to which the specified h belongs. (retval <= h)
-```
-## Raw memory utility functions
-
-```C++
-void* Memcpy(void* pDst, const void* pSrc, uint32_t, size);
-    // (equivalent of standard memmove)
-			
-void* Memset(void* pDst, uint8_t val, uint32_t size);
-    // (equivalent of standard memset)
-			
-int32_t Memcmp(const void* p1, const void* p2, uint32_t size);
-    // (equivalent of standard memcmp)
-		
-uint8_t Memis0(const void* p, uint32_t size);
-    // Returns 1 if the specified memory region is entirely set to 0. Returns 0 otherwise
-			
-uint32_t Strlen(const char* sz);
-    // (equivalent of standard strlen)
-		
-int32_t Strcmp(const char* sz1, const char* sz2);
-    // (equivalent of standard strcmp)
-```
-
-## Memory allocation
-	
-```C++
-void* StackAlloc(uint32_t size);
-    // (equivalent of standard alloca)
-    // Allocates the specified size on the stack, and returns the pointer to allocated region.
-    // Halt() if can't allocate.
-			
-void StackFree(uint32_t size);
-    // Frees the stack memory allocated previously by StackAlloc.
-    // Not necessarily to call, the extra stack is freed automatically on function return.
-    // If invalid size is specified - stack corruption or Halt() may occur
-		
-void* Heap_Alloc(uint32_t size);
-    // Allocates the specified size on heap, and returns its pointer if allocation is successful. Returns null otherwise (if no more heap available)
-    // size == 0 is a valid allocation size as well.
-			
-void Heap_Free(void* pPtr);
-    // Frees the memory allocated previously on heap. Halt() if the specified pointer is incorrect (i.e. was not returned by Heap_Alloc).
-    // null is NOT a valid parameter
-```
-
-## Hash functions:
-
-```C++
-HashObj* HashCreateSha256();
-    // Allocates the SHA256 hash processor. Returns its handle (opaque pointer), or null if maximum simultaneous hash objects count is exceeded.
-
-HashObj* HashCreateBlake2b(const void* pPersonal, uint32_t nPersonal, uint32_t nResultSize);
-    // Allocates the Blake-2B hash processor. Returns its handle (opaque pointer), or null if maximum simultaneous hash objects count is exceeded.
-    // pPersonal, nPersonal - the hash personalization (opaque buffer)
-    // nResultSize - the expected hash result size
-
-HashObj* HashCreateKeccak256();
-    // Allocates the Keccak-256 hash processor. Returns its handle (opaque pointer), or null if maximum simultaneous hash objects count is exceeded.
-
-void HashFree(HashObj* pHash);
-    // Frees previously allocated hash processor. Halt() if specified handle is invalid. null is NOT a valid parameter.
-
-void HashWrite(HashObj* pHash, const void* p, uint32_t size);
-    // Add data to the hash processor referenced by the handle. Halt() if parameters are invalid.
-
-void HashGetValue(HashObj* pHash, void* pDst, uint32_t size);
-    // Read the resulting hash value calculated by the hash processor referenced by the handle.
-    // If the actual hash result is longer than size - it's truncated
-    // If the actual hash result is shorter than size - the remaining part of the result is zeroed
-    //			
-    // The hash object is left 'intact'. Means - it's possible to add more data and get updated hash result.
-
-uint8_t VerifyBeamHashIII(const void* pInp, uint32_t nInp, const void* pNonce, uint32_t nNonce, const void* pSol, uint32_t nSol);
-    // Verifies the BeamHashIII solution for the specified input. Returns 1 if the solution is valid, 0 otherwise.
-```
-
-## secp256k1 (elliptic curve cryptography) functions:
-
 ```C++
 Secp_scalar* Secp_Scalar_alloc();
     // Allocates the scalar object and initializes it to 0. Returns its handle (opaque pointer), or null if maximum simultaneous scalar objects count is exceeded.
