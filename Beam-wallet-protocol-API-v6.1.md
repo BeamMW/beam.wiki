@@ -214,12 +214,12 @@ Get addresses stored in the wallet database.
 * `address` address that should be distributed among users and used to send funds to
 * `own_id` unsigned 64 bit index used to generate given address
 * `own_id_str` string representation of index used to generate given address (for JavaScript)
-* `identity` identity linked to the given address. In UI called as "wallet's signature".
+* `identity` identity linked to the given address. In UI and CLI called as "wallet's signature".
 * `type` address type. Consult [create_address](#create_address) method for detailed description
 * `wallet_id` - Wallet ID (SBBS address) associated with the given address. This is the same as an SBBS address in CLI/UI. Note that not all address types have an associated SBBS address. For example non-own `max_privacy` addresses do not have `wallet_id`. While own `max_privacy` ones do it is recommended not to publish it. SBBS address can be safely published for `regular`, `regular_new` and `offline` addresses.
 
 ### Identity
-Starting from version 4.2 we introduce an additional entity in order to make transfer more reliable. It is called `identity`. From version 6.1 in UI it  called as "wallet's signature". The main goal of `identity` is to proof and ensure that transaction performs between claimed participants also it could be done using untrusted 3rd parties. The main scenario is _hardware wallet_ when host machine could be compromised, since it has ability to generate SBBS addresses, it can sign payment proof or accept transaction without need to ask hardware wallet about any secret, but if we give our identity to the other side (in addition to SBBS address), and this identity can be generated using hardware wallet only, then only hardware wallet can sign or approve transaction.
+Starting from version 4.2 we introduce an additional entity in order to make transfer more reliable. It is called `identity`. From version 6.1 in UI and CLI it  called as "wallet's signature". The main goal of `identity` is to proof and ensure that transaction performs between claimed participants also it could be done using untrusted 3rd parties. The main scenario is _hardware wallet_ when host machine could be compromised, since it has ability to generate SBBS addresses, it can sign payment proof or accept transaction without need to ask hardware wallet about any secret, but if we give our identity to the other side (in addition to SBBS address), and this identity can be generated using hardware wallet only, then only hardware wallet can sign or approve transaction.
 
 ## delete_address
 Delete specific address from the wallet.
@@ -668,7 +668,7 @@ If assets are not enabled, the method returns only BEAM transactions. To get ass
 * `token` retuned only in case if the transaction was started with a token.
 * `height` and `confirmations` will be absent if the transaction isn't in the chain for simple, asset issue & asset consume transactions, or if asset confirmation is not received for asset info transaction.
 * `confirmations` the number of blocks which confirm the presence of the transaction. 
-* `sender_identity` and `receiver_identity` are present if both participants provided these. In UI called as "sender wallet's signature" and "receiver wallet's signature".
+* `sender_identity` and `receiver_identity` are present if both participants provided these. In UI and CLI called as "sender wallet's signature" and "receiver wallet's signature".
 * `status_string` is a string representation of `status` parameter.
 * `asset_meta` is an asset metadata string. Present from v5.0.
 * `tx_type` is present starting from v5.0.
