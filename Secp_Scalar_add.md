@@ -3,10 +3,10 @@
 ```C++
 void Secp_Scalar_add(Secp_scalar& dst , const Secp_scalar& a , const Secp_scalar& b);
 ```
-Addition: sets `dst = a + b`
+Adds to scalars `a` and `b` and stored result to `dst`. Addition: sets `dst = a + b`
 
 ## Parameters
-* `dst ` : destination scalar object handle (opaque pointer), the result is stored here
+* `dst ` : destination scalar object handle (opaque pointer)
 * `a` : left hand scalar operand
 * `b` : right hand scalar operand
 
