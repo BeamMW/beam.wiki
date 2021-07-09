@@ -1588,7 +1588,7 @@ Event is generated when transactions are changed.
 `<-`
 ```json
 {
-    "id": "ev_utxos_changed",
+    "id": "ev_txs_changed",
     "jsonrpc": "2.0",
     "result": {
         "change": 3,
