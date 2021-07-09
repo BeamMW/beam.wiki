@@ -19,6 +19,7 @@
 - [ev_addrs_changed](#ev_addrs_changed)
 - [ev_assets_changed](#ev_assets_changed)
 - [ev_utxos_changed](#ev_utxos_changed)
+- [ev_txs_changed](#ev_txs_changed)
 
 
 ## API Error codes
@@ -1321,6 +1322,7 @@ API generates the following events:
 - [ev_addrs_changed](#ev_addrs_changed)
 - [ev_assets_changed](#ev_assets_changed)
 - [ev_utxos_changed](#ev_utxos_changed)
+- [ev_txs_changed](#ev_txs_changed)
 
 ## ev_XXX_changed Events
 
@@ -1518,7 +1520,7 @@ Metadata updated:
     "jsonrpc": "2.0",
     "result": {
         "change": 3,
-        "change_str": "updated",
+        "change_str": "reset",
         "assets": [
            {
               "asset_id": 1,
@@ -1554,11 +1556,11 @@ Event is generated when UTXOs/Coins are changed
 `<-`
 ```json
 {
-    "id": "ev_assets_changed",
+    "id": "ev_utxos_changed",
     "jsonrpc": "2.0",
     "result": {
         "change": 3,
-        "change_str": "updated",
+        "change_str": "reset",
         "utxos": [
             {
                 "id": 123,
@@ -1578,3 +1580,44 @@ Event is generated when UTXOs/Coins are changed
 
 * `change`, `change_str` - check [ev_XXX_changed Events](#ev_xxx_changed-events) section for details
 * `coins` array of changed utxos, most up to date meta. Check [get_utxo](#get_utxo) for more details
+
+## ev_txs_changed
+
+Event is generated when transactions are changed.
+
+`<-`
+```json
+{
+    "id": "ev_utxos_changed",
+    "jsonrpc": "2.0",
+    "result": {
+        "change": 3,
+        "change_str": "reset",
+        "txs": [
+            {
+                "txId" : "10c4b760c842433cb58339a0fafef3db",
+                "asset_id": 0,
+                "comment": "",
+                "fee": 100,
+                "kernel": "0000000000000000000000000000000000000000000000000000000000000000",
+                "receiver": "472e17b0419055ffee3b3813b98ae671579b0ac0dcd6f1a23b11a75ab148cc67",
+                "sender": "f287176bdd517e9c277778e4c012bf6a3e687dd614fc552a1ed22a3fee7d94f2",
+                "status": 4,
+                "status_string" : "Failed",
+                "tx_type": 0,
+                "tx_type_string": "simple",
+                "failure_reason" : "No inputs",
+                "value": 12342342,
+                "create_time" : 1551100217,
+                "income" : false,
+                "sender_identity": "a0a1ebbfeed5c312b309e32715c159e6b4548a6c6c3af25d0dbc16f37a1e9dd6",
+                "receiver_identity": "2d8738b0424ad50631e902fab655e7e1795fbb8d92d47c4c8df7336870fcadf5",
+                "token": "44pE7ySjZYjbLqwnTJANvr4BudMk1RdvWvaZnBvoCTwFnigfaTSza75bvw7x2GCa377Z4CSRRYZon44Ss9G9joSicNRAgts4u3pL6yV6jDQ6gAVJD9Scyr"
+            } 
+        ]
+    }
+}
+```
+
+* `change`, `change_str` - check [ev_XXX_changed Events](#ev_xxx_changed-events) section for details
+* `txs` array of changed transactions. Check [tx_status](#tx_status) for more details
