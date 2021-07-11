@@ -8,7 +8,7 @@ Returns the current blockchain height
 ## Parameters
 * none
 ## Return value
-* blockchain height, **excluding** the current block being-interpreted block
+* blockchain height, **excluding** the current block being-interpreted
 
 ## Notes
 
