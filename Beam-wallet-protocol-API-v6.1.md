@@ -9,7 +9,7 @@
 
 ### Changed methods
 
-- [wallet_status](#wallet_status) returns additional `is_in_sync` & `current_state_timestamp` fields
+- [wallet_status](#wallet_status) added `nz_totals` param, returns additional `is_in_sync` & `current_state_timestamp` fields
 - [get_asset_info](#get_asset_info) returns additional `metadata_kv`, `metadata_std_min`, `metadata_std` & `metadata_pairs` fields
 
 ### New events
