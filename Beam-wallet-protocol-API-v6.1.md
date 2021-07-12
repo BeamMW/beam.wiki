@@ -1551,7 +1551,7 @@ Metadata updated:
 
 ## ev_utxos_changed
 
-Event is generated when UTXOs/Coins are changed. If assets are not enabled event is generated only for BEAM UTXOs. To get asset UTXOs notifications you should enable assets (`--enable_assets`).
+Event is generated when UTXOs/Coins are changed. If assets are not enabled event is generated only for BEAM UTXOs. To get asset UTXOs notifications assets should be enabled (`--enable_assets`).
 
 `<-`
 ```json
