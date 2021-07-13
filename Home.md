@@ -42,7 +42,7 @@ For effective investigation please attach the following items for every issue:
   * [Merkle trees](https://github.com/BeamMW/beam/wiki/Merkle-trees)
     * [DMMR internal layout](https://github.com/BeamMW/beam/wiki/DMMR-internal-layout)
   * [Core transaction elements](https://github.com/BeamMW/beam/wiki/Core-transaction-elements)
-  * [Blocks, headers, system states: concept, relevant structures and values](https://github.com/BeamMW/beam/wiki/Blocks,-headers,-system-states:-concept,-relevant-structures-and-values)
+  * [Blocks, headers, system states: concept, relevant structures and values](https://github.com/BeamMW/beam/wiki/Blocks,-headers,-system-states.-Concept,-relevant-structures-and-values)
   * [System state in-depth](https://github.com/BeamMW/beam/wiki/System-state-in-depth)
   * Node
     * [Synchronization and cut-through](https://github.com/BeamMW/beam/wiki/UTXO-set,-horizons-and-cut-through)
@@ -50,7 +50,7 @@ For effective investigation please attach the following items for every issue:
   * [Mining Difficulty](https://github.com/BeamMW/beam/wiki/Mining-Difficulty)
 * [Secure Bulletin Board System (SBBS)](https://github.com/BeamMW/beam/wiki/Secure-bulletin-board-system-(SBBS))
 * [Transaction creation protocol](https://github.com/BeamMW/beam/wiki/Transaction-creation-protocol)
-* [Wallet application: main entities and their attributes](https://github.com/BeamMW/beam/wiki/Wallet:-main-entities-and-their-attributes)
+* [Wallet application: main entities and their attributes](https://github.com/BeamMW/beam/wiki/Wallet-main-entities-and-their-attributes)
    * [Payment Confirmation](https://github.com/BeamMW/beam/wiki/Payment-confirmation-(proof))
    * [One side payment](https://github.com/BeamMW/beam/wiki/One-side-payments)
    * [Transactions with Beam Wallet CLI over TOR network](https://github.com/BeamMW/beam/wiki/Transactions-with-Beam-Wallet-CLI-over-TOR-network)
@@ -78,7 +78,7 @@ For effective investigation please attach the following items for every issue:
 
 # Research
 
-* [Eliminating transaction kernels](https://github.com/beam-mw/beam/wiki/Thoughts:-eliminating-transaction-kernels)
+* [Eliminating transaction kernels](https://github.com/beam-mw/beam/wiki/Thoughts-about-eliminating-transaction-kernels)
 * [Transaction graph obfuscation](https://github.com/beam-mw/beam/wiki/Transaction-graph-obfuscation)
 * [Auditable wallet](https://github.com/beam-mw/beam/wiki/Wallet-audit)
 * [Atomic swap](https://github.com/beam-mw/beam/wiki/Atomic-swap)
