@@ -81,6 +81,7 @@ API has the following methods:
 - [calc_change](#calc_change)
 - [block_details](#block_details)
 - [get_version](#get_version)
+- [ev_subunsub](#ev_subunsub)
 
 ## SWAP API Methods
 
@@ -1324,6 +1325,40 @@ Returns version info
 
 * `api_xxx` API version info
 * `beam_xxx` BEAM version info on top of which API is built (https://github.com/BeamMW/beam)
+
+## ev_subunsub
+
+Subscribe/unsubscribe to API events.
+
+`-->`
+```json
+{
+    "jsonrpc": "2.0", 
+    "id": 1,
+    "method": "ev_subunsub",
+    "params": {
+        "ev_sync_progress": true,
+        "ev_system_state": true,
+        "ev_assets_changed": true,
+        "ev_addrs_changed": true,
+        "ev_utxos_changed": true,
+        "ev_txs_changed": true
+    }
+}
+```
+
+* `ev_xxxx` corresponding event name, optional, bool. True - subscribe to еру event, false - unsubscribe. All `ev_xxxx` paramaters are optional. If event is not specified its subscription state remains unchanged. Immediately after subscription corresponding event is generated providing the latest state.
+
+`-->`
+```json
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": true
+}
+```
+
+Returns `true` if everything is OK, error otherwise.
 
 ## API Events
 
