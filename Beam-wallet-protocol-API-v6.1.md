@@ -704,6 +704,7 @@ If assets are not enabled, the method returns only BEAM transactions. To get ass
 
 
 ## wallet_status
+
 Get current wallet status.
 
 `-->`
@@ -744,7 +745,7 @@ Get current wallet status.
 * `current_state_timestamp` is a UNIX timestamp in seconds
 * `is_in_sync` true is wallet is in sync with blockchain
 
-Starting from v5.0 assets support has been added. This slightly changes API response: totals array is added which provides amounts for each assets including BEAM (asset id 0). To get the totals array assets should be enabled (`--enable_assets`).
+Starting from v5.0 assets support has been added. This slightly changes API response: totals array is added which provides amounts for each asset int the wallet. To get the totals array assets should be enabled (`--enable_assets`).
 
 `-->`
 ```json
@@ -752,8 +753,14 @@ Starting from v5.0 assets support has been added. This slightly changes API resp
 	"jsonrpc":"2.0", 
 	"id": 6,
 	"method":"wallet_status"
+        "params": {
+            "nz_totals": false
+        }
 }
 ```
+
+* `nz_totals`optional bool. If true do not return totals for assets with zero balance. By default is false.
+
 
 `<--`
 ```json
@@ -799,7 +806,11 @@ Starting from v5.0 assets support has been added. This slightly changes API resp
 }
 ```
 
-* `totals` is an array of totals per asset. 
+* `totals` is an array of totals per asset. Assets that are included in this array by default:
+    * BEAM (asset id 0)
+    * All assets which have UTXOs.
+    * All owned assets, even if there is no UTXOs for the given asset.
+   Assets are included even if all UTXOs are spent or of there are no UTXOs but asset is owned (issued by the wallet). In case if all the UTXOs are spent all totals' fields except `asset_id` would be 0. To avoid getting assets with 0 balance specify `"params": {"nz_totals": true}`. BEAM is always include, even if balance is 0.
 * `asset_id` denotes asset type. For BEAM `asset_id` is always 0. 
 * Maximum asset emission is 2<sup>128</sup>-1. To ensure compatibility with JavaScript raw number (`available`, `maturing` &c.) returned only if it is less than or equal to `Number.MAX_SAFE_INTEGER` (2<sup>53</sup>-1). If total's value is greater than `Number.MAX_SAFE_INTEGER` only corresponding string representation (`xxxx_str`) is returned.
 
