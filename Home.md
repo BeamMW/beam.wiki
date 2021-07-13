@@ -50,7 +50,7 @@ For effective investigation please attach the following items for every issue:
   * [Mining Difficulty](https://github.com/BeamMW/beam/wiki/Mining-Difficulty)
 * [Secure Bulletin Board System (SBBS)](https://github.com/BeamMW/beam/wiki/Secure-bulletin-board-system-(SBBS))
 * [Transaction creation protocol](https://github.com/BeamMW/beam/wiki/Transaction-creation-protocol)
-* [Wallet application: main entities and their attributes](https://github.com/BeamMW/beam/wiki/Wallet-main-entities-and-their-attributes)
+* [Wallet application: main entities and their attributes](https://github.com/BeamMW/beam/wiki/Main-wallet-entities-and-their-attributes)
    * [Payment Confirmation](https://github.com/BeamMW/beam/wiki/Payment-confirmation-(proof))
    * [One side payment](https://github.com/BeamMW/beam/wiki/One-side-payments)
    * [Transactions with Beam Wallet CLI over TOR network](https://github.com/BeamMW/beam/wiki/Transactions-with-Beam-Wallet-CLI-over-TOR-network)
