@@ -1347,9 +1347,7 @@ Subscribe/unsubscribe to API events.
 }
 ```
 
-* `ev_xxxx` corresponding event name, optional, bool. True subscribes to the event, false unsubscribes. All `ev_xxxx` paramaters are optional. If event is not specified its subscription state remains unchanged. Immediately after subscription corresponding event is generated providing the latest state.
-
-`-->`
+`<--`
 ```json
 {
   "id": 1,
@@ -1358,7 +1356,7 @@ Subscribe/unsubscribe to API events.
 }
 ```
 
-Returns `true` if everything is OK, error otherwise.
+* `ev_xxxx` corresponding event name, optional, bool. True subscribes to the event, false unsubscribes. All `ev_xxxx` paramaters are optional. If event is not specified its subscription state remains unchanged. Immediately after subscription corresponding event is generated providing the latest state.
 
 ## API Events
 
