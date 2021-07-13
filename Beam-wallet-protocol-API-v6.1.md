@@ -752,7 +752,7 @@ Starting from v5.0 assets support has been added. This slightly changes API resp
 {
 	"jsonrpc":"2.0", 
 	"id": 6,
-	"method":"wallet_status"
+	"method":"wallet_status",
         "params": {
             "nz_totals": false
         }
@@ -810,9 +810,10 @@ Starting from v5.0 assets support has been added. This slightly changes API resp
     * BEAM (asset id 0)
     * All assets which have UTXOs.
     * All owned assets, even if there is no UTXOs for the given asset.
-   Assets are included even if all UTXOs are spent or of there are no UTXOs but asset is owned (issued by the wallet). In case if all the UTXOs are spent all totals' fields except `asset_id` would be 0. To avoid getting assets with 0 balance specify `"params": {"nz_totals": true}`. BEAM is always include, even if balance is 0.
-* `asset_id` denotes asset type. For BEAM `asset_id` is always 0. 
-* Maximum asset emission is 2<sup>128</sup>-1. To ensure compatibility with JavaScript raw number (`available`, `maturing` &c.) returned only if it is less than or equal to `Number.MAX_SAFE_INTEGER` (2<sup>53</sup>-1). If total's value is greater than `Number.MAX_SAFE_INTEGER` only corresponding string representation (`xxxx_str`) is returned.
+
+Asset is included in the `totals` array even if all UTXOs are spent or if there are no UTXOs but asset is owned (issued by the wallet). In case when all the UTXOs are spent totals' fields except `asset_id` would be 0 (zero balance). To avoid getting assets with zero balance specify `"params": {"nz_totals": true}`. BEAM is always included, even if balance is 0 and `nz_totals` is true.
+
+Maximum asset emission is 2<sup>128</sup>-1. To ensure compatibility with JavaScript raw number (`available`, `maturing` &c.) returned only if it is less than or equal to `Number.MAX_SAFE_INTEGER` (2<sup>53</sup>-1). If total's value is greater than `Number.MAX_SAFE_INTEGER` only corresponding string representation (`xxxx_str`) is returned.
 
 ## get_utxo
 Get list of all unlocked UTXOs.
