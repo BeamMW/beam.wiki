@@ -3,7 +3,8 @@ struct SigRequest
 {
 	const void* m_pID;
 	uint32_t m_nID;
-};```
+};
+```
 
 Describes the source material (opaque buffer), from which the user wallet generates the secret key.
 
