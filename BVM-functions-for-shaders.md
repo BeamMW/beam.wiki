@@ -1,3 +1,27 @@
+# Types and structs
+
+### Primitive types
+* `Height` - 64-bit unsigned integer (`uint64_t`), denotes blockchain height
+* `Amount` - 64-bit unsigned integer (`uint64_t`), denotes value in basic uints (groths)
+* `AssetID` - 32-bit integer (`uint32_t`), used as the asset identifier. Value `0` is reserved for _Beam_.
+* `Timestamp` - 64-bit unsigned integer (`uint64_t`), UTC time in seconds.
+
+### Opaque types
+* `PubKey` - 33-byte long representation of a public key (secp256k1 group element, i.e. point).
+* `ShaderID` - 32-byte long shader ID (derived from its compiled bytecode)
+* `ContractID` - 32-byte long contract ID
+* `HashObj` - opaque handle, represents a hash processor object managed by BVM.
+* `Secp_scalar` - opaque handle, represents a secp256k1 scalar object managed by BVM.
+* `Secp_point` - opaque handle, represents a secp256k1 scalar object managed by BVM.
+
+### Others
+* `FundsChange`
+* `SigRequest`
+* `BlockHeader`
+* `KeyTag`
+* `Merkle`
+
+
 # Common functions (for both Contract and App shaders)
 
 ## General
