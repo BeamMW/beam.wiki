@@ -20,5 +20,5 @@ Save the new value of the variable denoted by `{nType, [pKey, nKey]}`
 ## Notes
 * if `nVal` is zero then the variable is deleted
 * Will `Halt()` if either variable key or value is invalid (too long).
-* Set `nType` to `KeyTag::Internal` for normal variables, or `KeyTag::InternalStealth` for 'hidden' (those are not stored in MMR), other variable types are not allowed read-only.
+* Set `nType` to `KeyTag::Internal` for normal variables, or `KeyTag::InternalStealth` for 'stealth' (those are not stored in MMR), other variable types are read-only.
 ## Example 
