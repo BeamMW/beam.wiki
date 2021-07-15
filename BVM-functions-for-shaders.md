@@ -18,7 +18,7 @@
 * [FundsChange](https://github.com/BeamMW/beam/wiki/FundsChange)
 * [SigRequest](https://github.com/BeamMW/beam/wiki/SigRequest)
 * `BlockHeader`
-* `KeyTag`
+* [KeyTag](https://github.com/BeamMW/beam/wiki/KeyTag)
 * `Merkle`
 
 
