@@ -15,7 +15,7 @@
 * `Secp_point` - opaque handle, represents a secp256k1 scalar object managed by BVM.
 
 ### Others
-* `FundsChange`
+* [FundsChange](https://github.com/BeamMW/beam/wiki/FundsChange)
 * `SigRequest`
 * `BlockHeader`
 * `KeyTag`
