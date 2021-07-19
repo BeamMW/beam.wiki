@@ -18,15 +18,15 @@ For effective investigation please attach the following items for every issue:
 
 [Getting Started](https://github.com/BeamMW/beam/wiki/BeamX-Getting-Started)
 
-[Overview](https://github.com/BeamMW/beam/wiki/Beam-Confidential-DeFi-Platform)
+[Overview](https://github.com/BeamMW/shader-sdk/wiki/Beam-Confidential-DeFi-Platform)
 
-[Introducing Beam Shaders](https://github.com/BeamMW/beam/wiki/Beam-Smart-Contracts)
+[Introducing Beam Shaders](https://github.com/BeamMW/shader-sdk/wiki/Beam-Smart-Contracts)
 
-[Building Shaders](https://github.com/BeamMW/beam/wiki/Building-Beam-Shaders)
+[Building Shaders](https://github.com/BeamMW/shader-sdk/wiki/Building-Beam-Shaders)
 
-[Running Shaders using CLI wallet](https://github.com/BeamMW/beam/wiki/Running-Beam-Shaders-using-CLI-Wallet)
+[Running Shaders using CLI wallet](https://github.com/BeamMW/shader-sdk/wiki/Running-Beam-Shaders-using-CLI-Wallet)
 
-[BVM Specifications](https://github.com/BeamMW/beam/wiki/BVM-functions-for-shaders)
+[BVM Specifications](https://github.com/BeamMW/shader-sdk/wiki/BVM-functions-for-shaders)
 
 
 # Documentation
