@@ -14,17 +14,9 @@ For effective investigation please attach the following items for every issue:
 * Configuration file
 * Command line parameters of the executed binary
 
-# Beam Confidential DeFi Platform (In progress...)
+# Beam Confidential DeFi Platform 
 
-[Getting Started](https://github.com/BeamMW/beam/wiki/BeamX-Getting-Started)
-
-[Overview](https://github.com/BeamMW/shader-sdk/wiki/Beam-Confidential-DeFi-Platform)
-
-[Introducing Beam Shaders](https://github.com/BeamMW/shader-sdk/wiki/Beam-Smart-Contracts)
-
-[Building Shaders](https://github.com/BeamMW/shader-sdk/wiki/Building-Beam-Shaders)
-
-[Running Shaders using CLI wallet](https://github.com/BeamMW/shader-sdk/wiki/Running-Beam-Shaders-using-CLI-Wallet)
+[Beam Shader SDK](https://github.com/BeamMW/shader-sdk)
 
 [BVM Specifications](https://github.com/BeamMW/shader-sdk/wiki/BVM-functions-for-shaders)
 
