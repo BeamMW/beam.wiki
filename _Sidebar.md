@@ -1,5 +1,7 @@
 [Home](Home)<br>
 
+* [Shader SDK](https://github.com/BeamMW/shader-sdk/wiki/Home)
+
 **API**
 * [Mining](https://github.com/BeamMW/beam/wiki/Beam-mining-protocol-API-(Stratum))
 * [Wallet](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API)
