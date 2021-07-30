@@ -87,7 +87,7 @@ Instructions below are valid for a clean default Ubuntu 18.04.03 Desktop LTS ins
     sudo add-apt-repository ppa:mhier/libboost-latest
     sudo apt-get update && sudo apt-get upgrade
     sudo apt-get install g++-8 libssl-dev curl wget git make 
-    sudo apt-get install libgl1-mesa-dev zlib1g-dev libboost1.67-dev
+    sudo apt-get install libgl1-mesa-dev zlib1g-dev libboost-all-dev
     ```
 
 1. Install cmake
@@ -99,7 +99,7 @@ Instructions below are valid for a clean default Ubuntu 18.04.03 Desktop LTS ins
 1. Go to the Beam project folder and start the release build
     ```
     export CC=gcc-8 && export CXX=g++-8
-    cmake -DCMAKE_BUILD_TYPE=Release && make -j4
+    cmake -DCMAKE_BUILD_TYPE=Release && make -j 4
     ```
 
 ## Ubuntu 18.04 Server
