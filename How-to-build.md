@@ -123,7 +123,7 @@ Instructions below are valid for a clean default Ubuntu 18.04.03 Server LTS with
 1. Go to the Beam project folder and start the release build
     ```
     export CC=gcc-8 && export CXX=g++-8
-    cmake -DCMAKE_BUILD_TYPE=Release && make -j4
+    cmake -DCMAKE_BUILD_TYPE=Release && make -j 4
     ```
 
 ## Ubuntu 19.10 Server
@@ -139,7 +139,7 @@ Instructions below are valid for a default Ubuntu 19.10 Server install with upda
 
 1. Go to the Beam project folder and start the release build
     ```
-    cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
+    cmake -DCMAKE_BUILD_TYPE=Release . && make -j 4
     ```
 
 ## Ubuntu 19.10 Desktop
@@ -154,7 +154,7 @@ Instructions below are valid for a minimal Ubuntu 19.10 Desktop install with 'up
 
 1. Go to the Beam project folder and start the release build
     ```
-    cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
+    cmake -DCMAKE_BUILD_TYPE=Release . && make -j 4
     ```
 
 ## Centos 7.7
@@ -186,7 +186,7 @@ Instructions below are valid for a clean CentOS 7.0-1908 minimal install. If you
 
 1. Go to the beam sources folder and start the release build 
     ```
-    cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
+    cmake -DCMAKE_BUILD_TYPE=Release . && make -j 4
     ```
 
 ## CentOS 8
@@ -209,7 +209,7 @@ Instructions below are valid for a clean CentOS 8.0-1905 minimal install. If you
 
 1. Go to the beam sources folder and start the release build
     ```
-    cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
+    cmake -DCMAKE_BUILD_TYPE=Release . && make -j 4
     ```
 
 ## Fedora 31 Workstation
@@ -225,7 +225,7 @@ Instructions below are valid for a default Fedora 31-1.9 Workstation install.
 
 1. Go to the Beam project folder and start the release build
     ```
-    cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
+    cmake -DCMAKE_BUILD_TYPE=Release . && make -j 4
     ```
 
 ## Fedora 31 Server
@@ -241,7 +241,7 @@ Instructions below are valid for a default Fedora 31-1.9 Headless Server install
 
 1. Go to the Beam project folder and start the release build
     ```
-    cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
+    cmake -DCMAKE_BUILD_TYPE=Release . && make -j 4
     ```
 
 # Mac
@@ -278,7 +278,7 @@ Instructions below are valid for a default Fedora 31-1.9 Headless Server install
     ```
 1. Go to Beam project folder and call  
     ```
-    cmake -DCMAKE_BUILD_TYPE=Release . && make -j4
+    cmake -DCMAKE_BUILD_TYPE=Release . && make -j 4
     ```
 1. Use `cpack` to get .dmg file. Go to Beam project folder and call 
     ```
