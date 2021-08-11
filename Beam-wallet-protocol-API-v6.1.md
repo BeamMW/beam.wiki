@@ -11,6 +11,7 @@
 
 - [wallet_status](#wallet_status) added `nz_totals` param, returns additional `is_in_sync` & `current_state_timestamp` fields
 - [get_asset_info](#get_asset_info) returns additional `metadata_kv`, `metadata_std_min`, `metadata_std` & `metadata_pairs` fields
+- [invoke_contract](#invoke_contract) priority queue of request added together with `priority` & `unique` parameters
 
 ### New events
 
