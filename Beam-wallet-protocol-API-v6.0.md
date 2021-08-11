@@ -786,6 +786,10 @@ Asset is included in the `totals` array even if all UTXOs are spent or if there 
 
 Maximum asset emission is 2<sup>128</sup>-1. To ensure compatibility with JavaScript raw number (`available`, `maturing` &c.) returned only if it is less than or equal to `Number.MAX_SAFE_INTEGER` (2<sup>53</sup>-1). If total's value is greater than `Number.MAX_SAFE_INTEGER` only corresponding string representation (`xxxx_str`) is returned.
 
+### wallet_status & DApps
+
+If method is called from DApp balances (`totals`, `available` &c) are not returned due to privacy reason. DApps are not allowed to get user's balances.
+
 ## get_utxo
 Get list of all unlocked UTXOs.
 
@@ -1082,7 +1086,6 @@ invoke_contract method is asynchronous in nature and can take up to several bloc
 
 ### Shader Errors
 
-
 Please notice that API returns errors only if there is an API error (no shader code, parse error &c.). If there was an error inside the shader itself API call would be successful and shader output should be checked. For example:
 
 ### Code caching
@@ -1112,6 +1115,13 @@ If there was an invoke_shader before `contract`/`contract_file` can be omitted. 
   }
 }
 ```
+
+### Requests queue
+
+Before v6.1 it was not allowed to make the next shader call before the previous one is completed. As per v6.1 priority queue is added for `invoke_shader`. If previous call is not completed new `invoke_shader` call would be added to the queue and executed later. New parameters were added to control the queue:
+
+* `priority` - integer, call with higher priority would be placed on top of the queue
+* `unique` - integer, if there is already an `invoke_shader` call with the same `unique` queued new call will not be added to the queue. This might be necessary to avoid queue congestion with multiple status requests if previous requests are still pending.
 
 ## process_invoke_data 
 
