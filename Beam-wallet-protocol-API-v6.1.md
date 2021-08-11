@@ -1160,6 +1160,12 @@ If there was an invoke_shader before `contract`/`contract_file` can be omitted. 
   }
 }
 ```
+### Requests queue
+
+Before v6.1 it was not allowed to make the next contract call before the previous one is completed. As per v6.1 priority queue is added for `invoke_contract` requests. If previous call is not completed new `invoke_shader` call would be added to the queue and executed later. New parameters were added to control the queue:
+
+* `priority` - integer, 0 by default. Calls with higher priority would be placed on top of the queue
+* `unique` - integer, 0 by default. If there is already an `invoke_contract` call with the same `unique` queued or being executed the new call will not be added to the queue. This might be necessary to avoid queue congestion with multiple status while previous requests are still pending. Value of 0 is ignored and doesn't trigger call omission.
 
 ## process_invoke_data 
 
