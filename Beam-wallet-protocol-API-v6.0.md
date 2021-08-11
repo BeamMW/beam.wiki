@@ -1090,7 +1090,7 @@ Please notice that API returns errors only if there is an API error (no shader c
 
 ### Code caching
 
-If there was an invoke_shader before `contract`/`contract_file` can be omitted. In this case contract code from previous call would be used. In case of wallet_api code caching works on per-connection level. In case of applications caching works on per-application level.
+If there was an `invoke_contract` call before `contract`/`contract_file` params can be omitted. In this case contract code from previous call would be used. In case of wallet_api code caching works on per-connection level. In case of applications caching works on per-application level.
 
 `-->`
 ```json
@@ -1120,8 +1120,8 @@ If there was an invoke_shader before `contract`/`contract_file` can be omitted. 
 
 Before v6.1 it was not allowed to make the next shader call before the previous one is completed. As per v6.1 priority queue is added for `invoke_shader`. If previous call is not completed new `invoke_shader` call would be added to the queue and executed later. New parameters were added to control the queue:
 
-* `priority` - integer, call with higher priority would be placed on top of the queue
-* `unique` - integer, if there is already an `invoke_shader` call with the same `unique` queued new call will not be added to the queue. This might be necessary to avoid queue congestion with multiple status requests if previous requests are still pending.
+* `priority` - integer, 0 by default. Calls with higher priority would be placed on top of the queue
+* `unique` - integer, 0 by default. If there is already an `invoke_shader` call with the same `unique` queued new call will not be added to the queue. This might be necessary to avoid queue congestion with multiple status requests if previous requests are still pending. Value of 0 is ignored and doesn't trigger call omission.
 
 ## process_invoke_data 
 
