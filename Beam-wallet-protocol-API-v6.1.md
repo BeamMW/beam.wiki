@@ -4,8 +4,8 @@
 
 ### New methods
 
-- [get_version](#get_version) (https://img.shields.io/badge/-DAPPs%20allowed-green)
-- [ev_subunsub](#ev_subunsub) (https://img.shields.io/badge/-DAPPs%20allowed-green)
+- [get_version](#get_version) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
+- [ev_subunsub](#ev_subunsub) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
 
 ### Changed methods
 
