@@ -9,7 +9,8 @@
 
 ### Changed methods
 
-- [wallet_status](#wallet_status) added `nz_totals` param, returns additional `is_in_sync` & `current_state_timestamp` fields
+- [wallet_status](#wallet_status) added `nz_totals` param, returns additional `is_in_sync` & `current_state_timestamp` fields. Method now is 
+  allowed to be called from apps but does not return balances
 - [get_asset_info](#get_asset_info) returns additional `metadata_kv`, `metadata_std_min`, `metadata_std` & `metadata_pairs` fields
 - [invoke_contract](#invoke_contract) priority queue of request added together with `priority` & `unique` parameters
 
@@ -57,12 +58,12 @@ List of the possible error codes (with messages):
 
 API has the following methods:
 
-- [create_address](#create_address)
-- [validate_address](#validate_address)
-- [addr_list](#addr_list)
-- [delete_address](#delete_address)
-- [edit_address](#edit_address)
-- [tx_send](#tx_send)
+- [create_address](#create_address) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
+- [validate_address](#validate_address) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
+- [addr_list](#addr_list) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
+- [delete_address](#delete_address) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
+- [edit_address](#edit_address) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
+- [tx_send](#tx_send) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
 - [tx_split](#tx_split)
 - [tx_asset_issue](#tx_asset_issue)
 - [tx_asset_consume](#tx_asset_consume)
