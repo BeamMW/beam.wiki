@@ -16,12 +16,12 @@
 
 ### New events
 
-- [ev_sync_progress](#ev_sync_progress)
-- [ev_system_state](#ev_system_state)
-- [ev_addrs_changed](#ev_addrs_changed)
+- [ev_sync_progress](#ev_sync_progress) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
+- [ev_system_state](#ev_system_state) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
+- [ev_addrs_changed](#ev_addrs_changed) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
 - [ev_assets_changed](#ev_assets_changed)
 - [ev_utxos_changed](#ev_utxos_changed)
-- [ev_txs_changed](#ev_txs_changed)
+- [ev_txs_changed](#ev_txs_changed) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
 
 
 ## API Error codes
