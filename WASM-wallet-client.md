@@ -154,7 +154,7 @@ Ensures that database was created
 * `database` : the path to the database
 
 ### Return value
-* none
+* `true` if database is created and initialized, otherwise `false`
 
 ## CheckPassword
 ```javascript
