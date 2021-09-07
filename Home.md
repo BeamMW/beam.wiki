@@ -20,6 +20,7 @@ For effective investigation please attach the following items for every issue:
 
 [BVM Specifications](https://github.com/BeamMW/shader-sdk/wiki/BVM-functions-for-shaders)
 
+[Web wallet client](https://github.com/BeamMW/beam/wiki/WASM-wallet-client)
 
 # Documentation
 
