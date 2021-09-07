@@ -123,7 +123,9 @@ Asynchronously mounts WASM filesystem to the rool of IndexDB
 ```javascript
  Module.WasmWalletClient.MountFS(function() {
    console.log("mounted");
-   var walletClient = new Module.WasmWalletClient("/beam_wallet/wallet.db", "123", "eu-node01.masternet.beam.mw:8200");
+   var walletClient = new Module.WasmWalletClient("/beam_wallet/wallet.db",
+                                                  "123",
+                                                  "eu-node01.masternet.beam.mw:8200");
  }
 ```
 
@@ -187,7 +189,9 @@ Creates new wallet client object
 
 ### Example 
 ```javascript
- var walletClient = new Module.WasmWalletClient("/beam_wallet/wallet.db", "123", "eu-node01.masternet.beam.mw:8200");
+ var walletClient = new Module.WasmWalletClient("/beam_wallet/wallet.db",
+                                                "123",
+                                                "eu-node01.masternet.beam.mw:8200");
 ```
 
 ## startWallet
@@ -257,112 +261,97 @@ Sends [API](Beam-wallet-protocol-API) request to the wallet
 
 ## subscribe
 ```javascript
-function subscribe(database, password, nodeURL)
+function subscribe(callback)
 ```
-Creates new wallet client object
+Subscribes for API responses
 
 ### Parameters
-* `database` : path to encrypted database in browser's IndexDB
-* `password` : password to the database
-* `nodeURL` : URL to BEAM node to communicate with
+* `callback` : function which is called when response arrived
 
 ### Return value
-* object of the wallet client
-
-### Notes
-* wallet client can communicate with node over Web Sockets only, ensure that node located by `nodeURL` has WebSocket proxy enabled
+* index of the subscription
 
 ### Example 
 ```javascript
- var walletClient = new Module.WasmWalletClient("/beam_wallet/wallet.db", "123", "eu-node01.masternet.beam.mw:8200");
+  var i = walletClient.subscribe((r)=> {
+      console.log("response: " + r)
+  });
 ```
 
 ## unsubscribe
 ```javascript
-function unsubscribe(database, password, nodeURL)
+function unsubscribe(index)
 ```
-Creates new wallet client object
+Unsubscribes from response notifications 
 
 ### Parameters
-* `database` : path to encrypted database in browser's IndexDB
-* `password` : password to the database
-* `nodeURL` : URL to BEAM node to communicate with
+* `index` : index of the subscription
 
 ### Return value
-* object of the wallet client
+* none
 
-### Notes
-* wallet client can communicate with node over Web Sockets only, ensure that node located by `nodeURL` has WebSocket proxy enabled
-
-### Example 
-```javascript
- var walletClient = new Module.WasmWalletClient("/beam_wallet/wallet.db", "123", "eu-node01.masternet.beam.mw:8200");
-```
 
 ## setSyncHandler
 ```javascript
-function setSyncHandler(database, password, nodeURL)
+function setSyncHandler(handler)
 ```
-Creates new wallet client object
+Sets synchronization handler, allows to track sync progress
 
 ### Parameters
-* `database` : path to encrypted database in browser's IndexDB
-* `password` : password to the database
-* `nodeURL` : URL to BEAM node to communicate with
+* `handler` : called each time wallet notifies about sync progress
 
 ### Return value
-* object of the wallet client
-
-### Notes
-* wallet client can communicate with node over Web Sockets only, ensure that node located by `nodeURL` has WebSocket proxy enabled
+* none
 
 ### Example 
 ```javascript
- var walletClient = new Module.WasmWalletClient("/beam_wallet/wallet.db", "123", "eu-node01.masternet.beam.mw:8200");
+ walletClient.setSyncHandler((done, total) => {
+    console.log("sync [" + done + "/" + total + "]");
+ });
 ```
 
 ## setApproveSendHandler
 ```javascript
-function setApproveSendHandler(database, password, nodeURL)
+function setApproveSendHandler(handler)
 ```
-Creates new wallet client object
+Sets handler which allows to approve or reject any send operation initiated by DAPPs
 
 ### Parameters
-* `database` : path to encrypted database in browser's IndexDB
-* `password` : password to the database
-* `nodeURL` : URL to BEAM node to communicate with
+* `handler` : function called each time application wants to send assets from the wallet
 
 ### Return value
-* object of the wallet client
-
-### Notes
-* wallet client can communicate with node over Web Sockets only, ensure that node located by `nodeURL` has WebSocket proxy enabled
+* none
 
 ### Example 
 ```javascript
- var walletClient = new Module.WasmWalletClient("/beam_wallet/wallet.db", "123", "eu-node01.masternet.beam.mw:8200");
+ walletClient.setApproveSendHandler((request, info, cb)=>{
+     console.log("Request: " + request);
+     console.log("Info: " + info);
+     cb.setApproved(request);
+     //cb.setRejected(request);
+ }) 
 ```
 
 ## setApproveContractInfoHandler
 ```javascript
-function setApproveContractInfoHandler(database, password, nodeURL)
+function setApproveContractInfoHandler(handler)
 ```
-Creates new wallet client object
+Sets handler which allows to approve or reject any operation which requires user's attention from application shader
 
 ### Parameters
-* `database` : path to encrypted database in browser's IndexDB
-* `password` : password to the database
-* `nodeURL` : URL to BEAM node to communicate with
+* `handler` 
 
 ### Return value
-* object of the wallet client
-
-### Notes
-* wallet client can communicate with node over Web Sockets only, ensure that node located by `nodeURL` has WebSocket proxy enabled
+* none
 
 ### Example 
 ```javascript
- var walletClient = new Module.WasmWalletClient("/beam_wallet/wallet.db", "123", "eu-node01.masternet.beam.mw:8200");
+ walletClient.setApproveContractInfoHandler((request, info, amounts, cb)=>{
+     console.log("Request: " + request);
+     console.log("Info: " + info);
+     cb.contractInfoApproved(request);
+     //cb.contractInfoRejected(request);
+ }) 
 ```
 
 ## createAppAPI
