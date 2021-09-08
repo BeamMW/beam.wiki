@@ -21,7 +21,8 @@ Generates new seed phrase
 ### Example 
 ```javascript
  var phrase = Module.WasmWalletClient.GeneratePhrase()
- console.log('seed phrase is: ', phrase); // OUTPUT: seed phrase is:  legend hurdle erode ribbon pass exit basket doll sorry version muscle brain
+ console.log('seed phrase is: ', phrase);
+ // OUTPUT: seed phrase is:  legend hurdle erode ribbon pass exit basket doll sorry version muscle brain
 ```
 
 ## IsAllowedWord
