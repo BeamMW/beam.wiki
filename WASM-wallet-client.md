@@ -157,6 +157,10 @@ Ensures that database was created
 ### Return value
 * `true` if database is created and initialized, otherwise `false`
 
+### Notes
+* Ensure that `MountFS()` has been called before
+
+
 ## CheckPassword
 ```javascript
 WasmWalletClient.CheckPassword(database, password)
