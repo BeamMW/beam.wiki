@@ -22,8 +22,8 @@ WASM wallet client module exports following classes:
 	[IsValidPhrase](#IsValidPhrase) |  Validates given seed phrase
 	[ConvertTokenToJson](#ConvertTokenToJson) |  Converts given BEAM address to json
 	[ConvertJsonToToken](#ConvertJsonToToken) |  Packs transaction parameters presented as JSON object into BEAM address
-	[CreateWallet](#CreateWallet) |  Creates new wallet database
 	[MountFS](#MountFS) |  Asynchronously mounts WASM filesystem to the roor of IndexDB
+	[CreateWallet](#CreateWallet) |  Creates new wallet database
 	[DeleteWallet](#DeleteWallet) |  Deletes given wallet database from IndexDB
 	[IsInitialized](#IsInitialized) |  Ensures that database was created
 	[CheckPassword](#CheckPassword) |  Tests if given password fits to the database
@@ -63,7 +63,7 @@ Generates new seed phrase
 
 ## IsAllowedWord
 ```javascript
-WasmWalletClient.IsAllowedWord(word)
+WasmWalletClient.IsAllowedWord(word : String)
 ```
 Checks if given word is in the dictionary of the words allowed to be used in seed phrases
 
@@ -82,7 +82,7 @@ Checks if given word is in the dictionary of the words allowed to be used in see
 
 ## IsValidPhrase
 ```javascript
-WasmWalletClient.IsValidPhrase(phrase)
+WasmWalletClient.IsValidPhrase(phrase : String)
 ```
 Validates given seed `phrase` 
 
@@ -95,7 +95,7 @@ Validates given seed `phrase`
 
 ## ConvertTokenToJson
 ```javascript
-WasmWalletClient.ConvertTokenToJson(token)
+WasmWalletClient.ConvertTokenToJson(token : String)
 ```
 Converts given BEAM address to json
 
@@ -111,7 +111,7 @@ Converts given BEAM address to json
 
 ## ConvertJsonToToken
 ```javascript
-WasmWalletClient.ConvertJsonToToken(json)
+WasmWalletClient.ConvertJsonToToken(json : String)
 ```
 Packs transaction parameters presented as JSON object into BEAM address
 
@@ -121,29 +121,9 @@ Packs transaction parameters presented as JSON object into BEAM address
 ### Return value
 * `base58` encoded string of packed parameters
 
-## CreateWallet
-```javascript
-WasmWalletClient.CreateWallet(seedPhrase, database, password)
-```
-Creates new wallet database
-
-### Parameters
-* `seedPhrase`: seed pharse for the wallet
-* `database` : path to the database in IndexedDB
-* `password` : password to the new wallet database
-
-### Return value
-* none
-
-### Example 
-```javascript
- let phrase = Module.WasmWalletClient.GeneratePhrase();
- Module.WasmWalletClient.CreateWallet(phrase, "/beam_wallet/wallet.db", "123");
-```
-
 ## MountFS
 ```javascript
-WasmWalletClient.MountFS(callback)
+WasmWalletClient.MountFS(callback : function)
 ```
 Asynchronously mounts WASM filesystem to the roor of IndexDB
 
@@ -166,9 +146,32 @@ Asynchronously mounts WASM filesystem to the roor of IndexDB
  }
 ```
 
+## CreateWallet
+```javascript
+WasmWalletClient.CreateWallet(seedPhrase : String, database : String, password : String)
+```
+Creates new wallet database
+
+### Parameters
+* `seedPhrase`: seed pharse for the wallet
+* `database` : path to the database in IndexedDB
+* `password` : password to the new wallet database
+
+### Return value
+* none
+
+### Notes
+* Ensure that `MountFS()` has been called before
+
+### Example 
+```javascript
+ let phrase = Module.WasmWalletClient.GeneratePhrase();
+ Module.WasmWalletClient.CreateWallet(phrase, "/beam_wallet/wallet.db", "123");
+```
+
 ## DeleteWallet
 ```javascript
-WasmWalletClient.DeleteWallet(database)
+WasmWalletClient.DeleteWallet(database : String)
 ```
 Deletes given wallet database from IndexDB
 
@@ -183,7 +186,7 @@ Deletes given wallet database from IndexDB
 
 ## IsInitialized
 ```javascript
-WasmWalletClient.IsInitialized(database)
+WasmWalletClient.IsInitialized(database : String)
 ```
 Ensures that database was created
 
@@ -199,7 +202,7 @@ Ensures that database was created
 
 ## CheckPassword
 ```javascript
-WasmWalletClient.CheckPassword(database, password)
+WasmWalletClient.CheckPassword(database : String, password : String)
 ```
 Tests if given password fits to the database
 
@@ -210,10 +213,12 @@ Tests if given password fits to the database
 ### Return value
 * `true` if password fits, otherwise `false`
 
+### Notes
+* Ensure that `MountFS()` has been called before
 
 ## Constructor
 ```javascript
-WasmWalletClient(database, password, nodeURL)
+WasmWalletClient(database : String, password : String, nodeURL : String)
 ```
 Creates new wallet client object
 
@@ -227,6 +232,7 @@ Creates new wallet client object
 
 ### Notes
 * wallet client can communicate with node over Web Sockets only, ensure that node located by `nodeURL` has WebSocket proxy enabled
+* ensure that `MountFS()` has been called before
 
 ### Example 
 ```javascript
@@ -246,7 +252,7 @@ Starts the wallet in the background thread
 
 ## stopWallet
 ```javascript
-function stopWallet(callback)
+function stopWallet(callback : function)
 ```
 Asynchronously stops the wallet running in the background
 
@@ -278,7 +284,7 @@ Checks if the wallet is running
 
 ## sendRequest
 ```javascript
-function sendRequest(jsonRequest)
+function sendRequest(jsonRequest : String)
 ```
 Sends [API](Beam-wallet-protocol-API) request to the wallet 
 
@@ -302,7 +308,7 @@ Sends [API](Beam-wallet-protocol-API) request to the wallet
 
 ## subscribe
 ```javascript
-function subscribe(callback)
+function subscribe(callback : function)
 ```
 Subscribes for API responses
 
@@ -321,7 +327,7 @@ Subscribes for API responses
 
 ## unsubscribe
 ```javascript
-function unsubscribe(index)
+function unsubscribe(index : Number)
 ```
 Unsubscribes from response notifications 
 
@@ -334,7 +340,7 @@ Unsubscribes from response notifications
 
 ## setSyncHandler
 ```javascript
-function setSyncHandler(handler)
+function setSyncHandler(handler : function)
 ```
 Sets synchronization handler, allows to track sync progress
 
@@ -353,7 +359,7 @@ Sets synchronization handler, allows to track sync progress
 
 ## setApproveSendHandler
 ```javascript
-function setApproveSendHandler(handler)
+function setApproveSendHandler(handler : function)
 ```
 Sets handler which allows to approve or reject any send operation initiated by DAPPs
 
@@ -375,7 +381,7 @@ Sets handler which allows to approve or reject any send operation initiated by D
 
 ## setApproveContractInfoHandler
 ```javascript
-function setApproveContractInfoHandler(handler)
+function setApproveContractInfoHandler(handler : function)
 ```
 Sets handler which allows to approve or reject any operation which requires user's attention from application shader
 
@@ -397,7 +403,7 @@ Sets handler which allows to approve or reject any operation which requires user
 
 ## createAppAPI
 ```javascript
-function createAppAPI(appid, appname, callback)
+function createAppAPI(appid : String, appname : String, callback : function)
 ```
 Asynchronously creates new application wallet API for given application
 
