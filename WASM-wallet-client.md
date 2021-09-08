@@ -16,12 +16,12 @@ WasmWalletClient.GeneratePhrase()
 Generates new seed phrase
 
 ### Return value
-* seed phrase, a string of 12 words from the dictionary separated separated by `;`
+* seed phrase, a string of 12 words from the dictionary separated separated by ` `
 
 ### Example 
 ```javascript
  var phrase = Module.WasmWalletClient.GeneratePhrase()
- console.log('seed phrase is: ', phrase);
+ console.log('seed phrase is: ', phrase); // OUTPUT: seed phrase is:  legend hurdle erode ribbon pass exit basket doll sorry version muscle brain
 ```
 
 ## IsAllowedWord
@@ -50,7 +50,7 @@ WasmWalletClient.IsValidPhrase(phrase)
 Validates given seed `phrase` 
 
 ### Parameters
-* `phrase` : a string of the words separated by `;`
+* `phrase` : a string of the words separated by ` `
 
 ### Return value
 * `true` if seed `phrase` is valid otherwise `false`
