@@ -4,8 +4,44 @@ WASM wallet client is a thin wrapper around Beam client library build into WASM 
 # API
 WASM wallet client module exports following classes:
 * [WasmWalletClient](#WasmWalletClient) - the main object provides a set of static and member methods to control the wallet. It could be used to implement BEAM wallet as a browser extension
+
+	Method | Description
+	--- | --- 
+	[startWallet](#startWallet) |  Starts the wallet in the background thread
+	[stopWallet](#stopWallet) |  Asynchronously stops the wallet running in the background
+	[isRunning](#isRunning) |  Checks if the wallet is running
+	[sendRequest](#sendRequest) |  Sends [API](Beam-wallet-protocol-API) request to the wallet 
+	[subscribe](#subscribe) |  Subscribes for API responses
+	[unsubscribe](#unsubscribe) |  Unsubscribes from response notifications 
+	[setSyncHandler](#setSyncHandler) |  Sets synchronization handler, allows to track sync progress
+	[setApproveSendHandler](#setApproveSendHandler) |  Sets handler which allows to approve or reject any send operation initiated by DAPPs
+	[setApproveContractInfoHandler](#setApproveContractInfoHandler) |  Sets handler which allows to approve or reject any operation which requires user's attention from application shader
+	[createAppAPI](#createAppAPI) |  Asynchronously creates new application wallet API for given application
+	[GeneratePhrase](#GeneratePhrase) |  Generates new seed phrase
+	[IsAllowedWord](#IsAllowedWord) |  Checks if given word is in the dictionary of the words allowed to be used in seed phrases
+	[IsValidPhrase](#IsValidPhrase) |  Validates given seed phrase
+	[ConvertTokenToJson](#ConvertTokenToJson) |  Converts given BEAM address to json
+	[ConvertJsonToToken](#ConvertJsonToToken) |  Packs transaction parameters presented as JSON object into BEAM address
+	[CreateWallet](#CreateWallet) |  Creates new wallet database
+	[MountFS](#MountFS) |  Asynchronously mounts WASM filesystem to the roor of IndexDB
+	[DeleteWallet](#DeleteWallet) |  Deletes given wallet database from IndexDB
+	[IsInitialized](#IsInitialized) |  Ensures that database was created
+	[CheckPassword](#CheckPassword) |  Tests if given password fits to the database
 * [AppAPI](#AppAPI) - a proxy API object, it gives limited wallet API for external web applications, which want to work with BEAM wallet 
+
+	Method | Description
+	--- | --- 
+	[callWalletApi](#callWalletApi) | Allows to call wallet API methods from application
+	[setHandler](#setHandler) | Sets handler to receive response for API request
+
 * [AppAPICallback](#AppAPICallback) - a callback object for applications, it allows the wallet to control the action which application want to perform.
+        
+	Method | Description
+	--- | --- 
+	[sendApproved](#sendApproved) | Approves send request from application
+	[sendRejected](#sendRejected) | Rejects send request from application
+	[contractInfoApproved](#contractInfoApproved) | Approves contract call 
+	[contractInfoRejected](#contractInfoRejected) | Rejects contract call
 
 # WasmWalletClient
 
@@ -89,7 +125,7 @@ Packs transaction parameters presented as JSON object into BEAM address
 ```javascript
 WasmWalletClient.CreateWallet(seedPhrase, database, password)
 ```
-Create new wallet database
+Creates new wallet database
 
 ### Parameters
 * `seedPhrase`: seed pharse for the wallet
@@ -109,7 +145,7 @@ Create new wallet database
 ```javascript
 WasmWalletClient.MountFS(callback)
 ```
-Asynchronously mounts WASM filesystem to the rool of IndexDB
+Asynchronously mounts WASM filesystem to the roor of IndexDB
 
 ### Parameters
 * `callback` : mounting completion handler
