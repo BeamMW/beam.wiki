@@ -202,19 +202,30 @@ Ensures that database was created
 
 ## CheckPassword
 ```javascript
-WasmWalletClient.CheckPassword(database : String, password : String)
+WasmWalletClient.CheckPassword(database : String, password : String, callback : function)
 ```
-Tests if given password fits to the database
+Tests asynchronously if given password fits to the database
 
 ### Parameters
 * `database` : path to the database
 * `password` : password to test
+* `callback` : asynchronously returns the result of the test
 
 ### Return value
-* `true` if password fits, otherwise `false`
+* none
 
 ### Notes
 * Ensure that `MountFS()` has been called before
+
+### Example
+```javascript
+  Module.WasmWalletClient.CheckPassword("/beam_wallet/wallet.db", "13", (res) => {
+  if (res)
+    console.log("Password is correct")
+  else
+    console.log("Password is not correct")
+  })
+```
 
 ## Constructor
 ```javascript
