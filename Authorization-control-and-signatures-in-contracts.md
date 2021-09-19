@@ -66,14 +66,13 @@ Normally challenges for signatures are derived using _Random Oracle Model_, whic
 
 So we recommend deriving an arbitrary ephemeral (unique) key. Its image (pubKey) should be included in the method arguments, and initialize the _Oracle_ (challenges derivation), **AND** it also should be included in the <u>native</u> kernel signature (i.e. `Env::AddSig()`).
 
-So we recommend using a hybrid of a custom and native signatures. By such it's no more feasible to hijack the signature.
+So we recommend using a hybrid of a custom and native signatures. Instead of binding the signature to a message, we recommend binding it to an ephemeral key, whose signature in turn is bound to the kernel blidning factor. By such it's no more feasible to hijack the signature.
 
-# Building a transaction that uses custom signature scheme
-
+# Building a mutli-signed transaction using native signature
 
 In simple scenario the app calls `Env::GenerateKernel()`, and supplies the info about how it should be signed (gives array of `SigRequest`), the signing itself is deferred until a later stage. Hence some kernel parameters may still vary: min/max height, fee.
 
-For custom signature scheme it's different. All the kernel parameters must be decided in advance, so that all the challenges can be derived.
+For multi-signed transactions this is different. All the kernel parameters must be decided in advance, so that all the challenges can be derived.
 Those include:
 
 * Standard parameters: **contractID**, method number, args
@@ -115,7 +114,7 @@ Some examples of this flow:
 
 When app is invoked in the wallet, it's possible to define its _privilege level_, which may restrict its access to potentially dangerous functionality.
 
-* Level 0: apps have no access to any user-specific info, and no permission to create transactions. They can only interpret and display the blockchain status information. This is considered safe (though of course the info that apps displays may be misleading).
+* Level 0: apps have no access to any user-specific info, and no permission to create transactions. They can only interpret and display the blockchain status information. This is considered safe (though of course the info that app displays may be misleading).
 
 * Level 1 (default): Apps have an access to user's public keys (only those related to contracts), and can ask to create transactions. For the transactions the user sees the resulting balance (funds in/out), and they need user approval. There are 2 risks to consider:
   * There is no reliable way to know it the funds are spent as supposed. A malicious app can steal those funds by sending them such that they won't be accessible by the user in the future.
