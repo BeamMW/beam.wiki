@@ -71,7 +71,7 @@ Owner Viewer key: +SevBZ++xL1wEM+yyGbMI+ZElHahudX8mh6Hu/atJrdtzAOD2zpeb2LPIqQcnv
 ```
 _Owner Key_ should be kept secret. _Owner Key_ does not allow to spend coins, however it will allow to see all coins mined for you by all miners that use this _Owner Кey_.
 
-Here you can read about all the `beam-wallet` commands: https://documentation.beam.mw/en/latest/rtd_pages/user_cli_wallet_guide.html
+Here you can read about all the `beam-wallet` commands: https://beamx.gitbook.io/cli-guide/
 
 ## Starting a Node
 Run the node with your _Owner Key_ and make sure it has completed the synchronization with the network:  
@@ -120,7 +120,7 @@ ap-node04.mainnet.beam.mw:8100
 </details>
 
 ### Mining support
-Beam Node also provides built-in support for *Stratum API* allowing to connect multiple external mining clients to a single node, [read more...](https://documentation.beam.mw/en/latest/rtd_pages/user_beam_node_guide.html#mining-mode).
+Beam Node also provides built-in support for *Stratum API* allowing to connect multiple external mining clients to a single node, [read more...](https://beamx.gitbook.io/beam-mining).
 
 ## Wallet API
 
