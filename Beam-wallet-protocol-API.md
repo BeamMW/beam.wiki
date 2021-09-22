@@ -138,8 +138,8 @@ Add `--use_tls=1` to enable TLS encryption. You have supply the valid 3rd-party 
 
 For testing you can download the sample certificate and key files from here:  
 
-[Certificate  File](https://documentation.beam.mw/en/latest/_downloads/stratum.crt)  
-[Certificate  Private Key  File](https://documentation.beam.mw/en/latest/_downloads/stratum.key)
+[Certificate  File](https://firebasestorage.googleapis.com/v0/b/gitbook-28427.appspot.com/o/assets%2F-MahNa0IaGxTr8GkB5rz%2F-Mb6iKWRWPQD7ljMB61A%2F-Mb6q79H8fH8zbfxJrei%2Fstratum.crt?alt=media&token=29cad8ec-2911-446e-b1d4-991401e19d0d)  
+[Certificate  Private Key  File](https://firebasestorage.googleapis.com/v0/b/gitbook-28427.appspot.com/o/assets%2F-MahNa0IaGxTr8GkB5rz%2F-Mb6iKWRWPQD7ljMB61A%2F-Mb6qjg8lMk1JOdjnnpG%2Fstratum.key?alt=media&token=4c1d1228-fa6d-4f50-a7d0-020966529204)
 
 ## IP whitelisting
 
