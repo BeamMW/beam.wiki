@@ -136,7 +136,7 @@ curl -d '{"jsonrpc":"2.0","id":1,"method":"wallet_status"}'
 
 Add `--use_tls=1` to enable TLS encryption. You have supply the valid 3rd-party certificate or create a self signed certificate. Pass them to the API server using `--tls_cert` and `--tls_key` options.
 
-For testing you can download the sample certificate and key files from here:  
+For testing you can download the sample certificate and key files from [here](https://beamx.gitbook.io/beam-node-user-guide/mining-mode/mining-using-external-miner#certificate-and-keys)  or clicking the links below:  
 
 [Certificate  File](https://firebasestorage.googleapis.com/v0/b/gitbook-28427.appspot.com/o/assets%2F-MahNa0IaGxTr8GkB5rz%2F-Mb6iKWRWPQD7ljMB61A%2F-Mb6q79H8fH8zbfxJrei%2Fstratum.crt?alt=media&token=29cad8ec-2911-446e-b1d4-991401e19d0d)  
 [Certificate  Private Key  File](https://firebasestorage.googleapis.com/v0/b/gitbook-28427.appspot.com/o/assets%2F-MahNa0IaGxTr8GkB5rz%2F-Mb6iKWRWPQD7ljMB61A%2F-Mb6qjg8lMk1JOdjnnpG%2Fstratum.key?alt=media&token=4c1d1228-fa6d-4f50-a7d0-020966529204)
