@@ -126,11 +126,11 @@ Beam Node also provides built-in support for *Stratum API* allowing to connect m
 ## Wallet API
 
 With Wallet API you can 
-* check current [wallet status and (balance)](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API#wallet_status)
-* get all your [UTXO](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API#get_utxo)/[transactions](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API#tx_list) list
-* [create](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API#create_address)/[verify](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API#validate_address) address 
-* [send funds](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API#tx_send) and [cancel](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API#tx_cancel) transactions
-* make a [split of UTXO](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API#tx_split) - create a specific set of outputs with given set of values
+* check current [wallet status and (balance)](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v6.1#wallet_status)
+* get all your [UTXO](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v6.1#get_utxo)/[transactions](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v6.1#tx_list) list
+* [create](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v6.1#create_address)/[verify](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v6.1#validate_address) address 
+* [send funds](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v6.1#tx_send) and [cancel](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v6.1#tx_cancel) transactions
+* make a [split of UTXO](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v6.1#tx_split) - create a specific set of outputs with given set of values
 
 There are two ways to send JSON RPC commands to the API, 
 * using TCP socket 
