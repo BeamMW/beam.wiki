@@ -141,7 +141,7 @@ With HTTP you can do POST requests using `curl` command.
 
 So, to start API with HTTP support use the command: 
  
-`./wallet-api --node_addr=x.x.x.x:port --api_use_http=1`  
+`./wallet-api --node_addr=x.x.x.x:port --use_http=1`  
 where `node_addr` is your node address and port.
 
 See detailed [wallet API documentation](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API).
