@@ -10,6 +10,7 @@ WASM wallet client module exports following classes:
 	[startWallet](#startWallet) |  Starts the wallet in the background thread
 	[stopWallet](#stopWallet) |  Asynchronously stops the wallet running in the background
 	[isRunning](#isRunning) |  Checks if the wallet is running
+	[isHeadless](#isHeadless) |  Checks if the wallet is `headless`, i.e. without master and owner keys
 	[sendRequest](#sendRequest) |  Sends [API](Beam-wallet-protocol-API) request to the wallet 
 	[subscribe](#subscribe) |  Subscribes for API responses
 	[unsubscribe](#unsubscribe) |  Unsubscribes from response notifications 
@@ -24,6 +25,7 @@ WASM wallet client module exports following classes:
 	[ConvertJsonToToken](#ConvertJsonToToken) |  Packs transaction parameters presented as JSON object into BEAM address
 	[MountFS](#MountFS) |  Asynchronously mounts WASM filesystem to the roor of IndexDB
 	[CreateWallet](#CreateWallet) |  Creates new wallet database
+	[CreateHeadlessWallet](#CreateHeadlessWallet) |  Creates new wallet database without master and owner key. The wallet with such a database can communicate with the node, but cannot make transactions or detect any UTXO event. It can generate public keys, but they all are temporary and provided only for the reason to have viewer access to dapps
 	[DeleteWallet](#DeleteWallet) |  Deletes given wallet database from IndexDB
 	[IsInitialized](#IsInitialized) |  Ensures that database was created
 	[CheckPassword](#CheckPassword) |  Tests if given password fits to the database
@@ -313,6 +315,18 @@ Checks if the wallet is running
 
 ### Return value
 * `true` if the wallet is running, `false` otherwise
+
+## isHeadless
+```javascript
+function isHeadless()
+```
+Checks if the wallet is `headless`, i.e. without master and owner keys
+
+### Parameters
+* none
+
+### Return value
+* `true` if the wallet is headless, `false` otherwise
 
 
 ## sendRequest
