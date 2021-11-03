@@ -169,6 +169,28 @@ Creates new wallet database
  Module.WasmWalletClient.CreateWallet(phrase, "/beam_wallet/wallet.db", "123");
 ```
 
+## CreateHeadlessWallet
+```javascript
+WasmWalletClient.CreateHeadlessWallet(database : String, password : String)
+```
+Creates new wallet database without master and owner key. The wallet with such a database can communicate with the node, but cannot make transactions or detect any UTXO event. It can generate public keys, but they all are temporary and provided only for the reason to have viewer access to dapps
+
+### Parameters
+* `database` : path to the database in IndexedDB
+* `password` : password to the new wallet database
+
+### Return value
+* none
+
+### Notes
+* Ensure that `MountFS()` has been called before
+
+### Example 
+```javascript
+ let phrase = Module.WasmWalletClient.GeneratePhrase();
+ Module.WasmWalletClient.CreateWallet(phrase, "/beam_wallet/wallet.db", "123");
+```
+
 ## DeleteWallet
 ```javascript
 WasmWalletClient.DeleteWallet(database : String)
