@@ -130,7 +130,7 @@ WasmWalletClient.MountFS(callback : function)
 Asynchronously mounts WASM filesystem to the roor of IndexDB
 
 ### Parameters
-* `callback` : mounting completion handler
+* `callback` : mounting completion handler, if an error occurred, it will be provided as a parameter to this function.
 
 ### Return value
 * none
@@ -140,11 +140,13 @@ Asynchronously mounts WASM filesystem to the roor of IndexDB
 
 ### Example 
 ```javascript
- Module.WasmWalletClient.MountFS(function() {
-   console.log("mounted");
-   var walletClient = new Module.WasmWalletClient("/beam_wallet/wallet.db",
+ Module.WasmWalletClient.MountFS(function(error) {
+   if (error != null) {
+     console.log("mounted");
+     var walletClient = new Module.WasmWalletClient("/beam_wallet/wallet.db",
                                                   "123",
                                                   "eu-node01.masternet.beam.mw:8200");
+   }
  }
 ```
 
