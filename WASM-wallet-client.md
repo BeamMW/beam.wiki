@@ -477,6 +477,23 @@ Asynchronously creates new application wallet API for given application
  });
 ```
 
+## importRecovery
+```javascript
+function importRecovery(recoveryData: Uint8Array, callback: function(error, done, total))
+```
+Asynchronously imported recovery data
+
+### Parameters
+* `recoveryData` : downloaded recovery data
+* `callback` : the name of the app
+
+### Example 
+```javascript
+ 
+```
+
+void (const std::string& buf, val&& callback)
+
 # AppAPI
 ## callWalletApi
 ## setHandler
