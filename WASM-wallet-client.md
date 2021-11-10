@@ -6,7 +6,9 @@ WASM wallet client module exports following classes:
 * [WasmWalletClient](#WasmWalletClient) - the main object provides a set of static and member methods to control the wallet. It could be used to implement BEAM wallet as a browser extension
 
 	Method | Description
-	--- | --- 
+	--- | ---
+	[Constructor](#Constructor) |  Creates new regular wallet object
+	[Headless constructor](#Headless-constructor) |  Creates new headless wallet object
 	[startWallet](#startWallet) |  Starts the wallet in the background thread
 	[stopWallet](#stopWallet) |  Asynchronously stops the wallet running in the background
 	[isRunning](#isRunning) |  Checks if the wallet is running
@@ -25,7 +27,6 @@ WASM wallet client module exports following classes:
 	[ConvertJsonToToken](#ConvertJsonToToken) |  Packs transaction parameters presented as JSON object into BEAM address
 	[MountFS](#MountFS) |  Asynchronously mounts WASM filesystem to the roor of IndexDB
 	[CreateWallet](#CreateWallet) |  Creates new wallet database
-	[CreateHeadlessWallet](#CreateHeadlessWallet) |  Creates new wallet database without master and owner key. The wallet with such a database can communicate with the node, but cannot make transactions or detect any UTXO event. It can generate public keys, but they all are temporary and provided only for the reason to have viewer access to dapps
 	[DeleteWallet](#DeleteWallet) |  Deletes given wallet database from IndexDB
 	[IsInitialized](#IsInitialized) |  Ensures that database was created
 	[CheckPassword](#CheckPassword) |  Tests if given password fits to the database
@@ -173,28 +174,6 @@ Creates new wallet database
  Module.WasmWalletClient.CreateWallet(phrase, "/beam_wallet/wallet.db", "123");
 ```
 
-## CreateHeadlessWallet
-```javascript
-WasmWalletClient.CreateHeadlessWallet(database : String, password : String)
-```
-Creates new wallet database without master and owner key. The wallet with such a database can communicate with the node, but cannot make transactions or detect any UTXO event. It can generate public keys, but they all are temporary and provided only for the reason to have viewer access to dapps
-
-### Parameters
-* `database` : path to the database in IndexedDB
-* `password` : password to the new wallet database
-
-### Return value
-* none
-
-### Notes
-* Ensure that `MountFS()` has been called before
-
-### Example 
-```javascript
- let phrase = Module.WasmWalletClient.GeneratePhrase();
- Module.WasmWalletClient.CreateWallet(phrase, "/beam_wallet/wallet.db", "123");
-```
-
 ## DeleteWallet
 ```javascript
 WasmWalletClient.DeleteWallet(database : String)
@@ -275,7 +254,29 @@ Creates new wallet client object
 ```javascript
  var walletClient = new Module.WasmWalletClient("/beam_wallet/wallet.db",
                                                 "123",
+
                                                 "eu-node01.masternet.beam.mw:8200");
+```
+
+## Headless constructor
+```javascript
+WasmWalletClient(nodeURL : String)
+```
+Creates new headless wallet client object. It doesn't have a master key. The wallet with such a database can communicate with the node, but cannot make transactions or detect any UTXO event. It can generate public keys, but they all are temporary and provided only for the reason to have viewer access to dapps
+
+### Parameters
+* `nodeURL` : URL to BEAM node to communicate with
+
+### Return value
+* object of the wallet client
+
+### Notes
+* wallet client can communicate with node over Web Sockets only, ensure that node located by `nodeURL` has WebSocket proxy enabled
+* headless wallet doesn't require `MountFS()` to be called before
+
+### Example 
+```javascript
+ var walletClient = new Module.WasmWalletClient("eu-node01.masternet.beam.mw:8200");
 ```
 
 ## startWallet
