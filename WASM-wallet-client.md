@@ -489,7 +489,23 @@ Asynchronously imported recovery data
 
 ### Example 
 ```javascript
- 
+ // download function should be defined by user
+ download("recovery.bin", function(error, data) {
+    if (error == null) {
+        console.log("downloaded recovery")
+        walletClient.importRecovery(data, function(error, done, total) {
+            if (error == null) {
+                console.log(`Restoring ${done}/${total}`)
+            } else {
+                console.log(`Failed to recover: ${error}`)
+            }
+        });
+        
+    } else {
+        console.log("failed to download recovery")
+    }
+
+});
 ```
 
 void (const std::string& buf, val&& callback)
