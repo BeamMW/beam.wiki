@@ -20,6 +20,7 @@ WASM wallet client module exports following classes:
 	[setApproveSendHandler](#setApproveSendHandler) |  Sets handler which allows to approve or reject any send operation initiated by DAPPs
 	[setApproveContractInfoHandler](#setApproveContractInfoHandler) |  Sets handler which allows to approve or reject any operation which requires user's attention from application shader
 	[createAppAPI](#createAppAPI) |  Asynchronously creates new application wallet API for given application
+	[importRecovery](#importRecovery) |  Asynchronously imports recovery data
 	[GeneratePhrase](#GeneratePhrase) |  Generates new seed phrase
 	[IsAllowedWord](#IsAllowedWord) |  Checks if given word is in the dictionary of the words allowed to be used in seed phrases
 	[IsValidPhrase](#IsValidPhrase) |  Validates given seed phrase
@@ -481,11 +482,11 @@ Asynchronously creates new application wallet API for given application
 ```javascript
 function importRecovery(recoveryData: Uint8Array, callback: function(error, done, total))
 ```
-Asynchronously imported recovery data
+Asynchronously imports recovery data
 
 ### Parameters
 * `recoveryData` : downloaded recovery data
-* `callback` : the name of the app
+* `callback` : callback function, which allows to handle errors via `error` parameter and to report progress using `done` and `total`
 
 ### Example 
 ```javascript
@@ -507,8 +508,6 @@ Asynchronously imported recovery data
 
 });
 ```
-
-void (const std::string& buf, val&& callback)
 
 # AppAPI
 ## callWalletApi
