@@ -36,9 +36,9 @@ Please, look reference to root `CMakeLists.txt` file.
 
 # Windows
 1. Install Visual Studio >= 2017 with CMake support.
-1. Download and install Boost prebuilt binaries https://sourceforge.net/projects/boost/files/boost-binaries/1.68.0/boost_1_68_0-msvc-14.1-64.exe, also add `BOOST_ROOT` to the _Environment Variables_.
+1. Download and install Boost prebuilt binaries https://sourceforge.net/projects/boost/files/boost-binaries/1.75.0/boost_1_75_0-msvc-14.1-64.exe, also add `BOOST_ROOT` to the _Environment Variables_.
 1. Download and install OpenSSL prebuilt binaries https://slproweb.com/products/Win32OpenSSL.html (`Win64 OpenSSL v1.1.0h` for example) and add `OPENSSL_ROOT_DIR` to the _Environment Variables_.
-1. Add `.../boost_1_68_0/lib64-msvc-14.1` to the _System Path_.
+1. Add `.../boost_1_75_0/lib64-msvc-14.1` to the _System Path_.
 1. Open project folder in Visual Studio, select your target (`Release-x64` for example, if you downloaded 64bit Boost and OpenSSL) and select `CMake -> Build All`.
 1. Open cache folder
    ```
