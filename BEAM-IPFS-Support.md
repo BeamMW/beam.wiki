@@ -25,3 +25,22 @@ chmod  +x ./beam_ipfs
 ```bash
 ./beam-ipfs swarm peers
 ```
+
+## Fedora Go-IPFS unit file
+
+/etc/systemd/system/ipfs.service
+
+```
+[Unit]
+Description=GO IPFS Node
+
+[Service]
+Environment="IPFS_PATH=/home/ubuntu/go-ipfs-node/repo"
+# uncomment if private IPFS network
+# Environment="LIBP2P_FORCE_PNET=1"
+WorkingDirectory=/home/ubuntu/go-ipfs-node
+ExecStart=/home/ubuntu/go-ipfs-node/ipfs daemon
+
+[Install]
+WantedBy=multi-user.target
+```
