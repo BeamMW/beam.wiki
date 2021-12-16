@@ -26,7 +26,7 @@ chmod  +x ./beam_ipfs
 ./beam-ipfs swarm peers
 ```
 
-## Fedora Go-IPFS unit file
+## SystemD Go-IPFS unit file
 
 /etc/systemd/system/ipfs.service
 
