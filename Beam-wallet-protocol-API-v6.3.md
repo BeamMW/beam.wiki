@@ -2,20 +2,10 @@
 
 ### Changed methods
 
-- [wallet_status](#wallet_status) added `nz_totals` param, returns additional `is_in_sync` & `current_state_timestamp` fields. Method now is 
+- [tx_status](#wallet_status) added `nz_totals` param, returns additional `is_in_sync` & `current_state_timestamp` fields. Method now is 
   allowed to be called from apps but does not return balances
 - [get_asset_info](#get_asset_info) returns additional `metadata_kv`, `metadata_std_min`, `metadata_v50`, `metadata_v60`, `metadata_std` & `metadata_pairs` fields
 - [invoke_contract](#invoke_contract) priority queue of request added together with `priority` & `unique` parameters
-
-### New events
-
-- [ev_sync_progress](#ev_sync_progress) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
-- [ev_system_state](#ev_system_state) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
-- [ev_addrs_changed](#ev_addrs_changed) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
-- [ev_assets_changed](#ev_assets_changed)
-- [ev_utxos_changed](#ev_utxos_changed)
-- [ev_txs_changed](#ev_txs_changed) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
-
 
 ## API Error codes
 
