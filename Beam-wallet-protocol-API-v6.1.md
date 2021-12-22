@@ -1388,7 +1388,7 @@ These events are generated when some entity/set of entities is changed. Every `c
     * `1`, `removed` - removed entities are in the array
     * `2`, `updated` - updated entities are in the array
     * `3`, `reset` - discard all the previously stored entities, new ones are in the array
-* `change_str` - string representation of the `change` field, values are listed abov
+* `change_str` - string representation of the `change` field, values are listed above
 * array of changed entities (name differs based on the entity type)
 
 ## ev_sync_progress
