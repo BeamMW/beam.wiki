@@ -226,4 +226,9 @@ Methods that can return asset entities (for example `wallet_status` or `get_utxo
 
 In most method responses responses an additional `asset_id` field is returned by default even if assets support is not enabled. It is always 0 for BEAM and can be safely ignored.
 
+## IPFS Support
 
+String with 6.3 BEAM comes with built-in IPFS support. Please refer the following pages for more details
+
+* [BEAM IPFS Support](https://github.com/BeamMW/beam/wiki/BEAM-IPFS-Support)
+* [v6.3 API](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v6.3)
