@@ -76,7 +76,7 @@ Client should subscribe to events via [ev_subunsub](#ev_subunsub) method. Events
     * `1`, `removed` - removed entities are in the array
     * `2`, `updated` - updated entities are in the array
     * `3`, `reset` - discard all the previously stored entities, new ones are in the array
-* `changestr` - string representation of the `change` field, values are listed abov
+* `changestr` - string representation of the `change` field, values are listed above
 * array of changed entities (name differs based on the entity type)
 
 - [ev_sync_progress](#ev_sync_progress) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
