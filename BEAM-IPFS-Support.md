@@ -1,3 +1,5 @@
+As of v6.3 BEAM adds IPFS support and IPFS can be accessed via API. In UI, Mobile clients & WASM client IPFS is enabled by default. In wallet-api `--enable_ipfs=true` option should be specified.
+
 ## BEAM IPFS Config
 
 BEAM IPFS repository is located in the `[wallet data folder]/ipfs-repo` until `--ipfs_repo=[path]` option is specified. When there is no initialized IPFS repository in the given path it would be automatically initialized with the default 'server' IPFS profile except the following custom BEAM settings:
