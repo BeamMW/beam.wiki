@@ -1,4 +1,6 @@
-As of v6.3 BEAM adds IPFS support and IPFS can be accessed via API. In UI, Mobile clients & WASM client IPFS is enabled by default. In wallet-api `--enable_ipfs=true` option should be specified.
+As of v6.3 BEAM adds IPFS support and IPFS can be accessed via API. Refer [version 6.3 API](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v6.3) for descrption of supported IPFS calls. 
+
+In UI, Mobile clients & WASM client IPFS is enabled by default. In wallet-api `--enable_ipfs=true` option should be specified.
 
 ## BEAM IPFS Config
 
