@@ -30,4 +30,4 @@
        * [Transaction management](https://github.com/BeamMW/shader-sdk/wiki/BVM-functions-for-shaders#transaction-management)
 
 **IPFS**
-* [BEAM IPFS Support(https://github.com/BeamMW/beam/wiki/BEAM-IPFS-Support)
+* [BEAM IPFS Support](https://github.com/BeamMW/beam/wiki/BEAM-IPFS-Support)
