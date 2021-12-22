@@ -1,6 +1,6 @@
 # Useful stuff
 
-### IPFS Config
+### BEAM IPFS Config
 
 BEAM IPFS repo is located in the `[wallet data folder]/ipfs-repo` until `--ipfs_repo=[path]` option is specified. When there is no initialized IPFS repository in the given path it would be automatically initialized with the default 'server' IPFS profile except the following custom BEAM settings:
 
@@ -9,6 +9,15 @@ BEAM IPFS repo is located in the `[wallet data folder]/ipfs-repo` until `--ipfs_
 * Swarm.ConnMgr.GracePeriod - 20s / `--ipfs_grace_period`
 * Bootstrap - default BEAM bootstrap node(s) / `--ipfs_bootstrap` (comma separated list)
 * Addresses.Swarm - custom 10100 listening port / `--ipfs_swarm_port`
+* swarm.key file is created to ensure connection to the BEAM private IPFS network
+
+There are no changes in default IPFS repo layout, i.e. `config` file is created &c and you are able to manage the IPFS repo via default IPFS cli tool paired with the `IPFS_PATH` environment variable. 
+
+### ipfs-repo/beam-lock-settings file
+
+On every start BEAM would force and overwrite the aforementioned BEAM settings in the ipfs-repo/config file.** If you want to override this behavior, edit the `ipfs-repo/config` file manually or via cli preserving your custom settings `ipfs-repo/beam-lock-settings` file should be created.
+
+If `ipfs-repo/beam-lock-settings` is present BEAM would not make any changes to the `ipfs-repo/config` file.
 
 ### Access BEAM IPFS node using standard IPFS cli tool
 
