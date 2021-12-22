@@ -228,7 +228,7 @@ In most method responses responses an additional `asset_id` field is returned by
 
 ## IPFS Support
 
-String with 6.3 BEAM comes with built-in IPFS support. Please refer the following pages for more details
+String with v6.3 BEAM comes with built-in IPFS support. Please refer the following pages for more details
 
 * [BEAM IPFS Support](https://github.com/BeamMW/beam/wiki/BEAM-IPFS-Support)
 * [v6.3 API](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v6.3)
