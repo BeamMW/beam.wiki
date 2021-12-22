@@ -1,5 +1,4 @@
-**THIS DOCUMENT DESCRIBES UPCOMING AND NOT YET RELEASED v6.4 API**
-Subject to change without prior notice.
+**THIS DOCUMENT DESCRIBES UPCOMING AND NOT YET RELEASED v6.3 API. Subject to change without prior notice.**
 
 ## What's new in v6.3
 
