@@ -2,11 +2,11 @@
 
 ### IPFS Config
 
-BEAM IPFS repo is located in the `[wallet data folder]/ipfs-repo` folder until `--ipfs_repo=[path]` option is specified. When there is no initialized IPFS repository in the given path it would be automatically initialized with the default 'server' IPFS profile except the following custom BEAM settings:
+BEAM IPFS repo is located in the `[wallet data folder]/ipfs-repo` until `--ipfs_repo=[path]` option is specified. When there is no initialized IPFS repository in the given path it would be automatically initialized with the default 'server' IPFS profile except the following custom BEAM settings:
 
 * Swarm.ConnMgr.LowWater - is set to 100. Can be changed via `--ipfs_low_water` option
-* Swarm.ConnMgr.HighWater - 200/`--ipfs_high_water`
-* Swarm.ConnMgr.GracePeriod - 20s/`--ipfs_grace_period`
+* Swarm.ConnMgr.HighWater - 200/--ipfs_high_water
+* Swarm.ConnMgr.GracePeriod - 20s/--ipfs_grace_period
 
 ### Access BEAM IPFS node using standard IPFS cli tool
 
