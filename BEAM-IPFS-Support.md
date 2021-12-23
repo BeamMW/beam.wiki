@@ -4,7 +4,7 @@ As of v6.3 BEAM adds IPFS support and IPFS can be accessed via API. Refer [versi
 
 * in Desktop UI client IPFS is enabled by default and IPFS node is started grating full IPFS support
 * in wallet-api IPFS support is disabled by default, `--enable_ipfs=true` option should be specified to start IPFS node granting full IPFS support
-* in Mobile clients & WASM client limited IPFS support is enabled. No local IPFS node, write-only methods like ipfs_add/ipfs_pin would fail. Read-only methods like ipfs_get would be enabled via http cals to BEAM managed IPFS nodes.
+* in Mobile clients & WASM client limited IPFS support is enabled. No local IPFS node, write-only methods like ipfs_add/ipfs_pin would fail. Read-only methods like ipfs_get are be enabled via http cals to BEAM managed IPFS nodes.
 
 ## BEAM IPFS Config
 
@@ -18,6 +18,10 @@ BEAM IPFS repository is located in the `[wallet data folder]/ipfs-repo` until `-
 * swarm.key file is created to ensure connection to the BEAM private IPFS network
 
 There are no changes in default IPFS repo layout, i.e. `config` file is created &c and you are able to manage the IPFS repo via default IPFS cli tool paired with the `IPFS_PATH` environment variable. 
+
+### CLI/Desktop config
+
+TBD
 
 ### ipfs-repo/config.lock file
 
