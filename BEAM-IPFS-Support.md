@@ -11,7 +11,7 @@ BEAM IPFS repository is located in the `[wallet data folder]/ipfs-repo` until `-
 * Swarm.ConnMgr.LowWater - is set to 100. Can be changed via `--ipfs_low_water` option
 * Swarm.ConnMgr.HighWater - 200 / `--ipfs_high_water`
 * Swarm.ConnMgr.GracePeriod - 20 (seconds) / `--ipfs_grace_period`
-* Bootstrap - default BEAM bootstrap node(s) / `--ipfs_bootstrap` (space separated (multiaddr)[https://github.com/multiformats/multiaddr] list)
+* Bootstrap - default BEAM bootstrap node(s) / `--ipfs_bootstrap` (space separated [multiaddr](https://github.com/multiformats/multiaddr) list)
 * Addresses.Swarm - custom 10100 listening port / `--ipfs_swarm_port`
 * swarm.key file is created to ensure connection to the BEAM private IPFS network
 
