@@ -21,7 +21,7 @@ There are no changes in default IPFS repo layout, i.e. `config` file is created 
 
 This section describes BEAM extension to IPFS repo & config handling.
 
-On every start BEAM would force and overwrite the aforementioned BEAM settings in the ipfs-repo/config file. If you want to override this behavior, i.e. edit the `ipfs-repo/config` file manually or via cli and preserve your custom changes `ipfs-repo/config.lock` file should be created.
+On every start BEAM would force and overwrite the aforementioned BEAM settings in the `ipfs-repo/config` file. If you want to override this behavior, i.e. edit the `ipfs-repo/config` file manually or via cli and preserve your custom changes `ipfs-repo/config.lock` file should be created.
 
 If `ipfs-repo/config.lock` is present BEAM would not make any changes to the `ipfs-repo/config` file and all `--ipfs-xxx` options related to the IPF configuration would be ignored.
 
