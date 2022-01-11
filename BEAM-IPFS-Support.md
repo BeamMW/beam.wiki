@@ -32,7 +32,7 @@ This section describes BEAM extension to IPFS repo & config handling.
 
 On every start BEAM would force and overwrite the aforementioned BEAM custom settings in the `ipfs-repo/config` file. If you want to cancel this behavior, i.e. edit the `ipfs-repo/config` file manually or via cli and preserve your custom changes `ipfs-repo/config.lock` file should be created.
 
-If `ipfs-repo/config.lock` is present BEAM would not make any changes to the `ipfs-repo/config` file and all `--ipfs-xxx` options related to the IPF configuration would be ignored as well as any options set via desktop UI, desktop UI `settings.ini` file and `wallet_api.cfg` file. I.E. `config.lock` is always takes precedence, all other ways to change IPFS settings are immediately blocked and ignored if this file is present.
+If `ipfs-repo/config.lock` is present BEAM would not make any changes to the `ipfs-repo/config` file. All ways to change IPFS settings are immediately blocked and ignored including `--ipfs-xxx` CLI options, any IPFS options set in `wallet_api.cfg` file, any IPFS options set via desktop UI and any IPFS options set in desktop UI `settings.ini` file.
 
 ## Useful stuff
 
