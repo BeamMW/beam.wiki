@@ -12,23 +12,19 @@ As of v6.3 BEAM adds IPFS support and IPFS can be accessed via API. Refer [versi
 
 BEAM IPFS repository is located in the `[wallet data folder]/ipfs-repo` until `--ipfs_repo=[path]` option is specified. When there is no initialized IPFS repository in the given path it would be automatically initialized with the default 'server' IPFS profile except the following custom BEAM settings:
 
-* `Swarm.ConnMgr.LowWater` - is set to 100. Can be changed using `--ipfs_low_water` option in API CLI, using `ipfs_low_water` optin in `wallet_api.cfg` and using `[ipfsnode]/ipfs_low_water` in Desktop client 'settings.ini' file.
+* `Swarm.ConnMgr.LowWater` - is set to 100. Can be changed using `--ipfs_low_water` option in API CLI and using `[ipfsnode] ipfs_low_water=` in Desktop client 'settings.ini' file.
 
-* `Swarm.ConnMgr.HighWater` - 200. / `--ipfs_high_water`, `wallet_api.cfg -> ipfs_high_water`, `settings.ini -> [ipfsnode]/ipfs_high_water`
+* `Swarm.ConnMgr.HighWater` - 200. / `--ipfs_high_water`, `settings.ini -> [ipfsnode] ipfs_high_water=`
 
-* Swarm.ConnMgr.GracePeriod - 20 (seconds) / `--ipfs_grace_period`, `wallet_api.cfg -> ipfs_grace_period`, `settings.ini -> [ipfsnode]/ipfs_grace_period`
+* Swarm.ConnMgr.GracePeriod - 20 (seconds) / `--ipfs_grace_period`, `settings.ini -> [ipfsnode] ipfs_grace_period=`
 
-* Bootstrap - default BEAM bootstrap node(s) / `--ipfs_bootstrap` (space separated [multiaddr](https://github.com/multiformats/multiaddr) list), `wallet_api.cfg -> ipfs_bootstrap`, `settings.ini -> [ipfsnode]/ipfs_bootstrap`
+* Bootstrap - default BEAM bootstrap node(s) / `--ipfs_bootstrap` (space separated [multiaddr](https://github.com/multiformats/multiaddr) list), `settings.ini -> [ipfsnode] ipfs_bootstrap=`
 
-* Addresses.Swarm - custom 10100 listening port / `--ipfs_swarm_port`, `wallet_api.cfg -> ipfs_swarm_port`, `settings.ini -> [ipfsnode]/ipfs_swarm_port`
+* Addresses.Swarm - custom 10100 listening port / `--ipfs_swarm_port`, `settings.ini -> [ipfsnode] ipfs_swarm_port=`
 
 * swarm.key file is created to ensure connection to the BEAM private IPFS network
 
 There are no changes in default IPFS repo layout, i.e. `config` file is created &c and you are able to manage the IPFS repo via default IPFS cli tool paired with the `IPFS_PATH` environment variable. 
-
-### CLI/Desktop config
-
-TBD
 
 ### ipfs-repo/config.lock file
 
