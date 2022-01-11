@@ -12,7 +12,8 @@ As of v6.3 BEAM adds IPFS support and IPFS can be accessed via API. Refer [versi
 
 BEAM IPFS repository is located in the `[wallet data folder]/ipfs-repo` until `--ipfs_repo=[path]` option is specified. When there is no initialized IPFS repository in the given path it would be automatically initialized with the default 'server' IPFS profile except the following custom BEAM settings:
 
-* Swarm.ConnMgr.LowWater - is set to 100. Can be changed via `--ipfs_low_water` option
+* Swarm.ConnMgr.LowWater - is set to 100. Can be changed using `--ipfs_low_water` in API CLI, using `ipfs_low_water` using `wallet_api.cfg` and using `[ipfsnode]/ipfs_low_water` in Desktop client 'settings.ini' file
+
 * Swarm.ConnMgr.HighWater - 200 / `--ipfs_high_water`
 * Swarm.ConnMgr.GracePeriod - 20 (seconds) / `--ipfs_grace_period`
 * Bootstrap - default BEAM bootstrap node(s) / `--ipfs_bootstrap` (space separated [multiaddr](https://github.com/multiformats/multiaddr) list)
