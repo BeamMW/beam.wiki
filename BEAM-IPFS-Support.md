@@ -2,9 +2,11 @@
 
 As of v6.3 BEAM adds IPFS support and IPFS can be accessed via API. Refer [version 6.3 API](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v6.3) docs for details on supported IPFS calls. 
 
-* in Desktop UI client IPFS is enabled by default and IPFS node is started grating full IPFS support
+* in Desktop UI client IPFS is enabled by default. IPFS node is started when user launches any DApp grating full IPFS support to DApps. After IPFS node is started continues to run until desktop client is closed.
+
 * in wallet-api IPFS support is disabled by default, `--enable_ipfs=true` option should be specified to start IPFS node granting full IPFS support
-* in Mobile clients & WASM client limited IPFS support is enabled. No local IPFS node, write-only methods like ipfs_add/ipfs_pin would fail. Read-only methods like ipfs_get are be enabled via http cals to BEAM managed IPFS nodes.
+
+* in Mobile clients & WASM client limited IPFS support is enabled. No local IPFS node is started, write-only methods like ipfs_add/ipfs_pin would fail. Read-only methods like ipfs_get are be enabled via http cals to BEAM managed IPFS nodes.
 
 ## BEAM IPFS Config
 
@@ -27,9 +29,9 @@ TBD
 
 This section describes BEAM extension to IPFS repo & config handling.
 
-On every start BEAM would force and overwrite the aforementioned BEAM settings in the `ipfs-repo/config` file. If you want to override this behavior, i.e. edit the `ipfs-repo/config` file manually or via cli and preserve your custom changes `ipfs-repo/config.lock` file should be created.
+On every start BEAM would force and overwrite the aforementioned BEAM custom settings in the `ipfs-repo/config` file. If you want to cancel this behavior, i.e. edit the `ipfs-repo/config` file manually or via cli and preserve your custom changes `ipfs-repo/config.lock` file should be created.
 
-If `ipfs-repo/config.lock` is present BEAM would not make any changes to the `ipfs-repo/config` file and all `--ipfs-xxx` options related to the IPF configuration would be ignored.
+If `ipfs-repo/config.lock` is present BEAM would not make any changes to the `ipfs-repo/config` file and all `--ipfs-xxx` options related to the IPF configuration would be ignored as well as any options set via desktop UI and/or desktop's `settings.ini` file.
 
 ## Useful stuff
 
