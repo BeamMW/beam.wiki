@@ -14,7 +14,8 @@ BEAM IPFS repository is located in the `[wallet data folder]/ipfs-repo` until `-
 
 * `Swarm.ConnMgr.LowWater` is set to 100. Can be changed using `--ipfs_low_water` option in API CLI, using `ipfs_low_water` optin in `wallet_api.cfg` and using `[ipfsnode]/ipfs_low_water` in Desktop client 'settings.ini' file.
 
-* Swarm.ConnMgr.HighWater - 200 / `--ipfs_high_water`
+* `Swarm.ConnMgr.HighWater` is set to 200. / `--ipfs_high_water`, `wallet_api.cfg -> ipfs_high_water`, `settings.ini -> [ipfsnode]/ipfs_high_water`
+
 * Swarm.ConnMgr.GracePeriod - 20 (seconds) / `--ipfs_grace_period`
 * Bootstrap - default BEAM bootstrap node(s) / `--ipfs_bootstrap` (space separated [multiaddr](https://github.com/multiformats/multiaddr) list)
 * Addresses.Swarm - custom 10100 listening port / `--ipfs_swarm_port`
