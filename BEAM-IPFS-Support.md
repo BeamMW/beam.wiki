@@ -2,11 +2,11 @@
 
 As of v6.3 BEAM adds IPFS support and IPFS can be accessed via API. Refer [version 6.3 API](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v6.3) docs for details on supported IPFS calls. 
 
-* in Desktop UI client IPFS is enabled by default. IPFS node is started when user launches any DApp grating full IPFS support to DApps. After IPFS node is started continues to run until desktop client is closed.
+* in Desktop UI client IPFS is enabled by default. IPFS node is started when user launches any DApp granting full IPFS support to DApps. After IPFS node is started it continues to run until desktop client is closed.
 
 * in wallet-api IPFS support is disabled by default, `--enable_ipfs=true` option should be specified to start IPFS node granting full IPFS support
 
-* in Mobile clients & WASM client limited IPFS support is enabled. No local IPFS node is started, write-only methods like ipfs_add/ipfs_pin would fail. Read-only methods like ipfs_get are be enabled via http cals to BEAM managed IPFS nodes.
+* in Mobile clients & WASM client limited IPFS support is enabled. No local IPFS node is started, write-only methods like ipfs_add/ipfs_pin would fail. Read-only methods like ipfs_get are enabled via http cals to BEAM managed IPFS nodes.
 
 ## BEAM IPFS Config
 
@@ -24,15 +24,15 @@ BEAM IPFS repository is located in the `[wallet data folder]/ipfs-repo` until `-
 
 * swarm.key file is created to ensure connection to the BEAM private IPFS network
 
-There are no changes in default IPFS repo layout, i.e. `config` file is created &c and you are able to manage the IPFS repo via default IPFS cli tool paired with the `IPFS_PATH` environment variable. 
+There are no changes in default IPFS repo layout, all default config and data files are and you are able to manage the IPFS repo via default IPFS cli tool paired with the `IPFS_PATH` environment variable. Ensure that BEAM client that uses the repo is not launched when accessing it using IPFS cli.
 
 ### ipfs-repo/config.lock file
 
 This section describes BEAM extension to IPFS repo & config handling.
 
-On every start BEAM would force and overwrite the aforementioned BEAM custom settings in the `ipfs-repo/config` file. If you want to cancel this behavior, i.e. edit the `ipfs-repo/config` file manually or via cli and preserve your custom changes `ipfs-repo/config.lock` file should be created.
+On every start BEAM would force and overwrite the aforementioned BEAM custom settings in the `ipfs-repo/config` file. If you want to cancel this behavior, edit the `ipfs-repo/config` file manually or via cli and preserve your custom changes `ipfs-repo/config.lock` file should be created.
 
-If `ipfs-repo/config.lock` is present BEAM would not make any changes to the `ipfs-repo/config` file. All ways to change IPFS settings are immediately blocked and ignored including `--ipfs-xxx` CLI options, any IPFS options set in `wallet_api.cfg` file, any IPFS options set via desktop UI and any IPFS options set in desktop UI `settings.ini` file.
+If `ipfs-repo/config.lock` is present BEAM would not make any changes to the `ipfs-repo/config` file. All BEAM ways to change IPFS settings are immediately blocked and ignored including `--ipfs-xxx` CLI options, any IPFS options set in `wallet_api.cfg` file, any IPFS options set via desktop UI and any IPFS options set in desktop UI `settings.ini` file.
 
 ## Useful stuff
 
