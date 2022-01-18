@@ -12,23 +12,23 @@ As of v6.3 BEAM adds IPFS support and IPFS can be accessed via API. Refer [versi
 
 BEAM IPFS repository is located in the `[wallet data folder]/ipfs-repo` until `--ipfs_repo=[path]` option is specified for API CLI or `[ipfsnode] ipfs_repo=[path]` in Desktop `settings.ini` file. When there is no initialized IPFS repository in the given path it would be automatically initialized with the default 'server' IPFS profile for API CLI and with the default (client) profile for Desktop Client except the following custom BEAM settings:
 
-* `Swarm.ConnMgr.LowWater` - is set to 100. Can be changed using `--ipfs_low_water` option in API CLI and using `[ipfsnode] ipfs_low_water=` in Desktop client 'settings.ini' file.
+* `Swarm.ConnMgr.LowWater` - is set to `100`. Can be changed using `--ipfs_low_water` option in API CLI and using `[ipfsnode] ipfs_low_water=` in Desktop client 'settings.ini' file.
 
-* `Swarm.ConnMgr.HighWater` - 200. / `--ipfs_high_water`, `settings.ini -> [ipfsnode] ipfs_high_water=`
+* `Swarm.ConnMgr.HighWater` - `200` / `--ipfs_high_water`, `settings.ini -> [ipfsnode] ipfs_high_water=`
 
-* Swarm.ConnMgr.GracePeriod - 20 (seconds) / `--ipfs_grace_period`, `settings.ini -> [ipfsnode] ipfs_grace_period=`
+* Swarm.ConnMgr.GracePeriod - `20` (seconds) / `--ipfs_grace_period`, `settings.ini -> [ipfsnode] ipfs_grace_period=`
 
 * Bootstrap - default BEAM bootstrap node(s) / `--ipfs_bootstrap` (space separated [multiaddr](https://github.com/multiformats/multiaddr) list), `settings.ini -> [ipfsnode] ipfs_bootstrap=`
 
-* Addresses.Swarm - custom 10100 listening port / `--ipfs_swarm_port`, `settings.ini -> [ipfsnode] ipfs_swarm_port=`
+* Addresses.Swarm - custom `10100` listening port / `--ipfs_swarm_port`, `settings.ini -> [ipfsnode] ipfs_swarm_port=`
 
-* Swarm.EnableAutoRelay - true on Desktop / false in API / `--ipfs_auto_relay`, `settings.ini -> [ipfsnode] ipfs_auto_relay=`
+* Swarm.EnableAutoRelay - `true` on Desktop / false in API / `--ipfs_auto_relay`, `settings.ini -> [ipfsnode] ipfs_auto_relay=`
 
-* Swarm.EnableRelayHop - false / `--ipfs_relay_hop`, `settings.ini -> [ipfsnode] ipfs_relay_hop=`
+* Swarm.EnableRelayHop - `false` / `--ipfs_relay_hop`, `settings.ini -> [ipfsnode] ipfs_relay_hop=`
 
-* Swarm.DisableRelay - forced to false everywhere. Not adjustable at the moment.
+* Swarm.DisableRelay - forced to `false` everywhere. Not adjustable at the moment.
 
-* Datastore.StorageMax - 20GB in API CLI / 2GB in Desktop client / `--ipfs_storage_max`, `settings.ini -> [ipfsnode] ipfs_storage_max=`
+* Datastore.StorageMax - `20GB` in API CLI / `2GB` in Desktop client / `--ipfs_storage_max`, `settings.ini -> [ipfsnode] ipfs_storage_max=`
 
 * swarm.key file is created to ensure connection to the BEAM private IPFS network
 
