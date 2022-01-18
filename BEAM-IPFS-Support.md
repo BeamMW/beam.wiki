@@ -28,6 +28,8 @@ BEAM IPFS repository is located in the `[wallet data folder]/ipfs-repo` until `-
 
 * Swarm.DisableRelay - forced to false everywhere. Not adjustable at the moment.
 
+* Datastore.StorageMax - 20GB in API CLI / 2GB in Desktop client / `--ipfs_storage_max`, `settings.ini -> [ipfsnode] ipfs_storage_max=`
+
 * swarm.key file is created to ensure connection to the BEAM private IPFS network
 
 There are no changes in default IPFS repo layout, all default config and data files are and you are able to manage the IPFS repo via default IPFS cli tool paired with the `IPFS_PATH` environment variable. Ensure that BEAM client that uses the repo is not launched when accessing it using IPFS cli.
