@@ -24,6 +24,8 @@ BEAM IPFS repository is located in the `[wallet data folder]/ipfs-repo` until `-
 
 * Swarm.EnableAutoRelay - true on Desktop / false in API / `--ipfs_auto_relay`, `settings.ini -> [ipfsnode] ipfs_auto_relay=`
 
+* Swarm.EnableRelayHop - false / `--ipfs_relay_hop`, `settings.ini -> [ipfsnode] ipfs_relay_hop=`
+
 * Swarm.DisableRelay - forced to false everywhere. Not adjustable at the moment.
 
 * swarm.key file is created to ensure connection to the BEAM private IPFS network
