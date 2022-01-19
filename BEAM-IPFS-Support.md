@@ -22,7 +22,7 @@ BEAM IPFS repository is located in the `[wallet data folder]/ipfs-repo` until `-
 
 * Addresses.Swarm - custom `10100` listening port / `--ipfs_swarm_port`, `settings.ini -> [ipfsnode] ipfs_swarm_port=`
 
-* Addresses.API - custom `6100` listening port in API / 0 (API disabled) on Desktop / `--ipfs_node_api_port`, `settings.ini -> [ipfsnode] ipfs_node_api_port=`
+* Addresses.API - custom `6100` listening port in API / `0` (API disabled) on Desktop / `--ipfs_node_api_port`, `settings.ini -> [ipfsnode] ipfs_node_api_port=`
 
 * Swarm.EnableAutoRelay - `true` on Desktop / false in API / `--ipfs_auto_relay`, `settings.ini -> [ipfsnode] ipfs_auto_relay=`
 
