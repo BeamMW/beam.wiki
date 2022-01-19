@@ -60,6 +60,8 @@ export IPFS_PATH=/home/ubuntu/beam-api/ipfs-repo/
 /home/ubuntu/go-ipfs-node/ipfs "$@"
 ```
 
+In desktop client IPFS node API is disabled by default. `ipfs_node_api_port` should be set in `settings.ini` to access IPFS node API. 
+
 4. Make it executable 
 
 ```bash
