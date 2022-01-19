@@ -74,6 +74,8 @@ chmod  +x ./beam_ipfs
 ./beam-ipfs swarm peers
 ```
 
+In desktop client IPFS node API is disabled by default. `ipfs_node_api_port` should be set in `settings.ini` to access IPFS node API. 
+
 ### SystemD Go-IPFS unit file
 
 /etc/systemd/system/ipfs.service
