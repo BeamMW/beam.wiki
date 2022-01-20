@@ -66,7 +66,7 @@ export IPFS_PATH=/home/ubuntu/beam-api/ipfs-repo/
 /home/ubuntu/go-ipfs-node/ipfs "$@"
 ```
 
-In desktop client IPFS node API is disabled by default. `ipfs_node_api_port` should be set in `settings.ini` to access IPFS node API. 
+In desktop client IPFS node API is disabled by default. `ipfs_node_api_port` should be set in `settings.ini` or `Addresses.API` in `ipfs-repo/config` to access IPFS node API. 
 
 4. Make it executable 
 
@@ -80,7 +80,7 @@ chmod  +x ./beam_ipfs
 ./beam-ipfs swarm peers
 ```
 
-In desktop client IPFS node API is disabled by default. `[ipfsnode] ipfs_node_api_port` should be set in `settings.ini` to access IPFS node API. 
+You can also run default go-ipfs daemon against BEAM ipfs-repo providing that API/Desktop client is not running. In case of Desktop client's IPFS repo `ipfs_node_api_port`/`Addresses.API` setting should be specified otherwise daemon would crash. go-ipfs is unable to launch without API.
 
 ### SystemD Go-IPFS unit file
 
