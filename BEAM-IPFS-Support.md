@@ -28,7 +28,7 @@ BEAM IPFS repository is located in the `[wallet data folder]/ipfs-repo` until `-
 
 * Swarm.EnableRelayHop - `false` / `--ipfs_relay_hop`, `settings.ini -> [ipfsnode] ipfs_relay_hop=`
 
-* Swarm.DisableRelay - forced to `false` everywhere. Not adjustable at the moment.
+* Swarm.Transports.Network.Relay - forced to `true` everywhere. Not adjustable at the moment.
 
 * Datastore.StorageMax - `20GB` in API CLI / `2GB` in Desktop client / `--ipfs_storage_max`, `settings.ini -> [ipfsnode] ipfs_storage_max=`
 
