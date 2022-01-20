@@ -16,7 +16,7 @@ BEAM IPFS repository is located in the `[wallet data folder]/ipfs-repo` until `-
 
 * `Swarm.ConnMgr.HighWater` - `200` / `--ipfs_high_water`, `settings.ini -> [ipfsnode] ipfs_high_water=`
 
-* Swarm.ConnMgr.GracePeriod - `20` (seconds) / `--ipfs_grace_period`, `settings.ini -> [ipfsnode] ipfs_grace_period=`
+* Swarm.ConnMgr.GracePeriod - `20s` / `--ipfs_grace_period`, `settings.ini -> [ipfsnode] ipfs_grace_period=` as uint32 seconds
 
 * Bootstrap - default BEAM bootstrap node(s) / `--ipfs_bootstrap` (space separated [multiaddr](https://github.com/multiformats/multiaddr) list), `settings.ini -> [ipfsnode] ipfs_bootstrap=`
 
@@ -29,6 +29,12 @@ BEAM IPFS repository is located in the `[wallet data folder]/ipfs-repo` until `-
 * Swarm.EnableRelayHop - `false` / `--ipfs_relay_hop`, `settings.ini -> [ipfsnode] ipfs_relay_hop=`
 
 * Swarm.Transports.Network.Relay - forced to `true` everywhere. Not adjustable at the moment.
+
+* AutoNAT.ServiceMode - `enabled` / `--ipfs_autonat`, `settings.ini -> [ipfsnode] ipfs_autonat=` as bool
+
+* AutoNAT.Throttle.GlobalLimit - `30` / `--ipfs_autonat_limit`, `settings.ini -> [ipfsnode] ipfs_autonat_limit=`
+
+* AutoNAT.Throttle.PeerLimit - `3` / `--ipfs_autonat_peer_limit`, `settings.ini -> [ipfsnode] ipfs_autonat_peer_limit=`
 
 * Datastore.StorageMax - `20GB` in API CLI / `2GB` in Desktop client / `--ipfs_storage_max`, `settings.ini -> [ipfsnode] ipfs_storage_max=`
 
