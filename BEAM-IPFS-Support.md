@@ -24,7 +24,7 @@ BEAM IPFS repository is located in the `[wallet data folder]/ipfs-repo` until `-
 
 * Addresses.API - custom `6100` listening port in API / `0` (API disabled) on Desktop / `--ipfs_node_api_port`, `settings.ini -> [ipfsnode] ipfs_node_api_port=`
 
-* Swarm.EnableAutoRelay - `true` on Desktop / false in API / `--ipfs_auto_relay`, `settings.ini -> [ipfsnode] ipfs_auto_relay=`
+* Swarm.EnableAutoRelay - false in API / `true` on Desktop / `--ipfs_auto_relay`, `settings.ini -> [ipfsnode] ipfs_auto_relay=`
 
 * Swarm.EnableRelayHop - `false` / `--ipfs_relay_hop`, `settings.ini -> [ipfsnode] ipfs_relay_hop=`
 
@@ -41,6 +41,8 @@ BEAM IPFS repository is located in the `[wallet data folder]/ipfs-repo` until `-
 * Routing.Type - `dhtserver` in API CLI / `dht` in Desktop client / `--ipfs_routing_type`, `settings.ini -> [ipfsnode] ipfs_routing_type=`
 
 * swarm.key file is created to ensure connection to the BEAM private IPFS network / `--ipfs_swarm_key`, `settings.ini -> [ipfsnode] ipfs_swarm_key=` as string
+
+* IPFS periodic GC is disabled in API CLI / launched in Desktop Client,  / `--ipfs_run_gc`, `settings.ini -> [ipfsnode] ipfs_run_gc=` as bool
 
 There are no changes in default IPFS repo layout, all default config and data files are and you are able to manage the IPFS repo via default IPFS cli tool paired with the `IPFS_PATH` environment variable. Ensure that BEAM client that uses the repo is not launched when accessing it using IPFS cli. In case of Desktop client's IPFS repo `ipfs_node_api_port`/`Addresses.API` setting should be specified  before running daemon or it would crash. go-ipfs is unable to launch without API support.
 
