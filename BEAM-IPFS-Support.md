@@ -44,6 +44,8 @@ BEAM IPFS repository is located in the `[wallet data folder]/ipfs-repo` until `-
 
 * IPFS periodic GC is disabled in API CLI / launched in Desktop Client / `--ipfs_run_gc`, `settings.ini -> [ipfsnode] ipfs_run_gc=` as bool
 
+* sockets-based activation for "io.ipfs.api" and "io.ipfs.gateway" is unsupported at the moment. Contact us if you need this.
+
 There are no changes in default IPFS repo layout, all default config and data files are and you are able to manage the IPFS repo via default IPFS cli tool paired with the `IPFS_PATH` environment variable. Ensure that BEAM client that uses the repo is not launched when accessing it using IPFS cli. In case of Desktop client's IPFS repo `ipfs_node_api_port`/`Addresses.API` setting should be specified  before running daemon or it would crash. go-ipfs is unable to launch without API support.
 
 ### ipfs-repo/config.lock file
