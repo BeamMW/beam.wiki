@@ -425,8 +425,8 @@ Sets handler which allows to approve or reject any send operation initiated by D
  walletClient.setApproveSendHandler((request, info, cb)=>{
      console.log("Request: " + request);
      console.log("Info: " + info);
-     cb.setApproved(request);
-     //cb.setRejected(request);
+     cb.sendApproved(request);
+     //cb.sendRejected(request);
  }) 
 ```
 
