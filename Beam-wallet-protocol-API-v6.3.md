@@ -1392,7 +1392,7 @@ Add data to IPFS local node and automatically pin it.
 }
 ```
 
-* `params.data` raw bytes array to store in IPFS
+* `params.data` raw uint8 bytes array to store in IPFS
 
 `<--`
 ```json
@@ -1407,6 +1407,43 @@ Add data to IPFS local node and automatically pin it.
 ```
 
 * `hash` IPFS hash of the added data
+
+## ipfs_get
+
+Get data from IPFS by hash. Can take a lot of time and fail.
+
+`-->`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "method": "ipfs_get", 
+    "params":
+    {
+        "hash" : "QmWWQSuPMS6aXCbZKpEjPHPUZN2NjB3YrhJTHsV4X3vb2t",
+        "timeout": 5000
+    }
+}
+```
+
+* `hash` IPFS has of data to get
+* `timeout` timeout in milliseconds. By default method doesn't timeout
+
+`<--`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "result" : 
+    {
+        "hash" : "QmWWQSuPMS6aXCbZKpEjPHPUZN2NjB3YrhJTHsV4X3vb2t",
+        "data" : [1, 2, 3]
+    }
+}
+```
+
+* `hash` IPFS hash of data
+* `data` actual data as uint8 bytes array
 
 ## ev_subunsub
 
