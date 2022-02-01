@@ -553,8 +553,8 @@ Get status & extended information about a single transaction by its transaction 
 }
 ```
 
-* `txId` transaction id to return status for
-*  `rates` if `true` returns currency rates array at the moment of transaction. By default is `false`. 
+* `txId` - transaction id to return status for
+*  `rates` - returns currency rates array at the moment of transaction if set to `true`. By default is `false`. 
 
 `<--`
 ```json
@@ -611,6 +611,7 @@ Get the transactions list.
 * `filter.height` optional, filter transactions by height. For simple, asset issue and asset consume transactions denotes height when the transaction was registered in the chain. For asset info transaction means height at which asset confirmation was received. Works only for transactions with status Completed(3). 
 * `count` optional, number of transactions to get. By default, all transactions are returned.
 * `skip` number of transactions to skip, 0 by default.
+* `rates` return currency rates at the moment of transaction if `true`. By default is `false`. 
 
 If assets are not enabled, the method returns only BEAM transactions. To get asset transactions you should enable assets (`--enable_assets`).
 
@@ -636,7 +637,21 @@ If assets are not enabled, the method returns only BEAM transactions. To get ass
         "value": 12342342,
         "create_time" : 1551100217,
         "income" : false,
-        "token": "44pE7ySjZYjbLqwnTJANvr4BudMk1RdvWvaZnBvoCTwFnigfaTSza75bvw7x2GCa377Z4CSRRYZon44Ss9G9joSicNRAgts4u3pL6yV6jDQ6gAVJD9Scyr"
+        "token": "44pE7ySjZYjbLqwnTJANvr4BudMk1RdvWvaZnBvoCTwFnigfaTSza75bvw7x2GCa377Z4CSRRYZon44Ss9G9joSicNRAgts4u3pL6yV6jDQ6gAVJD9Scyr",
+        "rates": [
+            {
+                "from": 3,
+                "rate": 200000000,
+                "rate_str": "200000000",
+                "to": "btc"
+            },
+            {
+                "from": 0,
+                "rate": 50000000,
+                "rate_str": "50000000",
+                "to": "usd"
+            }
+        ]
     },
     {
       "asset_id": 1,
@@ -654,7 +669,8 @@ If assets are not enabled, the method returns only BEAM transactions. To get ass
       "txId": "d9f94306127a4ef894733f984b5512cf",
       "tx_type": 6,
       "tx_type_string": "asset info",
-      "value": 0
+      "value": 0,
+      "rates": []
     },
     {
         "asset_id": 1,
@@ -673,7 +689,8 @@ If assets are not enabled, the method returns only BEAM transactions. To get ass
         "txId": "77008a76aa4b4da697587040b2d21f1e",
         "tx_type": 2,
         "tx_type_string": "asset issue",
-        "value": 500000000
+        "value": 500000000,
+        "rates": []
     }]
 }
 ```
@@ -690,6 +707,10 @@ If assets are not enabled, the method returns only BEAM transactions. To get ass
 * `kernel` is not returned for asset info transactions. These transactions do not have any kernel and only query node for information.
 * `appname` returned for transactions initiated by DApps. DApp Name
 * `appid` returned for transactions initiated by DApps. DApp ID (apppid)
+* `rates` currency rates at the moment of transaction. Empty array if rates were not available at the moment of transaction or transaction does not store rates (asset issue/consume for example). 
+* `rates.from` and `rates.to` from and to currencies. `Number` denotes asset id (0 for BEAM), `string` - third-party currencies such as `eth`, `btc` &c.
+* `rates.rate` and `rates.rate_str` is a conversion rate.
+
 
 ### IMPORTANT: The recommended number of confirmations for Beam transfers is 80 blocks.
 
