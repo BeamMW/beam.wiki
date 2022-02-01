@@ -5,6 +5,7 @@
 ### Changed methods
 
 - [tx_status](#tx_status) and [tx_list](#tx_list) return `appid` and `appname` for transactions initated by dapps.
+- [tx_status](#tx_status) and [tx_list](#tx_list) return currency `rates` at the moment of transaction
 
 ## API Error codes
 
