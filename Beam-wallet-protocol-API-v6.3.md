@@ -7,7 +7,7 @@
 - [tx_status](#tx_status) and [tx_list](#tx_list) return `appid` and `appname` for transactions initated by dapps.
 - [tx_status](#tx_status) and [tx_list](#tx_list) return currency `rates` at the moment of transaction
 
-### New methofs
+### New methods
 
 v6.3 API adds IPFS support. Refer [BEAM IPFS Support](https://github.com/BeamMW/beam/wiki/BEAM-IPFS-Support) for IPFS support details.
 
