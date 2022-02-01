@@ -9,7 +9,7 @@
 
 ### New methofs
 
-v6.3 API adds IPFS support
+v6.3 API adds IPFS support. Refer [BEAM IPFS Support](https://github.com/BeamMW/beam/wiki/BEAM-IPFS-Support) for IPFS support details.
 
 - [ipfs_add](#ipfs_add)
 - [ipfs_get](#ipfs_get)
