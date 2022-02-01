@@ -1473,14 +1473,12 @@ Pin data to the local node. If data is not stored in the local ipfs_get` is auto
     "id": 1,
     "result" : 
     {
-        "hash" : "QmWWQSuPMS6aXCbZKpEjPHPUZN2NjB3YrhJTHsV4X3vb2t",
-        "result" : true
+        "hash" : "QmWWQSuPMS6aXCbZKpEjPHPUZN2NjB3YrhJTHsV4X3vb2t"
     }
 }
 ```
 
 * `hash` IPFS hash of the pinned data
-* `result` success/fail flag
 
 ## ev_subunsub
 
