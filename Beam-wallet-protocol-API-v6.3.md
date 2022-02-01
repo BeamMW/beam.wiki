@@ -547,10 +547,14 @@ Get status & extended information about a single transaction by its transaction 
     "method":"tx_status", 
     "params":
     {
-        "txId" : "10c4b760c842433cb58339a0fafef3db" 
+        "txId" : "10c4b760c842433cb58339a0fafef3db",
+        "rates": false
     }
 }
 ```
+
+* `txId` transaction id to return status for
+*  `rates` if `true` returns currency rates array at the moment of transaction. By default is `false`. 
 
 `<--`
 ```json
