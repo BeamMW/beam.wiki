@@ -84,7 +84,7 @@ List of the possible error codes (with messages):
 - [ipfs_unpin](#ipfs_unpin) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
 - [ipfs_gc](#ipfs_gc) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
 
-### SWAP API Methods
+### SWAP methods
 
 If you build `wallet-api` with `BEAM_ATOMIC_SWAP_SUPPORT` then you can use additional [SWAP API methods](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-SWAP-API-(BETA)).
 
