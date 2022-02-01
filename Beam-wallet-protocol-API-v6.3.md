@@ -1410,7 +1410,7 @@ Add data to IPFS local node and automatically pin it.
 
 ## ipfs_get
 
-Get data from IPFS by hash. Can take a lot of time and fail.
+Get data from IPFS by hash. Can take a lot of time.
 
 `-->`
 ```json
@@ -1444,6 +1444,43 @@ Get data from IPFS by hash. Can take a lot of time and fail.
 
 * `hash` IPFS hash of data
 * `data` actual data as uint8 bytes array
+
+## ipfs_pin
+
+Pin data to the local node. If data is not stored in the local ipfs_get` is automatically executed as a part of `ipfs_pin`
+
+`-->`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "method": "ipfs_pin", 
+    "params":
+    {
+        "hash" : "QmWWQSuPMS6aXCbZKpEjPHPUZN2NjB3YrhJTHsV4X3vb2t",
+        "timeout": 5000
+    }
+}
+```
+
+* `hash` IPFS has of data to pin
+* `timeout` timeout in milliseconds. By default method doesn't timeout
+
+`<--`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "result" : 
+    {
+        "hash" : "QmWWQSuPMS6aXCbZKpEjPHPUZN2NjB3YrhJTHsV4X3vb2t",
+        "result" : true
+    }
+}
+```
+
+* `hash` IPFS hash of the pinned data
+* `result` success/fail flag
 
 ## ev_subunsub
 
