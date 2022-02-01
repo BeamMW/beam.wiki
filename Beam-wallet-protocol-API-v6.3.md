@@ -100,12 +100,12 @@ Client should subscribe to events via [ev_subunsub](#ev_subunsub) method. Events
 * `changestr` - string representation of the `change` field, values are listed above
 * array of changed entities (name differs based on the entity type)
 
-- [ev_sync_progress](#ev_sync_progress) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
-- [ev_system_state](#ev_system_state) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
-- [ev_addrs_changed](#ev_addrs_changed) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
-- [ev_assets_changed](#ev_assets_changed)
-- [ev_utxos_changed](#ev_utxos_changed)
-- [ev_txs_changed](#ev_txs_changed) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
+- [ev_sync_progress](#ev_sync_progress) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
+- [ev_system_state](#ev_system_state) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
+- [ev_addrs_changed](#ev_addrs_changed) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
+- [ev_assets_changed](#ev_assets_changed) ![](https://img.shields.io/badge/-async-orange)
+- [ev_utxos_changed](#ev_utxos_changed) ![](https://img.shields.io/badge/-async-orange)
+- [ev_txs_changed](#ev_txs_changed) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
 
 ## create_address
 
