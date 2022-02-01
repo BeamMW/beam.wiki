@@ -1381,7 +1381,7 @@ Returns version info
 
 ## ipfs_add
 
-Add data to IPFS local node and automatically pin it. Action is automatically cancelled at API restart.
+Add data to IPFS local node and pin it. Action is automatically cancelled on API restart.
 
 `-->`
 ```json
@@ -1414,7 +1414,7 @@ Add data to IPFS local node and automatically pin it. Action is automatically ca
 
 ## ipfs_get
 
-Get data from IPFS by hash. Can take a lot of time. Action is automatically cancelled at API restart. May take a lot of time.
+Get data from IPFS by hash. Action is automatically cancelled on API restart. May take a lot of time if data is not present on the local node. 
 
 `-->`
 ```json
@@ -1430,7 +1430,7 @@ Get data from IPFS by hash. Can take a lot of time. Action is automatically canc
 }
 ```
 
-* `hash` IPFS has of data to get
+* `hash` IPFS has of the data to get
 * `timeout` timeout in milliseconds. By default method doesn't timeout
 
 `<--`
@@ -1451,7 +1451,7 @@ Get data from IPFS by hash. Can take a lot of time. Action is automatically canc
 
 ## ipfs_pin
 
-Pin data to the local node. If data is not stored in the local ipfs_get` is executed as a part of `ipfs_pin`. Action is automatically cancelled at API restart. May take a lot of time.
+Pin data to the local node. If data is not stored in the local node it is discovered and downloaded (`ipfs_get`). Action is automatically cancelled at API restart. May take a lot of time.
 
 `-->`
 ```json
@@ -1486,7 +1486,7 @@ Pin data to the local node. If data is not stored in the local ipfs_get` is exec
 
 ## ipfs_unpin
 
-Unpin data from the local node. Data is not delete and will be available via `ipfs_get` until garbage collected. 
+Unpin data from the local node. Data is not deleted and will be available via `ipfs_get` until garbage collected. 
 
 `-->`
 ```json
