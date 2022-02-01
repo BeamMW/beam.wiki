@@ -109,7 +109,7 @@ Client should subscribe to events via [ev_subunsub](#ev_subunsub) method. Events
 
 ## Async Notice
 
-Async method are asynchronous in nature. Please setup your API connection correspondingly (keep alive HTTP or use socket).
+Async method are asynchronous in nature. Please setup your API connection correspondingly (use keep alive HTTP or raw sockets).
 
 ## create_address
 
@@ -1374,6 +1374,39 @@ Returns version info
 
 * `api_xxx` API version info
 * `beam_xxx` BEAM version info on top of which API is built (https://github.com/BeamMW/beam)
+
+## ipfs_add
+
+Add data to IPFS local node and automatically pin it.
+
+`-->`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "method": "ipfs_add", 
+    "params":
+    {
+        "data" : [1, 2, 3]
+    }
+}
+```
+
+* `params.data` raw bytes array to store in IPFS
+
+`<--`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "result" : 
+    {
+        "hash" : "QmWWQSuPMS6aXCbZKpEjPHPUZN2NjB3YrhJTHsV4X3vb2t"
+    }
+}
+```
+
+* `hash` IPFS hash of the added data
 
 ## ev_subunsub
 
