@@ -45,7 +45,7 @@ List of the possible error codes (with messages):
 
 ## API Methods
 
-API has the following methods:
+API has the following general methods:
 
 - [create_address](#create_address) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
 - [delete_address](#delete_address) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
@@ -76,7 +76,7 @@ API has the following methods:
 - [get_version](#get_version) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
 - [ev_subunsub](#ev_subunsub) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
 
-## IPFS Support
+### IPFS methods
 
 - [ipfs_add](#ipfs_add) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
 - [ipfs_get](#ipfs_get) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
