@@ -1381,7 +1381,7 @@ Returns version info
 
 ## ipfs_add
 
-Add data to IPFS local node and automatically pin it.
+Add data to IPFS local node and automatically pin it. Action is automatically cancelled at API restart.
 
 `-->`
 ```json
@@ -1414,7 +1414,7 @@ Add data to IPFS local node and automatically pin it.
 
 ## ipfs_get
 
-Get data from IPFS by hash. Can take a lot of time.
+Get data from IPFS by hash. Can take a lot of time. Action is automatically cancelled at API restart. May take a lot of time.
 
 `-->`
 ```json
@@ -1446,12 +1446,12 @@ Get data from IPFS by hash. Can take a lot of time.
 }
 ```
 
-* `hash` IPFS hash of data
+* `hash` IPFS hash of the data
 * `data` actual data as uint8 bytes array
 
 ## ipfs_pin
 
-Pin data to the local node. If data is not stored in the local ipfs_get` is automatically executed as a part of `ipfs_pin`
+Pin data to the local node. If data is not stored in the local ipfs_get` is executed as a part of `ipfs_pin`. Action is automatically cancelled at API restart. May take a lot of time.
 
 `-->`
 ```json
@@ -1467,7 +1467,7 @@ Pin data to the local node. If data is not stored in the local ipfs_get` is auto
 }
 ```
 
-* `hash` IPFS has of data to pin
+* `hash` IPFS has of the data to pin
 * `timeout` timeout in milliseconds. By default method doesn't timeout
 
 `<--`
@@ -1483,6 +1483,39 @@ Pin data to the local node. If data is not stored in the local ipfs_get` is auto
 ```
 
 * `hash` IPFS hash of the pinned data
+
+## ipfs_unpin
+
+Unpin data from the local node. Data is not delete and will be available via `ipfs_get` until garbage collected. 
+
+`-->`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "method": "ipfs_unpin", 
+    "params":
+    {
+        "hash" : "QmWWQSuPMS6aXCbZKpEjPHPUZN2NjB3YrhJTHsV4X3vb2t"
+    }
+}
+```
+
+* `hash` IPFS has of the data to unpin
+
+`<--`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "result" : 
+    {
+        "hash" : "QmWWQSuPMS6aXCbZKpEjPHPUZN2NjB3YrhJTHsV4X3vb2t"
+    }
+}
+```
+
+* `hash` IPFS hash of the unpinned data
 
 ## ev_subunsub
 
