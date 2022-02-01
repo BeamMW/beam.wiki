@@ -6,12 +6,16 @@
 
 - [tx_status](#tx_status) and [tx_list](#tx_list) return `appid` and `appname` for transactions initated by dapps.
 - [tx_status](#tx_status) and [tx_list](#tx_list) return currency `rates` at the moment of transaction
-- IPFS support added 
-  - [ipfs_add](#ipfs_add)
-  - [ipfs_get](#ipfs_get)
-  - [ipfs_pin](#ipfs_pin)
-  - [ipfs_unpin](#ipfs_unpin)
-  - [ipfs_gc](#ipfs_gc)
+
+### New methofs
+
+v6.3 API adds IPFS support
+
+- [ipfs_add](#ipfs_add)
+- [ipfs_get](#ipfs_get)
+- [ipfs_pin](#ipfs_pin)
+- [ipfs_unpin](#ipfs_unpin)
+- [ipfs_gc](#ipfs_gc)
 
 ## API Error codes
 
