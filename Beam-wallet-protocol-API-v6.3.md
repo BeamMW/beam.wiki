@@ -107,6 +107,10 @@ Client should subscribe to events via [ev_subunsub](#ev_subunsub) method. Events
 - [ev_utxos_changed](#ev_utxos_changed) ![](https://img.shields.io/badge/-async-orange)
 - [ev_txs_changed](#ev_txs_changed) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
 
+## Async Notice
+
+Async method are asynchronous in nature. Please setup your API connection correspondingly (keep alive HTTP or use socket).
+
 ## create_address
 
 Creates new receiver address.
@@ -1167,10 +1171,6 @@ OR
 * `txid` transaction created by contract (if any)
 * `raw_data` raw data returned by the contract based on which transaction can be created using [process_invoke_data](#process_invoke_data)
 
-### Async Notice
-
-invoke_contract method is asynchronous in nature and can take up to several blocks to execute (depends on shader). Please setup your API connection correspondingly (keep alive HTTP or use socket).
-
 ### Shader Errors
 
 
@@ -1339,10 +1339,6 @@ Returns block header from blockchain
 * `previous_block` is hash of previous block
 * `rules_hash` is a rules hash
 * `timestamp` is a timestamp
-
-### Async Notice
-
-block_details method is asynchronous in nature. Please setup your API connection correspondingly (keep alive HTTP or use socket).
 
 ## get_version
 
