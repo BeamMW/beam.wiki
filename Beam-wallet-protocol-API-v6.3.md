@@ -1517,6 +1517,39 @@ Unpin data from the local node. Data is not delete and will be available via `ip
 
 * `hash` IPFS hash of the unpinned data
 
+## ipfs_gc
+
+Garbage collect IPFS storage, i.e. delete unpinned data until storage has at least 10% of free space (default settings). May take a lot of time. In desktop client gc is run automatically every hour.
+
+`-->`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "method": "ipfs_gc", 
+    "params":
+    {
+        "timeout" : 60000
+    }
+}
+```
+
+* `timeout` timeout in milliseconds. By default method doesn't timeout
+
+`<--`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "result" : 
+    {
+        "result" : true
+    }
+}
+```
+
+* `result` success flag
+
 ## ev_subunsub
 
 Subscribe/unsubscribe to API events.
