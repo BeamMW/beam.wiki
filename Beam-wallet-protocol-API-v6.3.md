@@ -6,6 +6,12 @@
 
 - [tx_status](#tx_status) and [tx_list](#tx_list) return `appid` and `appname` for transactions initated by dapps.
 - [tx_status](#tx_status) and [tx_list](#tx_list) return currency `rates` at the moment of transaction
+- IPFS support added 
+  - [ipfs_add](#ipfs_add)
+  - [ipfs_get](#ipfs_get)
+  - [ipfs_pin](#ipfs_pin)
+  - [ipfs_unpin](#ipfs_unpin)
+  - [ipfs_gc](#ipfs_gc)
 
 ## API Error codes
 
@@ -69,6 +75,14 @@ API has the following methods:
 - [calc_change](#calc_change) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
 - [get_version](#get_version) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
 - [ev_subunsub](#ev_subunsub) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
+
+## IPFS Support
+
+- [ipfs_add](#ipfs_add) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
+- [ipfs_get](#ipfs_get) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
+- [ipfs_pin](#ipfs_pin) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
+- [ipfs_unpin](#ipfs_unpin) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
+- [ipfs_gc](#ipfs_gc) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
 
 ## API events
 
