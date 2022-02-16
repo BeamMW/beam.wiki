@@ -624,6 +624,7 @@ Get the transactions list.
             "status":4,
             "height":1055,
         },
+        "rates": true,
         "skip" : 0,
         "count" : 10
     }
