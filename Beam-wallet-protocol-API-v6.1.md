@@ -687,11 +687,11 @@ If assets are not enabled, the method returns only BEAM transactions. To get ass
 
 ### TX statuses
 * pending (0)     - `pending` initial state, the transaction is created, but not sent yet
-* in progress (1) - `self sending`/`waiting for sender`/`waiting for receiver`. For simple transactions indicates that the sender or receiver should come online to initiate the transaction. For asset issue/consume/info transactions indicates that transaction is being assembled. For asset info transaction means waiting for node response.
+* in progress (1) - `self sending`/`waiting for sender`/`waiting for receiver`/`in progress`. For simple transactions indicates that the sender or receiver should come online to initiate the transaction. For asset issue/consume/info transactions indicates that transaction is being assembled. For asset info transaction means waiting for node response.
 * canceled (2)    - `cancelled` by sender or due to rollback
 * completed (3)   - transaction is `completed`/`received`/`sent`/`asset issued`/`asset consumed`/`asset confirmed`
 * failed (4)      - `failed` for some reason or `expired`
-* registering (5) - `self sending`/`receiving`/`sending` transaction is taken care by the blockchain, miners needs to PoW and to add it to a block, then block should be added to the blockchain. 
+* registering (5) - `self sending`/`receiving`/`sending`/`in progress` transaction is taken care by the blockchain, miners needs to PoW and to add it to a block, then block should be added to the blockchain. 
 
 
 ### TX types
