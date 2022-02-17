@@ -62,7 +62,7 @@ With Lelantus we are able to without need to be online, this is also known as on
 1. Sender can use the received token with the `--offline` switch to make payments as many times as many vouchers this token has. If the `--ofline` switch is not specified, regular online transaction would be executed
 
     ```
-    ./beam_wallet insert_to_pool -r <token> --offline -n <node address> -a <amount> -f <fee>
+    ./beam_wallet send -r <token> --offline -n <node address> -a <amount> -f <fee>
     ```
 
 ### Receiver
