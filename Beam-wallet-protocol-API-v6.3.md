@@ -6,6 +6,7 @@
 
 - [tx_status](#tx_status) and [tx_list](#tx_list) return `appid` and `appname` for transactions initated by dapps.
 - [tx_status](#tx_status) and [tx_list](#tx_list) return currency `rates` at the moment of transaction
+- [ev_subunsub](#ev_subunsub) added [ev_connection_changed](#ev_connection_changed) event
 
 ### New methods
 
@@ -110,6 +111,7 @@ Client should subscribe to events via [ev_subunsub](#ev_subunsub) method. Events
 - [ev_assets_changed](#ev_assets_changed) ![](https://img.shields.io/badge/-async-orange)
 - [ev_utxos_changed](#ev_utxos_changed) ![](https://img.shields.io/badge/-async-orange)
 - [ev_txs_changed](#ev_txs_changed) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
+- [ev_connection_changed](#ev_connection_changed) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
 
 ## Async Notice
 
@@ -1890,3 +1892,23 @@ Event is generated when transactions are changed.
 
 * `change`, `change_str` - check [ev_XXX_changed Events](#ev_xxx_changed-events) section for details
 * `txs` array of changed transactions. Check [tx_status](#tx_status) for more details
+
+# ev_connection_changed
+
+Event is generated when wallet connection status is changed. For example, connected/disconnected to node, detected own node, etc.
+
+`<--`
+```json
+{
+  "id": "ev_connection_changed",
+  "jsonrpc": "2.0",
+  "result": {
+    "node_connected": true,
+    "own_node": false,
+  }
+}
+```
+
+* `node_connected` - if `true` this means that wallet successfully connected at least to one node
+* `own_node` - `true` if one of connected beam nodes has owner key
+* `last_connect_error` - this field contains a string with last connection error explanation 
