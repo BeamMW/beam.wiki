@@ -6,7 +6,7 @@
 
 - [tx_status](#tx_status) and [tx_list](#tx_list) return `appid` and `appname` for transactions initated by dapps.
 - [tx_status](#tx_status) and [tx_list](#tx_list) return currency `rates` at the moment of transaction
-- [ev_subunsub](#ev_subunsub) added [ev_connection_changed](#ev_connection_changed) event
+- [ev_connection_changed](#ev_connection_changed) event adde to [ev_subunsub](#ev_subunsub) method
 
 ### New methods
 
@@ -17,6 +17,10 @@ v6.3 API adds IPFS support. Refer [BEAM IPFS Support](https://github.com/BeamMW/
 - [ipfs_pin](#ipfs_pin)
 - [ipfs_unpin](#ipfs_unpin)
 - [ipfs_gc](#ipfs_gc)
+
+### New events
+
+- [ev_connection_changed](#ev_connection_changed)
 
 ## API Error codes
 
