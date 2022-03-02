@@ -6,7 +6,7 @@
 
 - [tx_status](#tx_status) and [tx_list](#tx_list) return `appid` and `appname` for transactions initated by dapps.
 - [tx_status](#tx_status) and [tx_list](#tx_list) return currency `rates` at the moment of transaction
-- [ev_connection_changed](#ev_connection_changed) event adde to [ev_subunsub](#ev_subunsub) method
+- [ev_connection_changed](#ev_connection_changed) event added to [ev_subunsub](#ev_subunsub) method
 
 ### New methods
 
