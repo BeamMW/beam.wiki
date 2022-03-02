@@ -914,6 +914,21 @@ Starting from v5.0 assets support has been added. This slightly changes API resp
     * All assets which have UTXOs.
     * All owned assets, even if there is no UTXOs for the given asset.
 
+* `available_regular` available regular UTXOs wallet can spend
+* `available_mp` available max privacy (shielded) UTXOs wallet can spend
+* `available` sum of `available_regular` and `available_mp`
+* `receiving_regular` regular UTXOs wallet is currently receiving
+* `receiving_mp` max privacy (shielded) UTXOs wallet is currently receiving
+* `receiving` sum of `receiving_regular` and `receiving_mp`
+* `sending_regular` regular UTXOs wallet is currently sending
+* `sending_mp` max privacy (shielded) UTXOs wallet is currently sending
+* `sending` sum of `sending_regular` and `sending_mp`
+* `maturing_regular` regular UTXOs currently maturing
+* `maturing_mp` max privacy (shielded) UTXOs currently maturing
+* `maturing` sum of `maturing_regular` and `maturing_mp`
+* `change` change that is currently incoming to wallet
+* `locked` locked UTXOs, sum of `maturing_regular`, `maturing_mp` and `change`
+
 Asset is included in the `totals` array even if all UTXOs are spent or if there are no UTXOs but asset is owned (issued by the wallet). In case when all the UTXOs are spent totals' fields except `asset_id` would be 0 (zero balance). To avoid getting assets with zero balance specify `"params": {"nz_totals": true}`. BEAM is always included, even if balance is 0 and `nz_totals` is true.
 
 Maximum asset emission is 2<sup>128</sup>-1. To ensure compatibility with JavaScript raw number (`available`, `maturing` &c.) returned only if it is less than or equal to `Number.MAX_SAFE_INTEGER` (2<sup>53</sup>-1). If total's value is greater than `Number.MAX_SAFE_INTEGER` only corresponding string representation (`xxxx_str`) is returned.
