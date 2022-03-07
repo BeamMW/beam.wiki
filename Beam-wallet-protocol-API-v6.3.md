@@ -8,6 +8,7 @@
 - [tx_status](#tx_status) and [tx_list](#tx_list) return currency `rates` at the moment of transaction
 - [ev_connection_changed](#ev_connection_changed) event added to [ev_subunsub](#ev_subunsub) method
 - `available_regular`, `available_regular_str`, `available_mp`, `available_mp_str`, `receiving_regular`, `receiving_regular_str`, `receiving_mp`, `receiving_mp_str`, `sending_regular`, `sending_regular_str`, `sending_mp`, `sending_mp_str`, `maturing_regular`, `maturing_regular_str`, `maturing_mp`, `maturing_mp_str`, `change`, `change_str`, `locked`, `locked_str` fields added for each asset in [wallet_status](#wallet_status) method
+- [tx_status](#tx_status) and [tx_list](#tx_list) added field `address_type` for push transactions
 
 ### New methods
 
@@ -740,7 +741,10 @@ If assets are not enabled, the method returns only BEAM transactions. To get ass
 * `rates` currency rates at the moment of transaction. Empty array if rates were not available at the moment of transaction or transaction does not store rates (asset issue/consume for example). 
 * `rates.from` and `rates.to` from and to currencies. `Number` denotes asset id (0 for BEAM), `string` - third-party currencies such as `eth`, `btc` &c.
 * `rates.rate` and `rates.rate_str` is a conversion rate.
-
+* `address_type` type off address used for pust transaction (7), see [create_address](#create_address) and [TX types](#tx-types). Possible values are
+   * `offline`
+   * `public_offline`
+   * `max_privacy`
 
 ### IMPORTANT: The recommended number of confirmations for Beam transfers is 80 blocks.
 
