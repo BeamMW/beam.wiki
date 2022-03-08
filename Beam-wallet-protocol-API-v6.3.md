@@ -1466,7 +1466,7 @@ Add data to IPFS local node and pin it. Action is automatically cancelled on API
 ```
 
 * `params.data` raw uint8 bytes array to store in IPFS
-* `params.pin` optional bool, if `true` data would also be pinned in the local IPFS node. Default is `true`.
+* `params.pin` optional bool, if `true` data would also be pinned to the local IPFS node. Default is `true`.
 
 `<--`
 ```json
@@ -1483,6 +1483,39 @@ Add data to IPFS local node and pin it. Action is automatically cancelled on API
 
 * `hash` IPFS hash of the added data
 * `pinned` bool flag that indicates if data has been pinned or just added
+
+## ipfs_hash
+
+Calculate IPFS hash (CID) of the data
+
+`-->`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "method": "ipfs_hash", 
+    "params":
+    {
+        "data" : [1, 2, 3]
+    }
+}
+```
+
+* `params.data` raw uint8 bytes to calculate hash of
+
+`<--`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "result" : 
+    {
+        "hash" : "QmWWQSuPMS6aXCbZKpEjPHPUZN2NjB3YrhJTHsV4X3vb2t",
+    }
+}
+```
+
+* `hash` IPFS hash of the data
 
 ## ipfs_get
 
