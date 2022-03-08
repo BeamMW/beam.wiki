@@ -1510,7 +1510,7 @@ Calculate IPFS hash (CID) of the data
     "id": 1,
     "result" : 
     {
-        "hash" : "QmWWQSuPMS6aXCbZKpEjPHPUZN2NjB3YrhJTHsV4X3vb2t",
+        "hash" : "QmWWQSuPMS6aXCbZKpEjPHPUZN2NjB3YrhJTHsV4X3vb2t"
     }
 }
 ```
