@@ -14,11 +14,12 @@
 
 v6.3 API adds IPFS support. Refer [BEAM IPFS Support](https://github.com/BeamMW/beam/wiki/BEAM-IPFS-Support) for details.
 
-- [ipfs_add](#ipfs_add)
-- [ipfs_get](#ipfs_get)
-- [ipfs_pin](#ipfs_pin)
-- [ipfs_unpin](#ipfs_unpin)
-- [ipfs_gc](#ipfs_gc)
+- [ipfs_add](#ipfs_add) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
+- [ipfs_hash](#ipfs_hash) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange) 
+- [ipfs_get](#ipfs_get) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
+- [ipfs_pin](#ipfs_pin) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
+- [ipfs_unpin](#ipfs_unpin) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
+- [ipfs_gc](#ipfs_gc) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
 
 ### New events
 
@@ -90,6 +91,7 @@ List of the possible error codes (with messages):
 ### IPFS methods
 
 - [ipfs_add](#ipfs_add) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
+- [ipfs_hash](#ipfs_hash) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange) 
 - [ipfs_get](#ipfs_get) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
 - [ipfs_pin](#ipfs_pin) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
 - [ipfs_unpin](#ipfs_unpin) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
