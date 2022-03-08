@@ -1460,13 +1460,15 @@ Add data to IPFS local node and pin it. Action is automatically cancelled on API
     "params":
     {
         "data" : [1, 2, 3],
-        "pin"  : true
+        "pin"  : true,
+        "timeout": 5000
     }
 }
 ```
 
-* `params.data` raw uint8 bytes array to store in IPFS
-* `params.pin` optional bool, if `true` data would also be pinned to the local IPFS node. Default is `true`.
+* `data` raw uint8 bytes array to store in IPFS
+* `pin` optional bool, if `true` data would also be pinned to the local IPFS node. Default is `true`.
+* `timeout` timeout in milliseconds. By default method doesn't timeout
 
 `<--`
 ```json
@@ -1496,12 +1498,14 @@ Calculate IPFS hash (CID) of the data
     "method": "ipfs_hash", 
     "params":
     {
-        "data" : [1, 2, 3]
+        "data" : [1, 2, 3],
+        "timeout": 5000
     }
 }
 ```
 
-* `params.data` raw uint8 bytes to calculate hash of
+* `data` raw uint8 bytes to calculate hash of
+* `timeout` timeout in milliseconds. By default method doesn't timeout
 
 `<--`
 ```json
