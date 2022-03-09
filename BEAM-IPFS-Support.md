@@ -92,15 +92,22 @@ chmod  +x ./beam_ipfs
 ./beam-ipfs swarm peers
 ```
 
-### SystemD Go-IPFS unit file
+### SystemD IPFS unit file
 
+Example below if given for a standard go-ipfs binary. You can also use the same settings for running wallet API
+
+```
 /etc/systemd/system/ipfs.service
+```
 
 ```
 [Unit]
 Description=GO IPFS Node
+After=network.target
 
 [Service]
+Type=exec
+Restart=on-failure
 Environment="IPFS_PATH=/home/ubuntu/go-ipfs-node/repo"
 # uncomment if private IPFS network
 # Environment="LIBP2P_FORCE_PNET=1"
