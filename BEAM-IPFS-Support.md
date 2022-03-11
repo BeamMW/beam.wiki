@@ -48,11 +48,11 @@ BEAM IPFS repository is located in the `[wallet data folder]/ipfs-repo` until `-
 
 * sockets-based activation for "io.ipfs.api" and "io.ipfs.gateway" is disabled at the moment and is not planned in the future. Contact us if you need this feature.
 
-* WebUI is not supported and disabled
+* WebUI is not supported and disabled, will be supported in the future
 
-* fuse mounts for "/ipfs" and "/ipfs" are not supported and disabled
+* fuse mounts for "/ipfs" and "/ipfs" are not supported and disabled, will be supported in the future
 
-* remote pinning for MFS roots is not supported and disabled
+* remote pinning for MFS roots is not supported and disabled, will be supported in the future
 
 There are no changes in default IPFS repo layout, all default config and data files are and you are able to manage the IPFS repo via default IPFS cli tool paired with the `IPFS_PATH` environment variable. Ensure that BEAM client that uses the repo is not launched when accessing it using IPFS cli. In case of Desktop client's IPFS repo `ipfs_node_api_port`/`Addresses.API` setting should be specified  before running daemon or it would crash. go-ipfs is unable to launch without API support.
 
