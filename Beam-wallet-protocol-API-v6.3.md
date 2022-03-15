@@ -25,6 +25,10 @@ v6.3 API adds IPFS support. Refer [BEAM IPFS Support](https://github.com/BeamMW/
 
 - [ev_connection_changed](#ev_connection_changed)
 
+### Changed events
+
+- [ev_txs_changed](#ev_txs_changed) returns `rates` array by default for all transactions
+
 ## API Error codes
 
 List of the possible error codes (with messages):
@@ -1987,6 +1991,7 @@ Event is generated when transactions are changed.
                 "value": 12342342,
                 "create_time" : 1551100217,
                 "income" : false,
+                "rates": [],
                 "sender_identity": "a0a1ebbfeed5c312b309e32715c159e6b4548a6c6c3af25d0dbc16f37a1e9dd6",
                 "receiver_identity": "2d8738b0424ad50631e902fab655e7e1795fbb8d92d47c4c8df7336870fcadf5",
                 "token": "44pE7ySjZYjbLqwnTJANvr4BudMk1RdvWvaZnBvoCTwFnigfaTSza75bvw7x2GCa377Z4CSRRYZon44Ss9G9joSicNRAgts4u3pL6yV6jDQ6gAVJD9Scyr"
