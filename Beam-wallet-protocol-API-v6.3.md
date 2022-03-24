@@ -20,6 +20,8 @@ v6.3 API adds IPFS support. Refer [BEAM IPFS Support](https://github.com/BeamMW/
 - [ipfs_pin](#ipfs_pin) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
 - [ipfs_unpin](#ipfs_unpin) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
 - [ipfs_gc](#ipfs_gc) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
+- [sign_message](#sign_message) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
+- [verify_signature](#verify_signature) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
 
 ### New events
 
@@ -91,6 +93,8 @@ List of the possible error codes (with messages):
 - [calc_change](#calc_change) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
 - [get_version](#get_version) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
 - [ev_subunsub](#ev_subunsub) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
+- [sign_message](#sign_message) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
+- [verify_signature](#verify_signature) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
 
 ### IPFS methods
 
@@ -2023,3 +2027,70 @@ Event is generated when wallet connection status is changed. For example, connec
 * `node_connected` - if `true` this means that wallet successfully connected at least to one node
 * `own_node` - `true` if one of connected beam nodes has owner key
 * `last_connect_error` - this field contains a string with last connection error explanation 
+
+## sign_message
+
+Generates Schnorr signature for a custom message with public key generated from the given key material.
+
+`-->`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "method": "sign_message", 
+    "params":
+    {
+        "message" : "my message",
+        "key_material": "b51efe78d3e7c83c8dbc3d59d5e06b2bd770139e645bc19e50652632cbdd47d10000000047616c6c6572792d6b65792d6f776e6572"
+    }
+}
+```
+
+* `message` user message to sign
+* `key_material` hex encoded key material for key generation. It could be retrieved from application shader
+
+`<--`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "result" : 
+    {
+        "signature" : "bb025df14a3f0539c4b89d5eeacb8510de5de49456cff3d4027323697469021b0022262fc2457523a28524e696ec3b2825e9c4558d78da2db165cd93b8710eb7b3"
+    }
+}
+```
+
+* `signature` 65-byte hex encoded Schnorr signature. It signes SHA256("beam.signed.message"+len(message)+message)
+
+## verify_signature
+
+Verifies Schnorr signature for a custom message.
+
+`-->`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "method": "verify_signature", 
+    "params":
+    {
+        "message" : "my message",
+        "public_key": "37b20c87f7b70c133e3c99e54e97b1febc51b61c0310a3a5ba6856748a67e9e601",
+        "signature": "bb025df14a3f0539c4b89d5eeacb8510de5de49456cff3d4027323697469021b0022262fc2457523a28524e696ec3b2825e9c4558d78da2db165cd93b8710eb7b3"
+    }
+}
+```
+
+* `message` user message to sign
+* `public_key` 33 byte hex encoded public key
+* `signature` 65 byte hex encode signature
+
+`<--`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "result" : true
+}
+```
