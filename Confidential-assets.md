@@ -103,7 +103,7 @@ After asset registration its total emission is set to 0. Before performing any a
 ```
 
 ```
-./beam-wallet issue --pass 1 --asset_meta "STD:N=Beam Coin;SN=BEAM;UN=Beam;NTHUN=Groth;CUSTOM1=VAL1;CUSTOM2=VAL2" -n 127.0.0.1:10000 --amount 10 --fee 100 --enable_assets
+./beam-wallet issue --pass 1 --asset_meta "STD:SCH_VER=1;N=Beam Coin;SN=BEAM;UN=Beam;NTHUN=Groth;CUSTOM1=VAL1;CUSTOM2=VAL2" -n 127.0.0.1:10000 --amount 10 --fee 100 --enable_assets
 ```
 
 You must specify your wallet password, node address, asset id or asset meta, issue amount, optional transaction fee and add `--enable_assets` flag.
@@ -137,7 +137,7 @@ Owner of the asset can consume (burn) asset coins. To burn the asset you must bo
 ```
 
 ```
-./beam-wallet consume --pass 1 --asset_meta "STD:N=Beam Coin;SN=BEAM;UN=Beam;NTHUN=Groth;CUSTOM1=VAL1;CUSTOM2=VAL2" -n 127.0.0.1:10000 --amount 10  --fee 100 --enable_assets
+./beam-wallet consume --pass 1 --asset_meta "STD:SCH_VER=1;N=Beam Coin;SN=BEAM;UN=Beam;NTHUN=Groth;CUSTOM1=VAL1;CUSTOM2=VAL2" -n 127.0.0.1:10000 --amount 10  --fee 100 --enable_assets
 ```
 
 You must specify your wallet password, node address, asset id or asset meta, consume amount, optional transaction fee and add `--enable_assets` flag.
@@ -163,7 +163,7 @@ Asset information is forcibly refreshed (received from node) during this operati
 Asset can be unregistered from chain by the owner. To unregister the asset its emission should be 0 and it should be not locked. Asset is unregistered using the `asset_unreg` command.
 
 ```
-./beam-wallet asset_unreg --pass 1 -n 127.0.0.1:10000 --asset_meta "STD:N=Beam Coin;SN=BEAM;UN=Beam;NTHUN=Groth;CUSTOM1=VAL1;CUSTOM2=VAL2" --fee 100  --enable_assets
+./beam-wallet asset_unreg --pass 1 -n 127.0.0.1:10000 --asset_meta "STD:SCH_VER=1;N=Beam Coin;SN=BEAM;UN=Beam;NTHUN=Groth;CUSTOM1=VAL1;CUSTOM2=VAL2" --fee 100  --enable_assets
 ```
 
 ```
