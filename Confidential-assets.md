@@ -65,7 +65,7 @@ UTXOs node used for the restore process should be running with your owner key. A
 Before asset can be used it should be registered on chain using the `asset_reg` command:
 
 ```
-./beam-wallet asset_reg --pass 1 -n 127.0.0.1:10000 --asset_meta "STD:N=Beam Coin;SN=BEAM;UN=Beam;NTHUN=Groth;CUSTOM1=VAL1;CUSTOM2=VAL2" --fee 100 --enable_assets 
+./beam-wallet asset_reg --pass 1 -n 127.0.0.1:10000 --asset_meta "STD:SCH_VER=1;N=Beam Coin;SN=BEAM;UN=Beam;NTHUN=Groth;CUSTOM1=VAL1;CUSTOM2=VAL2" --fee 100 --enable_assets 
 ```
 
 You must specify your wallet password, node address, asset meta, optional transaction fee and add `--enable_assets` flag. 
