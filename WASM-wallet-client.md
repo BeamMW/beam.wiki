@@ -1,5 +1,9 @@
 # Overview
-WASM wallet client is a thin wrapper around Beam client library build into WASM using Emscripten toolchain. This wrapper allows to run BEAM wallet inside any browser supporting WebAssembly and it provides the regular [BEAM wallet API](Beam-wallet-protocol-API) to communicated with it from external(javascript) code.
+WASM wallet client is a thin wrapper around Beam client library build into WASM using Emscripten toolchain. This wrapper allows to run BEAM wallet inside any browser supporting WebAssembly and it provides the regular [BEAM wallet API](Beam-wallet-protocol-API) to communicated with it from external(javascript) code. It's available via `npm` for different network types:
+* [mainnet](https://www.npmjs.com/package/beam-wasm-client)
+* [testnet](https://www.npmjs.com/package/beam-wasm-client-testnet)
+* [dappnet](https://www.npmjs.com/package/beam-wasm-client-dappnet)
+* [masternet (developer)](https://www.npmjs.com/package/beam-wasm-client-masternet)
 
 # API
 WASM wallet client module exports following classes:
