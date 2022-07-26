@@ -2094,7 +2094,7 @@ Derives per-seed, per-app (if called from DApp), per-tag unique ID for DApps use
     "jsonrpc":"2.0", 
     "id": 1,
     "result" : {
-       hash: "bd1109eb4499d4c420c66d7b827f10ec3b6171a58f22c6c2f6168fdc58db595c01"
+       "hash": "bd1109eb4499d4c420c66d7b827f10ec3b6171a58f22c6c2f6168fdc58db595c01"
     }
 }
 ```
