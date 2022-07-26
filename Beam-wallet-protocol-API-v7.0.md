@@ -10,7 +10,7 @@
 
 ### New methods
 
-v6.3 API adds IPFS support. Refer [BEAM IPFS Support](https://github.com/BeamMW/beam/wiki/BEAM-IPFS-Support) for details.
+v7.0 API adds IPFS support. Refer [BEAM IPFS Support](https://github.com/BeamMW/beam/wiki/BEAM-IPFS-Support) for details.
 
 - [ipfs_add](#ipfs_add) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange)
 - [ipfs_hash](#ipfs_hash) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)![](https://img.shields.io/badge/-async-orange) 
