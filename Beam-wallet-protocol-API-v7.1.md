@@ -2,7 +2,7 @@
 
 ### New methods
 
-- [derive_id](#derive_id) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)!
+- [derive_id](#derive_id) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
 
 ## API Error codes
 
