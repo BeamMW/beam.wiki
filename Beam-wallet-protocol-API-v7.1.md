@@ -68,6 +68,7 @@ List of the possible error codes (with messages):
 - [ev_subunsub](#ev_subunsub) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
 - [sign_message](#sign_message) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
 - [verify_signature](#verify_signature) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
+- [derive_id](#derive_id) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
 
 ### IPFS methods
 
@@ -2065,5 +2066,35 @@ Verifies Schnorr signature for a custom message.
     "jsonrpc":"2.0", 
     "id": 1,
     "result" : true
+}
+```
+
+## derive_id
+
+Derives per-seed, per-app (if called from DApp), per-tag unique ID for DApps use.  
+
+`-->`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "method": "derive_id", 
+    "params":
+    {
+        "tag" : "anything",
+    }
+}
+```
+
+* `tag` arbitrary string, cannot be empty. Every dapp would have different ID even with the same tag.
+
+`<--`
+```json
+{
+    "jsonrpc":"2.0", 
+    "id": 1,
+    "result" : {
+       hash: "bd1109eb4499d4c420c66d7b827f10ec3b6171a58f22c6c2f6168fdc58db595c01"
+    }
 }
 ```
