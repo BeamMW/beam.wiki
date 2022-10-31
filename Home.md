@@ -1,5 +1,5 @@
 
-# Current version: Fierce Fermion 6.0.11638
+# Current version: Groovy Gluon 7.2.13533
 
 Download latest binaries here: https://www.beam.mw/downloads
 
