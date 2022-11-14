@@ -3,10 +3,10 @@
 ### New methods
 If you build wallet-api with BEAM_ASSET_SWAP_SUPPORT then you can use additional [ASSET SWAP API methods]
 
-- [assets_swap_offers_list](#assets_swap_offers_list) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
-- [assets_swap_create](#assets_swap_create) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
-- [assets_swap_cancel](#assets_swap_cancel) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
-- [assets_swap_accept](#assets_swap_accept) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
+- [assets_swap_offers_list](#assets_swap_offers_list)
+- [assets_swap_create](#assets_swap_create)
+- [assets_swap_cancel](#assets_swap_cancel)
+- [assets_swap_accept](#assets_swap_accept)
 
 ## API Error codes
 
@@ -91,10 +91,10 @@ If you build `wallet-api` with `BEAM_ATOMIC_SWAP_SUPPORT` then you can use addit
 
 `wallet-api` must be started with `--enable_assets` key
 
-- [assets_swap_offers_list](#assets_swap_offers_list) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
-- [assets_swap_create](#assets_swap_create) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
-- [assets_swap_cancel](#assets_swap_cancel) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
-- [assets_swap_accept](#assets_swap_accept) ![](https://img.shields.io/badge/-DAPPs%20allowed-green)
+- [assets_swap_offers_list](#assets_swap_offers_list)
+- [assets_swap_create](#assets_swap_create)
+- [assets_swap_cancel](#assets_swap_cancel)
+- [assets_swap_accept](#assets_swap_accept)
 
 ## API events
 
