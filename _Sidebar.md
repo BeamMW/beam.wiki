@@ -11,6 +11,7 @@
     * [version 7.0](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v7.0)
     * [version 7.1](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v7.1)
     * [version 7.2](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v7.2)
+    * [version 7.3](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v7.3)
 * [Explorer](https://github.com/BeamMW/beam/wiki/Beam-Node-Explorer-API)
 * [BVM](https://github.com/BeamMW/shader-sdk/wiki/BVM-functions-for-shaders)
    * [Common functions](https://github.com/BeamMW/shader-sdk/wiki/BVM-functions-for-shaders#common-functions-for-both-contract-and-app-shaders)
