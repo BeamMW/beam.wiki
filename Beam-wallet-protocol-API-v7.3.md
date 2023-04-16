@@ -156,7 +156,7 @@ Creates new receiver address.
 
 * `offline_payments` - number of offline payments embedded into an `offline` address, default value is `1`. Valid only for the `type=offline`.
 
-* `use_default_signature` - if it's `true` then generated address will use default wallet signature. By default it's `false`
+* `use_default_signature` - if it's `true` then generated address will use default wallet signature. By default it's `false`.
 
 All these address types could be passed as `address` parameter of the [send](#tx_send) method and/or used with the cli/UI. `--enable_lelantus` should be used in the command line of the `wallet-api` to enable sending/receiving using `offline`, `max_privacy` and `public_offline` transactions. To generate `offline`/`max_privacy`/`public_offline` addresses API must be connected to the own node (node with the wallet's viewer key).
 
