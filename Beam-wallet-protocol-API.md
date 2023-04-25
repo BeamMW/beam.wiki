@@ -1,16 +1,18 @@
-Starting with v6.0 BEAM wallet supports API versioning using the `--api_version` option. Please choose the corresponding API version in the list below to get available methods description.
+Starting with v6.0 BEAM wallet supports API versioning using the `--api_version` option. Please choose the corresponding API version in the list below to get the description of the available methods.
 
 * [version 6.0](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v6.0)
 * [version 6.1](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v6.1)
 * [version 6.2](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v6.2)
 * [version 7.0](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v7.0)
 * [version 7.1](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v7.1)
+* [version 7.2](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v7.2)
+* [version 7.3](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v7.3)
 
-Sections below apply to the API versions starting with 6.0 if other is not explicitly stated.
+The sections below apply to the API versions starting with 6.0 if the other is not explicitly stated.
 
 ## General
 
-Wallet API has the same structure as Node Stratum API protocol (JSON RPC 2.0 over TCP connection) and should have an online connection to the node. However it can work over HTTP using `--use_http=1` option. Send POST requests to `http://x.x.x.x:port/api/wallet` in this case.
+Wallet API has the same structure as Node Stratum API protocol (JSON RPC 2.0 over TCP connection) and should have an online connection to the node. However, it can work over HTTP using the `--use_http=1` option. Send POST requests to `http://x.x.x.x:port/api/wallet` in this case.
 
 ## Running Wallet API
 
@@ -22,13 +24,13 @@ Place `wallet-api` binary located in the `wallet` folder near your `wallet.db` a
   -h [ --help ]                         list of all options
   -p [ --port ] arg (=10000)            port to start server on
   -n [ --node_addr ] arg                address of node
-  --wallet_path arg (=wallet.db)        path to wallet file
+  --wallet_path arg (=wallet.db)        path to the wallet file
   --pass arg                            password for the wallet
   --use_http arg (=0)                   use JSON RPC over HTTP
   --ip_whitelist arg                    IP whitelist
   --log_cleanup_days arg (=5)           old logfiles cleanup period(days)
   --node_poll_period arg (=0)           Node poll period in milliseconds. Set
-                                        to 0 to keep connection. Anyway poll
+                                        to 0 to keep a connection. Anyway poll
                                         period would be no less than the
                                         expected rate of blocks if it is less
                                         then it will be rounded up to block
@@ -51,7 +53,7 @@ TLS protocol options:
 
 ### wallet-api.cfg file
 
-The `wallet-api.cfg` file is another way to supply options for the API server. All the options listed above supported. The `wallet-api.cfg` file is expected to be located in the current working directory (`$PWD`). Here is an example of the `wallet-api.cfg` file:
+The `wallet-api.cfg` file is another way to supply options for the API server. All the options listed above are supported. The `wallet-api.cfg` file is expected to be located in the current working directory (`$PWD`). Here is an example of the `wallet-api.cfg` file:
 
 ```
 # password for the wallet
@@ -213,23 +215,23 @@ where
 
 * `code` is a unique identifier of the error
 * `message` textual description of the error
-* `data` is the contextual data for the error, usually more detailed description for general error codes
+* `data` is the contextual data for the error, usually a more detailed description for general error codes
 
 To get the list of the possible error codes check the respective API version.
 
 ## Assets Support
 
-v6.0+ API implements confidential assets support. To ensure backward compatibility by default API does not return asset entities (coins, blances, txs &c). Asset operations (send, receive, issue, consume &c.) are disabled as well and if requested for an asset would fail. Also all incoming transactions that involve assets would be rejected by the Wallet API as well. If you do not enable assets support your old code should be able to use new API without any changes.
+v6.0+ API implements confidential assets support. To ensure backward compatibility by default API does not return asset entities (coins, balances, txs &c). Asset operations (send, receive, issue, consume &c.) are disabled as well and if requested for an asset would fail. Also, all incoming transactions that involve assets would be rejected by the Wallet API as well. If you do not enable assets support your old code should be able to use the new API without any changes.
 
 **To enable assets start your API server with the `--enable_assets` option or set this flag to true in the config file.**
 
-Methods that can return asset entities (for example `wallet_status` or `get_utxo`) might have different return format if assets are enabled. Please check the respective methods' documentation for details.
+Methods that can return asset entities (for example `wallet_status` or `get_utxo`) might have different return formats if assets are enabled. Please check the respective methods' documentation for details.
 
-In most method responses responses an additional `asset_id` field is returned by default even if assets support is not enabled. It is always 0 for BEAM and can be safely ignored.
+In most method responses an additional `asset_id` field is returned by default even if assets support is not enabled. It is always 0 for BEAM and can be safely ignored.
 
 ## IPFS Support
 
-String with v6.3 BEAM comes with built-in IPFS support. Please refer the following pages for more details
+String with v6.3 BEAM comes with built-in IPFS support. Please refer to the following pages for more details
 
 * [BEAM IPFS Support](https://github.com/BeamMW/beam/wiki/BEAM-IPFS-Support)
 * [v6.3 API](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v6.3)
