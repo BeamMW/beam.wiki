@@ -2287,40 +2287,42 @@ Returns the list of available assets
 `<--`
 ```json
 {
-  assets: [
+  "assets": [
     {
-      asset_id: 1,
-      emission_str: '10000000000000000',
-      isOwned: 0,
-      lockHeight: 27683,
-      metadata: 'STD:SCH_VER=1;N=BeamX Token;SN=BeamX;UN=BEAMX;NTHUN=GROTHX',
-      metadata_kv: true,
-      metadata_pairs: [Object],
-      metadata_std: true,
-      metadata_std_min: true,
-      metadata_v50: true,
-      metadata_v60: true,
-      ownerId: '0f3bdafc459a26b9884b480c755900b37d20cf88fbdf3edebeba260cffb6cdfd',
-      refreshHeight: 1932858
+      "asset_id": 1,
+      "emission_str": "10000000000000000",
+      "isOwned": 0,
+      "lockHeight": 27683,
+      "metadata": "STD:SCH_VER=1;N=BeamX Token;SN=BeamX;UN=BEAMX;NTHUN=GROTHX",
+      "metadata_kv": true,
+      "metadata_pairs": [Object],
+      "metadata_std": true,
+      "metadata_std_min": true,
+      "metadata_v50": true,
+      "metadata_v60": true,
+      "ownerId": "0f3bdafc459a26b9884b480c755900b37d20cf88fbdf3edebeba260cffb6cdfd",
+      "refreshHeight": 1932858
     },
     {
-      asset_id: 2,
-      emission_str: '10000000000000000',
-      isOwned: 0,
-      lockHeight: 29328,
-      metadata: 'STD:SCH_VER=1;N=BeamX Token;SN=BeamX;UN=BEAMX;NTHUN=GROTHX',
-      metadata_kv: true,
-      metadata_pairs: [Object],
-      metadata_std: true,
-      metadata_std_min: true,
-      metadata_v50: true,
-      metadata_v60: true,
-      ownerId: 'c41f2c22ca4d924e79524e221538f65797e7b5878185c75a1380e7af8fa3a0a7',
-      refreshHeight: 1932858
+      "asset_id": 2,
+      "emission_str": "10000000000000000",
+      "isOwned": 0,
+      "lockHeight": 29328,
+      "metadata": "STD:SCH_VER=1;N=BeamX Token;SN=BeamX;UN=BEAMX;NTHUN=GROTHX",
+      "metadata_kv": true,
+      "metadata_pairs": [Object],
+      "metadata_std": true,
+      "metadata_std_min": true,
+      "metadata_v50": true,
+      "metadata_v60": true,
+      "ownerId": "c41f2c22ca4d924e79524e221538f65797e7b5878185c75a1380e7af8fa3a0a7",
+      "refreshHeight": 1932858
     }
   ]
 }
 ```
+
+see [get_asset_info](#get_asset_info) for details of the output
 
 
 
