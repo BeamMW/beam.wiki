@@ -4,6 +4,9 @@
 
 - [create_address](#create_address) added new parameter `use_default_signature`
 
+### New methods
+- [assets_list](#assets_list) lists all registered assets
+
 ## API Error codes
 
 List of the possible error codes (with messages):
@@ -2259,6 +2262,66 @@ Accept asset swap offer
   "tx_id": "71552f2092e64665a7b8dbdcdf9f3ca2"
 }
 ```
+
+
+## assets_list
+
+Returns the list of available assets
+
+`-->`
+```json
+{
+    "jsonrpc" : "2.0",
+    "id" : 1,
+    "method" : "assets_list",
+    "params": {
+        "refresh": true,
+        "height": 1234
+    }
+}
+```
+
+* `refresh` if it's `false` the locally stored info about assets is returned, otherwise the info about assets is downloaded from the node up to the given `height`. All downloaded info is stored locally, so, there is no need to `refresh` every time, this operation should be performed from time to time.
+* `height` if `refresh` is `true` the list of assets registered up to this height is returned 
+
+`<--`
+```json
+{
+  assets: [
+    {
+      asset_id: 1,
+      emission_str: '10000000000000000',
+      isOwned: 0,
+      lockHeight: 27683,
+      metadata: 'STD:SCH_VER=1;N=BeamX Token;SN=BeamX;UN=BEAMX;NTHUN=GROTHX',
+      metadata_kv: true,
+      metadata_pairs: [Object],
+      metadata_std: true,
+      metadata_std_min: true,
+      metadata_v50: true,
+      metadata_v60: true,
+      ownerId: '0f3bdafc459a26b9884b480c755900b37d20cf88fbdf3edebeba260cffb6cdfd',
+      refreshHeight: 1932858
+    },
+    {
+      asset_id: 2,
+      emission_str: '10000000000000000',
+      isOwned: 0,
+      lockHeight: 29328,
+      metadata: 'STD:SCH_VER=1;N=BeamX Token;SN=BeamX;UN=BEAMX;NTHUN=GROTHX',
+      metadata_kv: true,
+      metadata_pairs: [Object],
+      metadata_std: true,
+      metadata_std_min: true,
+      metadata_v50: true,
+      metadata_v60: true,
+      ownerId: 'c41f2c22ca4d924e79524e221538f65797e7b5878185c75a1380e7af8fa3a0a7',
+      refreshHeight: 1932858
+    }
+  ]
+}
+```
+
 
 
 
