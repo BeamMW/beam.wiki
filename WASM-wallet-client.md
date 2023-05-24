@@ -1,7 +1,7 @@
 # Overview
 WASM wallet client is a thin wrapper around Beam client library built into WASM using Emscripten toolchain. This wrapper allows to run BEAM wallet inside any browser supporting WebAssembly and it provides the regular [BEAM wallet API](Beam-wallet-protocol-API) to communicate with it from external(javascript) code. 
 
-Starting from version 7.3 all network types are handled by a single  [npm](https://www.npmjs.com/package/beam-wasm-client) package.
+Starting from version 7.3.13702 all network types are handled by a single  [npm](https://www.npmjs.com/package/beam-wasm-client) package.
 
 
  Older versions are available via `npm` for different network types:
@@ -100,7 +100,7 @@ WasmWalletClient.IsValidPhrase(phrase : String)
 Validates given seed `phrase` 
 
 ### Parameters
-* `phrase` : a string of the words separated by ` `
+* `phrase` : a string of words separated by ` `
 
 ### Return value
 * `true` if seed `phrase` is valid otherwise `false`
@@ -253,7 +253,7 @@ Creates new wallet client object
 * `database` : path to encrypted database in browser's IndexDB
 * `password` : password to the database
 * `nodeURL` : URL to BEAM node to communicate with
-* `network` : network type, acceptable values are
+* `network` : network type, acceptable values are, available from version 7.3.13702
 
 ```javascript
 Module.Network.mainnet;
@@ -285,7 +285,7 @@ Module.Network.dappnet;
 ## Headless constructors
 ```javascript
 WasmWalletClient(nodeURL : String);
-WasmWalletClient(nodeURL : String, network : Network);
+WasmWalletClient(nodeURL : String, network : Network); // available from version 7.3.13702
 ```
 Creates new headless wallet client object. It doesn't have a master key. The wallet with such a database can communicate with the node, but cannot make transactions or detect any UTXO event. It can generate public keys, but they all are temporary and provided only for the reason to have viewer access to dapps
 
@@ -499,7 +499,7 @@ Asynchronously creates new application wallet API for given application
 * `appid` : ID of the application
 * `appname` : the name of the app
 * `callback` : the callback with API object in the case of success
-* `privilegeLevel` : level of privilege for app shader running via requested API, possible values are `0`, `1`, `2`, the higher value the higher privilege
+* `privilegeLevel` : level of privilege for app shader running via requested API, possible values are `0`, `1`, `2`, the higher value the higher privilege, available from version 7.3.13702
 
 ### Example 
 ```javascript
