@@ -1,5 +1,5 @@
 
-# Current version: Groovy Gluon 7.2.13533
+# Current version: Groovy Gluon 7.5.13840
 
 Download latest binaries here: https://www.beam.mw/downloads
 
