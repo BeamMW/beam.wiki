@@ -31,7 +31,7 @@ For earlier versions, build instructions are located [here](https://github.com/B
 
 
 ## CMake options
-Beam uses CMake to generate a build. Beam has several options to say how to build the project, which feature to turn ON/OFF. T
+Beam uses CMake to generate a build. Beam has several options to say how to build the project, which feature to turn ON/OFF.
 Please, look reference to root `CMakeLists.txt` file.
 
 # Windows
@@ -80,7 +80,7 @@ git checkout double_doppler_4.0RC
 
 ## Ubuntu 18.04 Desktop
 
-Instructions below are valid for a clean default Ubuntu 18.04.03 Desktop LTS install. If your're building on an aged system please check that steps 1, 2 & 4 do not overwrite/conflict with more recent versions of cmake and boost that might have been installed before. You can omit cmake/boost installation if you already have more recent versions.
+Instructions below are valid for a clean default Ubuntu 18.04.03 Desktop LTS install. If you're building on an aged system please check that steps 1, 2 & 4 do not overwrite/conflict with more recent versions of cmake and boost that might have been installed before. You can omit cmake/boost installation if you already have more recent versions.
 
 1. Install dependencies
     ```
