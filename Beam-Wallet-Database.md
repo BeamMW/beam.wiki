@@ -52,7 +52,7 @@ We will start with the [definition](https://github.com/BeamMW/beam/blob/56e9cdd7
         Height m_spentHeight;   // height at which the coin was spent
 
         boost::optional<TxID> m_createTxId;  // id of the transaction which created the UTXO
-        boost::optional<TxID> m_spentTxId;   // id of the transaction which spernt the UTXO
+        boost::optional<TxID> m_spentTxId;   // id of the transaction which spent the UTXO
         
         uint64_t m_sessionId;   // Used in the API to lock coins for specific session (see https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API#tx_split)
 
@@ -95,6 +95,6 @@ Coin::Status GetCoinStatus(const IWalletDB& walletDB, const Coin& c, Height hTop
 
 ## Selecting coins for a specified amount 
 
-Implemented in the `std::vector<Coin> selectCoins(Amount amount) override;` method. The purpose of the function is to select Coins matching a specific amount (for example in sending scenario). Selection method should minimize number of Coins and the change outputs and hence use greedy strategy with some additional heuristics. Specific strategies for coin selection are implemented in the `struct CoinSelector3` in honor of three attempts to write an effective selector for large amount of coins.
+Implemented in the `std::vector<Coin> selectCoins(Amount amount) override;` method. The purpose of the function is to select Coins matching a specific amount (for example in sending scenario). Selection method should minimize the number of Coins and the change outputs and hence use greedy strategy with some additional heuristics. Specific strategies for coin selection are implemented in the `struct CoinSelector3` in honor of three attempts to write an effective selector for large amount of coins.
 
  
