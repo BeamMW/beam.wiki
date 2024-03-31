@@ -64,7 +64,7 @@ The difference between new addresses and old are the following
         "method":"tx_list",
         "params":
         {
-            "filter" :             // <--------------- you can filter buy asset_id here
+            "filter" :             // <--------------- you can filter by asset_id here
             {
                 "status":4,
                 "height":1055,
