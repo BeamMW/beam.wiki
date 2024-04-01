@@ -1,7 +1,6 @@
-## a.k.a. Laser Beam
-
+## a.k.a. Lightning Network
 # What is Lightning Network
-As in traditional blockchains (btc-alike), in Beam lightning network two (or more) users lock some funds, and then effectively transfer them _off-chain_. This has the following advantages:
+As in traditional blockchains (btc-alike), in Laser Beam two (or more) users lock some funds, and then effectively transfer them _off-chain_. This has the following advantages:
 * Instant. No need to wait for transaction confirmation (after initial setup).
 * No transaction fee.
 * Hidden. The information about intermediate transactions is never broadcasted. The number of off-chain transactions, frequency and amounts are never revealed.
