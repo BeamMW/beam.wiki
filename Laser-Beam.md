@@ -299,7 +299,7 @@ So, both channel open and funds transfer negotiations are completed in 3 full ro
 
 # Demo
 
-There's a working demo of the Lightning channel in our codebase here: `beam/node/laser_beam_demo`
+There's a working demo of the Lightning channel in our codebase [here](https://github.com/BeamMW/beam/blob/master/node/utils/laser_beam_demo.cpp)
 
 Various scenarios are emulated, such as graceful channel opening and closure, one-side channel closure and appropriate user responses, and the cheat attempt and punishing.
 
