@@ -72,7 +72,7 @@ You must specify your wallet password, node address, asset meta, optional transa
 
 **Fees**
 
-There is a fixed fee for asset registration of 3000 BEAM. This fee is mandatory, cannot be changed and deduced from your wallet automatically. Registration fee ensures that the network would not be spammed with dummy assets. Registration fee is returned to the owner of the asset as soon as the asset is unregistered. So basically 3000 BEAM are locked for the asset lifetime. You must also pay regular transactions fees. The `--fee` param applies only to the transaction fee, not the registration fee.
+There is a fixed fee for asset registration of 10 BEAM. This fee is mandatory, cannot be changed and deduced from your wallet automatically. Registration fee ensures that the network would not be spammed with dummy assets. Registration fee is returned to the owner of the asset as soon as the asset is unregistered. So basically 10 BEAM are locked for the asset lifetime. You must also pay regular transactions fees. The `--fee` param applies only to the transaction fee, not the registration fee.
 
 **Asset meta** 
 
