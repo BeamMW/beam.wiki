@@ -69,6 +69,41 @@ However, due to user habits and some misconceptions, users insisted on changing 
 
 # Payment proof
 
-As we've said, unlike other blockchain designs, in Beam there're no addresses on the blockchain per se, and all the coins look opaque.
-As a result, if Alice sends funds to Bob, there's no way to prove it later.
+As we've said, unlike other blockchain designs, in Beam there're no addresses on the blockchain per se.
+As a result, if Alice sends funds to Bob, there's no way to prove it later from the blockchain data (Bob has plausible deniability).
+
+To address this, we implemented a _Payment Proof_. It's a signature, signed by the recipient of the funds, that it indeed accepts the specific amount from the specific sender. It is signed by the receiver and verified by the sender during the transaction negotiation stage (all this happens off-chain).
+
+The _Payment Proof_ signature signed the following:
+* Identity (pubkey) of the sender
+* Identity (pubkey) of the receiver (the signature is signed by the corresponding private key).
+* Amount and asset type being-received
+* Transaction Kernel ID. If the tx was negotiated but not broadcasted and accepted in a block - the _Payment Proof_ is considered invalid (i.e. there was an intention of the tx, but it didn't take place actually).
+
+_Identities_ of both sender/receiver were in fact their SBBS addresses. That is, **the same key was used both for SBBS messages encryption, and to identify the owner of the funds**.
+
+# Hardware Wallet, and new-style addresses (a.k.a. Regular addresses)
+
+With the hardware wallet the things work differently. The _Master Key_ and all the coin keys are managed entirely in the HW wallet. The software wallet gets the _Owner Key_ that can recognize coins (but not spend them), and handles all the communication and blockchain state change logic.
+
+The SBBS address must be managed by the software wallet, it's too complex for the HW wallet to decrypt all the SBBS traffic. On the other hand, when the _Payment Proof_ is signed/verified - it must be done with the key that is managed by the HW wallet.
+
+This is where we decided to split the SBBS address and the user identity. The SBBS address is the address you're communicating with, and the _Identity_ is the public key of the final receiver/sender of the funds. For standard wallets both are managed by the wallet, but with the HW wallet they're managed in different places.
+
+To support this, we defined a new-style address (now called a Regular address).
+
+First, the address format was changed. The older SBBS address was just a hex-encoded pubkey. We decided to change it into an encoded collection of arbitrary number of parameters (to support possible future parameters for various address/token types).
+
+The Regular address consists of the following fields:
+* SBBS address
+* User Identity
+
+## Endpoints
+
+Historically we had several names for the above user identity: _Identity_, _HW Identity_, _Signature_, and etc. All that lead to confuses, so we decided to give a distinctive way to this: the _Endpoint_.
+
+The rationale behind this name is the following. Suppose Alice sends funds to Bob, both use HW wallet. Conceptually you may treat this situation as this: Alice's HW wallet is the ultimate sender of the funds, Bob's HW wallet is the ultimate receiver. And they negotiate the transaction with each other.
+The software wallets of Alice and Bob are just intermediate entities, they're not part of the transaction negotiation.
+
+In other words, the _Endpoint_ is the final destination of the funds.
 
