@@ -31,7 +31,7 @@ To generate this type of address with 10 embedded payments use
 ```
 
 ### Max privacy address
-This address allows to make only one payment, there is no ability to get more payments, and there is a guaranty that shielded coins received by sending on this address will be extracted in the correct moment to achieve the max privacy effect. 
+This address allows to make only one payment, there is no ability to get more payments, and there is a guaranty that shielded coins received by sending to this address will be extracted in the correct moment to achieve the max privacy effect. 
 To generate a new max privacy address use
 
 ```
