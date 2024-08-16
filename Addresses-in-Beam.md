@@ -13,7 +13,7 @@ In addition to those kinds of addresses, there's more terminology:
 * _Payment proof_
 
 Some of the above things are permanent, some expire, and some are intended for single usage.
-In addition to that, when the wallet is restored, the addresses are not preserved (new wallet instance generate new addresses).
+In addition to that, when the wallet is restored, the addresses are not preserved (new wallet instance generates new addresses).
 All this is very confusing. Here we'll explain in details how things work, why historically so many kinds of addresses were implemented, and what is relevant today.
 
 # What are Beam addresses?
@@ -65,11 +65,11 @@ Theoretically there was no good reason to have more than 1 SBBS address. User co
 
 There's only limited scenarios where a user may need more than 1 address. If the user wishes to provide several addresses that look like of different users (for example, have several accounts at an exchange, with different SBBS addresses for funds withdrawal).
 
-However, due to user habits and some misconceptions, users insisted on changing addresses regularly. 
+However, due to user habits and some misconceptions, users insisted on changing addresses regularly. That's why we implemented automatic SBBS address generation and expiration
 
 # Payment proof
 
-As we've said, unlike other blockchain designs, in Beam there're no addresses on the blockchain per se.
+Unlike other blockchain designs, in Beam there're no addresses on the blockchain per se.
 As a result, if Alice sends funds to Bob, there's no way to prove it later from the blockchain data (Bob has plausible deniability).
 
 To address this, we implemented a _Payment Proof_. It's a signature, signed by the recipient of the funds, that it indeed accepts the specific amount from the specific sender. It is signed by the receiver and verified by the sender during the transaction negotiation stage (all this happens off-chain).
@@ -98,12 +98,12 @@ The Regular address consists of the following fields:
 * SBBS address
 * User Identity
 
-## Endpoints
+## Endpoint
 
 Historically we had several names for the above user identity: _Identity_, _HW Identity_, _Signature_, and etc. All that lead to confuses, so we decided to give a distinctive way to this: the _Endpoint_.
 
 The rationale behind this name is the following. Suppose Alice sends funds to Bob, both use HW wallet. Conceptually you may treat this situation as this: Alice's HW wallet is the ultimate sender of the funds, Bob's HW wallet is the ultimate receiver. And they negotiate the transaction with each other.
 The software wallets of Alice and Bob are just intermediate entities, they're not part of the transaction negotiation.
 
-In other words, the _Endpoint_ is the final destination of the funds.
+In other words, the _Endpoint_ is the final source/destination of the funds.
 
