@@ -193,7 +193,7 @@ A more sane address book should look like this
 
 * For owned (my) _Endpoints_ the following information should be presented
   * Internal number. That is, all the keys are generated using _Master Key_, from the provided key number. Normally they're picked at random, and not shown to the user. But we can show them. By such users will be able to re-generate the same addresses after the wallet is restored.
-  * Option to generate an address/token of any kind.
+  * Option to generate an address/token of any kind <u>for this specific _Endpoint_</u>.
   * HW wallets: option to verify the _Endpoint_ on the HW wallet
 
 ## Send screen - To
