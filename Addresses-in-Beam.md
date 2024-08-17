@@ -1,5 +1,3 @@
------------ WIP -------------
-
 There're (too) many different kinds of addresses in Beam:
 * Regular (a.k.a. new-style)
 * Legacy (BBS-only, a.k.a. old-style)
@@ -143,7 +141,7 @@ Means that the **sender will notice when the receiver will spend the shielded co
 
 ## Max Privacy address
 
-This corresponds to the 2nd option. The _Max Privacy_ address consist of the following:
+This corresponds to the 2nd option. The _Max Privacy_ address consists of the following:
 * Receiver _Endpoint_
 * Arbitrary number of _Vouchers_.
   * Each _Voucher_ is actually a ticket, signed by Bob _Endpoint_ signature (to prove later that Bob is the receiver of the funds).
@@ -153,3 +151,80 @@ This method doesn't have the drawback of the _Offline_ address. Alice may send f
 
 The obvious drawback is that there's a limited number of Vouchers/Tickets. Once they're all consumed - there's no way to send more txs.
 This is where the SBBS address can be used. Once Alice runs out of Bob's vouchers (or getting low on them) - her wallet may request for more Bob's vouchers via SBBS. If Bob will be offline - his wallet will respond, and provide Alice with more vouchers automatically.
+
+# Tokens
+
+As we've said, all the address types, except the "old-style", are represented as a collection of parameters. In addition to the address itself (whatever kind it is), it's possible to include more fields.
+
+Using this we've introduced a so-called payment _Tokens_, which are a way to request a specific payment. They consist of the address (any kind), and the requested Amount and asset type.
+
+
+***
+
+# Ideas for improvements
+
+So we've described what Beam addresses are, why it's not a big deal to loose them (i.e. coins don't belong to addresses, you don't loose coins).
+We also explained why there're different kinds of addresses, and why they are necessary. The old-style address is actually obsolete, and even incompatible with the HW wallet (i.e. you can't even generate it with the HW wallet). But, unfortunately, we can't get rid of it completely, because some existing exchanges won't accept different addresses (they do a sort of a regular-expression check on the address). So they're still here.
+
+However, many things can and should be improved, mostly regarding user experience and the UX.
+
+The most important change can be expressed as this:
+
+***
+### It's all about Endpoints
+***
+
+_Endpoint_, i.e. the identity of the sender/receiver - is the most important thing. It should be visible wherever applicable, and play a crucial role in the address book.
+_Who_ am I paying, and _who_ payed me. This is arguably more important than _how_ is the payment done.
+
+## Address book refactor
+
+Address book consists of several tabs. (My active addresses, My expired addresses, Contacts).
+For the "Contacts" tab there is a list of all known addresses of other users.
+
+A more sane address book should look like this
+
+* There should be a list of known _Endpoints_, not addresses/tokens. Those are actually different contacts. Each can be annotated by a name.
+* For each _Endpoint_ we can show the following information:
+  * Its SBBS address (if known)
+  * Do we have its Offline address (yes/no)?
+  * How many vouchers are left for Max Privacy txs?
+    * Optionally - a button to request more vouchers manually
+
+* For owned (my) _Endpoints_ the following information should be presented
+  * Internal number. That is, all the keys are generated using _Master Key_, from the provided key number. Normally they're picked at random, and not shown to the user. But we can show them. By such users will be able to re-generate the same addresses after the wallet is restored.
+  * Option to generate an address/token of any kind.
+  * HW wallets: option to verify the _Endpoint_ on the HW wallet
+
+## Send screen - To
+
+Currently in the "To" field the user puts an address. The wallet parses the address, recognizes its type, and acts accordingly. For some addresses the wallet gives an option to modify the transaction type (Online, Offline, Max Privacy) if that token has enough information. 
+
+Instead the wallet should recognize the _Endpoint_ from the given address, check if it's already in the address book, and realize all the possible ways of sending from what it already knows about it. Not only from the parameters of the provided address.
+
+Moreover, it should be possible to specify "To" the _Endpoint_ only. Or just the name that the user annotated to it in the address book.
+The wallet should automatically find it in the address book, and allow tx types according to what is known about it.
+
+## Send screen - From
+
+Currently this doesn't exist at all. When funds are sent - the sending wallet always identifies itself as a random user with an ephemeral _Endpoint_.
+
+There should be an option to specify an **existing** _Endpoint_. By such the sender may make the receiver know who sent the funds.
+
+In the "From" field there should be a choice of the currently existing _Endpoints_ (i.e. active addresses), as well as previously used (perhaps no more active), or an "Anonymous", which means what it is today - a random _Endpoint_.
+
+## Transaction details
+
+The transaction details are loaded with lots of technical parameters (SBBS address of sender/receiver, signatures, etc.). They are mostly meaningless to the user.
+
+There should be the following parameters:
+* For funds transfer transactions:
+  * _Endpoint_ of the sender/receiver. If they exist in the address book - this should be mentioned.
+  * Type of tx (Online, Offline, Max Privacy)
+  * Amount transferred and asset type
+  * Payment proof
+* For other txs (coinswap, contract calls)
+  * _Endpoints_ and Payment proof are irrelevant. Don't show them.
+  * List of sent/received asset types and amounts
+
+
