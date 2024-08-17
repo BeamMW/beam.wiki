@@ -102,7 +102,7 @@ The Regular address consists of the following fields:
 
 ## Endpoint
 
-Historically we had several names for the above user identity: _Identity_, _HW Identity_, _Signature_, and etc. All that lead to confuses, so we decided to give a distinctive way to this: the _Endpoint_.
+Historically we had several names for the above user identity: _Identity_, _HW Identity_, _Signature_, and etc. All that lead to confuses, so we decided to give a distinctive name to this: the _Endpoint_.
 
 The rationale behind this name is the following. Suppose Alice sends funds to Bob, both use HW wallet. Conceptually you may treat this situation as this: Alice's HW wallet is the ultimate sender of the funds, Bob's HW wallet is the ultimate receiver. And they negotiate the transaction with each other.
 The software wallets of Alice and Bob are just intermediate entities, they're not part of the transaction negotiation.
@@ -183,7 +183,7 @@ _Who_ am I paying, and _who_ payed me. This is arguably more important than _how
 
 ## Address format
 
-Currently all addresses types (except legacy) are displayed as a Base58-encoded strings of a <key, value> pairs, where key is an 1-byte identifier of the parameter.
+Currently all address types (except legacy) are displayed as a Base58-encoded strings of a <key, value> pairs, where key is an 1-byte identifier of the parameter.
 As a result, the user has no way to see either the embedded arguments, or even the address type. A better option would be encoding the arguments in a human-readable way.
 
 For example, a Regular (online) address could be displayed as:
@@ -199,6 +199,8 @@ The good news is that Beam addresses are generally resistant to tampering. If on
 If one modifies the SBBS address, the communication with the receiver will fail. And if the _Endpoint_ is modified, the negotiation with the receiver will fail.
 
 Same applies to Max Privacy and Offline addresses. They contain pre-signed receiver signatures (that would be a part of the future payment proof). If one modifies some address fields - the address would become invalid.
+
+And, again, this all boils down to the _Endpoint_ of the address, i.e. **who** is the supposed recipient of the funds. If the sender verifies it and is confident that it's the intended one - there's no risk of funds loss, or the payment going into wrong hands.
 
 ## Address book refactor
 
