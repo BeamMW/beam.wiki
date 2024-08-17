@@ -1,3 +1,7 @@
+
+![image](https://github.com/user-attachments/assets/110d645f-944f-43ea-a9e5-d51f7159da09)
+
+
 There're (too) many different kinds of addresses in Beam:
 * Regular (a.k.a. new-style)
 * Legacy (BBS-only, a.k.a. old-style)
@@ -150,7 +154,7 @@ This corresponds to the 2nd option. The _Max Privacy_ address consists of the fo
 This method doesn't have the drawback of the _Offline_ address. Alice may send funds to Bob, Bob later may spend those funds anonymously w.r.t. Alice.
 
 The obvious drawback is that there's a limited number of Vouchers/Tickets. Once they're all consumed - there's no way to send more txs.
-This is where the SBBS address can be used. Once Alice runs out of Bob's vouchers (or getting low on them) - her wallet may request for more Bob's vouchers via SBBS. If Bob will be offline - his wallet will respond, and provide Alice with more vouchers automatically.
+This is where the SBBS address can be used. Once Alice runs out of Bob's vouchers (or getting low on them) - her wallet may request for more Bob's vouchers via SBBS. If/when Bob will be online - his wallet will respond, and provide Alice with more vouchers automatically.
 
 # Tokens
 
@@ -176,6 +180,25 @@ The most important change can be expressed as this:
 
 _Endpoint_, i.e. the identity of the sender/receiver - is the most important thing. It should be visible wherever applicable, and play a crucial role in the address book.
 _Who_ am I paying, and _who_ payed me. This is arguably more important than _how_ is the payment done.
+
+## Address format
+
+Currently all addresses types (except legacy) are displayed as a Base58-encoded strings of a <key, value> pairs, where key is an 1-byte identifier of the parameter.
+As a result, the user has no way to see either the embedded arguments, or even the address type. A better option would be encoding the arguments in a human-readable way.
+
+For example, a Regular (online) address could be displayed as:
+
+`beam_Bk1azc8VtaYU1f6t7jiRGkxJDiAVui6Y5WvohjoU1yFA_bbs274b78587e1c9643e7472e221be1634b8efe06f747175d3d8c98ce1ef665b056d4a`
+
+It begins with `beam` (a common practice in some networks), then followed by a human-readable _Endpoint_, and then followed by the bbs address.
+
+### What if users tamper/modify address manually?
+
+The good news is that Beam addresses are generally resistant to tampering. If one modifies the address (either intentionally or not) - there is no risk of loss of funds.
+
+If one modifies the SBBS address, the communication with the receiver will fail. And if the _Endpoint_ is modified, the negotiation with the receiver will fail.
+
+Same applies to Max Privacy and Offline addresses. They contain pre-signed receiver signatures (that would be a part of the future payment proof). If one modifies some address fields - the address would become invalid.
 
 ## Address book refactor
 
