@@ -141,7 +141,7 @@ There's however a drawback. Alice knows the internal parameters of the ticket (s
 
 Means that the **sender will notice when the receiver will spend the shielded coin**. For the 3rd-party observers the shielded transactions are anonymous, but this specific kind is not anonymous w.r.t. the sender. Hence we call it _Offline_, but not truly private.
 
-**Note:** despite the above drawback, that above is perfectly fine if you receive shielded funds from a trusted sender. For instance, you may have several wallets (with different seed phrases). You may use _Offline_ address to transfer funds in a private way. As we've said, 3rd-party observers will see no link between the Shielded Output and the corresponding Shielded Input.
+**Note:** despite the above drawback, the above is perfectly fine if you receive shielded funds from a trusted sender. For instance, you may have several wallets (with different seed phrases). You may use _Offline_ address to transfer funds in a private way. As we've said, 3rd-party observers will see no link between the Shielded Output and the corresponding Shielded Input.
 
 ## Max Privacy address
 
@@ -177,6 +177,10 @@ The most important change can be expressed as this:
 ***
 ### It's all about Endpoints
 ***
+
+In simple words, each address consists of two things:
+* Who does it belong to, i.e. who is the supposed receiver of the funds. This is the _Endpoint_.
+* What kind of tx would that be, and how to negotiate and build it.
 
 _Endpoint_, i.e. the identity of the sender/receiver - is the most important thing. It should be visible wherever applicable, and play a crucial role in the address book.
 _Who_ am I paying, and _who_ payed me. This is arguably more important than _how_ is the payment done.
