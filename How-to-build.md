@@ -249,16 +249,9 @@ Instructions below are valid for a default Fedora 31-1.9 Headless Server install
     ```
     git clone https://github.com/BeamMW/beam.git
     ```
-    this will give you a master branch which is developer's version of Beam. To get _mainnet_ or _testnet_ use 
-    ```
-    git clone --branch mainnet https://github.com/BeamMW/beam.git
-    ```
-    or 
-    ```
-    git clone --branch testnet https://github.com/BeamMW/beam.git
-    ```
 
 1. Install Brew Package Manager.
+
 1. Install necessary packages using:  
     ```
     brew install openssl cmake
