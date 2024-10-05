@@ -269,12 +269,12 @@ Instructions below are valid for a default Fedora 31-1.9 Headless Server install
     ```
 1. Download and install a compatible version of boost:  
     ```
-    curl -O https://raw.githubusercontent.com/Homebrew/homebrew-core/5da5895add2f6b9320d654dd844d4827f6876c8b/Formula/boost.rb
-    brew install ./boost.rb
+    brew install boost@1.76
+    brew link --force --overwrite boost@1.76
     ```
 1. Set your Environment Variables by using the following:  
     ```
-    - export OPENSSL_ROOT_DIR="/usr/local/opt/openssl@1.1"
+    - export OPENSSL_ROOT_DIR="/usr/local/opt/openssl@3"
     ```
 1. Go to Beam project folder and call  
     ```
