@@ -26,7 +26,9 @@ For effective investigation please attach the following items for every issue:
 
 [User Guides](https://beam.mw/docs)
 
-[Exchange integration Guide](https://github.com/BeamMW/beam/wiki/Exchange-Pool-integration-guide)
+[Exchange integration Guide](https://github.com/BeamMW/beam/wiki/Exchange-Pool-integration
+
+[How To Build](https://github.com/BeamMW/beam/wiki/How-to-build)
 
 # Specifications
 
