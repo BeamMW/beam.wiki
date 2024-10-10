@@ -24,12 +24,6 @@ For earlier versions, build instructions are located [here](https://github.com/B
     git submodule update --init --recursive
     ```
 
-## Branch convention
-1. We use `master` branch for development.
-1. To be able to connect to `testnet` you have to checkout `testnet` branch
-1. To be able to connect to `mainnet` you have to checkout `mainnet` branch
-
-
 ## CMake options
 Beam uses CMake to generate a build. Beam has several options to say how to build the project, which feature to turn ON/OFF.
 Please, look reference to root `CMakeLists.txt` file.
