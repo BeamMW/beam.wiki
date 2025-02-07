@@ -83,6 +83,19 @@ The formula accounts for all the members except except the signature. It's also 
 
 **Note**: The excess, which is a signature public key, is also included. This is an intentional design decision, to make the kernel's excess also immutable after it has been signed (otherwise any party could modify the excess and keep the signature correct).
 
+
+## Nested Kernel
+
+This means it’s a kernel wrapped by another kernel. By such txs can be made dependent, so that it’ll be impossible to remove one part without invalidating another part
+
+This has several uses, the one you highlighted, with the shielded outputs, is one of them.
+
+If I send you a shielded coin, you can recognize and fully reverse-engineer it with your key. This is as designed, this is how it's intended to work.
+
+But here's the problem. If you notice such a tx in the tx pool, before it's mined, you'll be able to modify it. You could throw away the shielded out tx kernel, and replace it by your regular UTXO which'd consume the tx output.
+By such, after this modified tx would be mined, you'll get your coin, but I won't be able to prove that I sent funds to you.
+
+So, if there's a part of tx which I know you can fully reverse-engineer, yet I want it to be guaranteed to remain, I "wrap" it with another tx kernel (which you can't reverse-engineer).
 ## Kernel ID
 
 According to the system rules every kernel has a unique ID (duplicate IDs are banned). Its value is identical to the `KernelHash`, except there are "forbidden" values, which are reserved for the internal system use. So if the kernel ID happens to be equal to a forbidden value (which is highly unlikely), its value is mutated.
