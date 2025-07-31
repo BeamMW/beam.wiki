@@ -3,6 +3,8 @@
 # Beam Node Explorer API
 
 The Node Explorer provides information about current chain state and blocks.
+<br>
+This documentation is unfinished.
 
 ## How to use
 
