@@ -2,9 +2,9 @@
 
 # Beam Node Explorer API
 
-The Node Explorer provides information about current chain state and blocks.
-<br>
+The Node Explorer provides information about current chain state and blocks.  
 This documentation is unfinished.
+Endpoints are defined at https://github.com/BeamMW/beam/blob/master/explorer/server.h#L24
 
 ## How to use
 
