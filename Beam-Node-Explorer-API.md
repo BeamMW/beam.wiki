@@ -243,3 +243,17 @@ _Response_:
 ]
 ```
 ***
+
+### peers 
+`GET http://x.x.x.x:port/peers`
+
+_Description:_ Return current peers.
+
+_Response:_
+
+```json
+[
+"IP:PORT",
+"IP:PORT",
+]
+```
