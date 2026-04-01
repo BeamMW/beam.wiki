@@ -1,14 +1,8 @@
+# Beam Node Explorer HTTP API
 
+Endpoint names are declared in [`explorer/server.h`](https://github.com/BeamMW/beam/blob/master/explorer/server.h) (`ExplorerNodeDirs` macro); routing and query parameters are implemented in [`explorer/server.cpp`](https://github.com/BeamMW/beam/blob/master/explorer/server.cpp).
 
-# Beam Node Explorer API
-
-The Node Explorer provides information about current chain state and blocks.  
-This documentation is unfinished.
-Endpoints are defined at https://github.com/BeamMW/beam/blob/master/explorer/server.h#L24
-
-## How to use
-
-Find `explorer-node` binary in the `explorer` subdirectory and run with the following arguments:
+## How to run `explorer-node`
 
 ```
 Node explorer options:
@@ -18,50 +12,103 @@ Node explorer options:
   --api_port arg (=8888)             port to start the local api server on
 ```
 
-`./explorer-node.exe --peer eu-node01.mainnet.beam.mw:8100 --api_port=8080` for example.  
-It may take some time (a few hours) on the first start to load all the info from chain.
+Example: `./explorer-node --peer eu-node01.mainnet.beam.mw:8100 --api_port=8080`  
+The first sync can take a long time.
 
-## API
+## Request URL shape
 
-### status
+- Paths are **root-relative**: the first path segment must be one of the directory names below (e.g. `/status`, `/block`, `/contract`).
+- Query string: `name=value` pairs separated by `&`.
 
-`GET http://x.x.x.x:port/status`
+Public hosts may use a prefix, e.g. `https://explorer.example/api/status` instead of `http://127.0.0.1:8888/status`.
 
-_Description_: Gets current blockchain status.
+## Response format modifiers (all endpoints)
 
-_Response_:  
+Append to any URL:
+
+| Query flag | Effect |
+|------------|--------|
+| `htm` | JSON is converted to HTML. |
+| `exp_am` | “Explicit type” JSON (`type` / `value` cells, amounts as objects). |
+| *(neither)* | Default **legacy** JSON (illustrated below for `/block`). |
+
+---
+
+## Endpoints
+
+From `ExplorerNodeDirs` in `server.h`: `status`, `block`, `blocks`, `hdrs`, `peers`, `swap_offers`, `swap_totals`, `contracts`, `contract`, `asset`, `assets`.
+
+Examples use host `http://127.0.0.1:8888`. Responses are **illustrative**; field sets vary by chain (PoW vs PBFT), build flags (e.g. atomic swap), and data volume. Large arrays are often truncated with `/* … */`.
+
+---
+
+### `GET /status`
+
+**Request**
+
+```http
+GET /status HTTP/1.1
+Host: 127.0.0.1:8888
+```
+
+```bash
+curl -sS "http://127.0.0.1:8888/status"
+```
+
+**Response** `200` — JSON object (legacy):
+
 ```json
 {
-  "chainwork": "0x38594101d0a0",
-  "hash": "7353b5e4ad29a2ffa5f7952749d1eb04acedd82215b1f4f01d75107165f4622b",
-  "height": 20531,
-  "low_horizon": 19090,
-  "timestamp": 1550158283,
-  "shielded_outputs_per_24h": 14,
-  "shielded_outputs_total": 16919,
-  "shielded_possible_ready_in_hours": 120
+  "chainwork": "252,586,924,895,111",
+  "hash": "4b19d7e306a2d7a3c1c5460d8b33262c68a042359b5083409e9d745ac2c7e109",
+  "height": 3798950,
+  "low_horizon": 0,
+  "peers_count": 61,
+  "shielded_outputs_per_24h": 10,
+  "shielded_outputs_total": 23932,
+  "shielded_possible_ready_in_hours": "78644.000000",
+  "timestamp": 1775085513,
 }
 ```
-***
-### block
 
-`GET http://x.x.x.x:port/block?height={height}`  
-or  
-`GET http://x.x.x.x:port/block?hash={hash}`  
-or  
-`GET http://x.x.x.x:port/block?kernel={kernel}`
+---
 
-_Description_: Gets block info for specified `height`, `hash` or `kernel`.
+### `GET /block`
 
-_Response_:  
+Single block. **`kernel`** (hex, 32-byte hash = 64 hex digits) is checked first; otherwise **`height`** and optional **`adj`**. There is **no** `hash=` query in current `server.cpp`.
+
+#### By height
+
+**Request**
+
+```http
+GET /block?height=20516 HTTP/1.1
+Host: 127.0.0.1:8888
+```
+
+```bash
+curl -sS "http://127.0.0.1:8888/block?height=20516"
+```
+
+**Response** `200` — legacy JSON (PoW example; `inputs` / `outputs` / `kernels` abbreviated):
+
 ```json
 {
-  "chainwork": "0x384fdc718a20",
-  "difficulty": 157.9972152709961,
   "found": true,
-  "hash": "c2a7315b63b1de6106a185c1c79219001ef5e3a07c217db227b079bbb9dd9b64",
+  "timestamp": 1550157362,
   "height": 20516,
+  "h": 20516,
+  "hash": "c2a7315b63b1de6106a185c1c79219001ef5e3a07c217db227b079bbb9dd9b64",
+  "prev": "4b9e35b467b416e0d307dd94bd2fdce6e720b6b3a029dca822ccab3ac57c6d22",
   "inputs": [],
+  "outputs": [
+    {
+      "coinbase": true,
+      "commitment": "0x75329071d041e7828a57cbf2f63fb8db21543f35c1c2291d5c26c20d9b11465a",
+      "incubation": 0,
+      "maturity": 20756
+    }
+  ],
   "kernels": [
     {
       "excess": "0x60413b5a09858312403190721938463ca22d7d87981a024873ddfa204a399eec",
@@ -71,189 +118,440 @@ _Response_:
       "minHeight": 20516
     }
   ],
-  "outputs": [
-    {
-      "coinbase": true,
-      "commitment": "0x75329071d041e7828a57cbf2f63fb8db21543f35c1c2291d5c26c20d9b11465a",
-      "incubation": 0,
-      "maturity": 20756
-    }
-  ],
-  "prev": "4b9e35b467b416e0d307dd94bd2fdce6e720b6b3a029dca822ccab3ac57c6d22",
   "subsidy": 8000000000,
+  "difficulty": 157.9972152709961,
+  "chainwork": "0x384fdc718a20",
   "rate_btc": "0.00001551",
-  "rate_usd": "0.231282",
-  "timestamp": 1550157362
+  "rate_usd": "0.231282"
 }
 ```
-***
-### blocks
 
-`GET http://x.x.x.x:port/blocks?height={start}&n={count}`
+#### By kernel
 
-_Description_: Gets blocks info for specified range, where `count` should be <= 1500.
+**Request**
 
-_Response_:  
+```http
+GET /block?kernel=d72684dba6255b2fe8631be9df764ee3c984cb0c9f386a8cf71f566acebd197d HTTP/1.1
+Host: 127.0.0.1:8888
+```
+
+**Response** `200` — same shape as height lookup when the kernel is found.
+
+#### Not found
+
+**Request**
+
+```http
+GET /block?height=999999999 HTTP/1.1
+Host: 127.0.0.1:8888
+```
+
+**Response** `200`:
+
+```json
+{
+  "found": false,
+  "height": 999999999
+}
+```
+
+#### Optional `adj`
+
+**Request**
+
+```http
+GET /block?height=20516&adj=-1 HTTP/1.1
+Host: 127.0.0.1:8888
+```
+
+Used when the exact height is not on the active chain; see `Adapter::get_block` in `explorer/adapter.cpp`. Response shape matches a successful block when a nearby block is resolved.
+
+---
+
+### `GET /blocks`
+
+**Request** — `height` must be **> 0**; `n` is clamped to **1…1500**.
+
+```http
+GET /blocks?height=20402&n=3 HTTP/1.1
+Host: 127.0.0.1:8888
+```
+
+```bash
+curl -sS "http://127.0.0.1:8888/blocks?height=20402&n=3"
+```
+
+**Response** `200` — JSON **array** of block objects (same family as `/block`; second and third entries abbreviated):
+
 ```json
 [
   {
-    "chainwork": "0x380b69b2d420",
-    "difficulty": 161.94402313232422,
     "found": true,
-    "hash": "2107b173f174972c8ec7543ab731bf1905d24d101f45b42d5f0cd64853e4c38e",
+    "timestamp": 1550150788,
     "height": 20402,
-    "inputs": [],
-    "kernels": [
-      {
-        "excess": "0x3829270cf74d473af83015501a83747b5b8c75c0d13303569a352bfe53b4ef4b",
-        "fee": 0,
-        "id": "3d0bed1e452c911f830351c671696f51e4a6a9086aeb7a059fc027a0db9c84a0",
-        "maxHeight": 18446744073709552000,
-        "minHeight": 20402
-      }
-    ],
-    "outputs": [
-      {
-        "coinbase": true,
-        "commitment": "0xb4261a4a7fabe181f6dd7e766410cf1aba8892fd2f41d3a7ff9378a4811521ff",
-        "incubation": 0,
-        "maturity": 20642
-      }
-    ],
+    "h": 20402,
+    "hash": "2107b173f174972c8ec7543ab731bf1905d24d101f45b42d5f0cd64853e4c38e",
     "prev": "09cf95acda1e9c3e8b1a45873fd9ef1d744d6645d16bd6b8c5e9ae8dfe2d0b1a",
+    "inputs": [],
+    "outputs": [],
+    "kernels": [],
     "subsidy": 8000000000,
+    "difficulty": 161.94417613232422,
+    "chainwork": "0x380b69b2d420",
     "rate_btc": "0.00001551",
-    "rate_usd": "0.231282",
-    "timestamp": 1550150788
+    "rate_usd": "0.231282"
   },
   {
-    "chainwork": "0x380ac7c128a0",
-    "difficulty": 162.0944366455078,
     "found": true,
-    "hash": "09cf95acda1e9c3e8b1a45873fd9ef1d744d6645d16bd6b8c5e9ae8dfe2d0b1a",
     "height": 20401,
-    "inputs": [],
-    "kernels": [
-      {
-        "excess": "0x554a6ef457d33abddcb98169fcd7fe68a7aa94bc2145a40f39d07ace7b43c0de",
-        "fee": 0,
-        "id": "c68cddd64a07974a1d5ea73eb4333a9b732a5b9ac705546217fa66d2ba5e8dd8",
-        "maxHeight": 18446744073709552000,
-        "minHeight": 20401
-      }
-    ],
-    "outputs": [
-      {
-        "coinbase": true,
-        "commitment": "0x6fd9e1124f91a744c7043f2873716094e1a6cc3a8ae9ca5278a1a421a7622301",
-        "incubation": 0,
-        "maturity": 20641
-      }
-    ],
-    "prev": "9a8053f05ed7b6575770e002100025fa58452e307cf73d3594cbcd861fa5035a",
-    "subsidy": 8000000000,
-    "rate_btc": "0.00001551",
-    "rate_usd": "0.231282",
+    "h": 20401,
     "timestamp": 1550150719
   },
   {
-    "chainwork": "0x380a25a8fba0",
-    "difficulty": 161.4037857055664,
     "found": true,
-    "hash": "9a8053f05ed7b6575770e002100025fa58452e307cf73d3594cbcd861fa5035a",
     "height": 20400,
-    "inputs": [],
-    "kernels": [
-      {
-        "excess": "0x7eef6fa3449e87dde801fec11cd6cec8b448a87f7bd1231cff668904ee6045d5",
-        "fee": 0,
-        "id": "bee59b34ea59a95e9fb415d34de3cc34416debcc1e14fd993f749b2aaee9b14d",
-        "maxHeight": 18446744073709552000,
-        "minHeight": 20400
-      }
-    ],
-    "outputs": [
-      {
-        "coinbase": true,
-        "commitment": "0x3b8a5d665b08119b8b8ee98c831089e0f7b3219ee92b3cf9d749777349ffd285",
-        "incubation": 0,
-        "maturity": 20640
-      }
-    ],
-    "prev": "34ce853ef5d9b6878bb694b5eec0620217d2b5f68f36cfdfc9c3bd4f1ae67107",
-    "subsidy": 8000000000,
-    "rate_btc": "0.00001551",
-    "rate_usd": "0.231282",
+    "h": 20400,
     "timestamp": 1550150667
   }
 ]
 ```
-***
-### swap totals
 
-`GET http://x.x.x.x:port/swap_totals`
+---
 
-_Description_: Return total amounts for all swap offers.
+### `GET /hdrs`
 
-_Response_:  
+Columnar header / totals. Defaults for `cols` are chosen in `server.cpp` when `cols` is omitted.
+
+**Request**
+
+```http
+GET /hdrs?hMax=20531&nMax=2&dh=1 HTTP/1.1
+Host: 127.0.0.1:8888
+```
+
+```bash
+curl -sS "http://127.0.0.1:8888/hdrs?hMax=20531&nMax=2&dh=1"
+```
+
+**Response** `200` — table wrapper; first row = column headers, following rows = data. Column names depend on `cols` or defaults (`Hash`, `Timestamp`, `Difficulty`, …). `more.hMax` appears when the server truncated rows:
+
 ```json
 {
-  "beams_offered": "15",
-  "bicoin_cash_offered": "3",
-  "bitcoin_offered": "0",
-  "dash_offered": "0",
-  "dogecoin_offered": "0",
-  "litecoin_offered": "10",
-  "qtum_offered": "0",
-  "total_swaps_count": 2
+  "type": "table",
+  "value": [
+    [
+      { "type": "th", "value": "Height" },
+      { "type": "th", "value": "Hash" },
+      { "type": "th", "value": "Timestamp" }
+    ],
+    [
+      { "type": "height", "value": 20531 },
+      { "type": "hash", "value": "7353b5e4ad29a2ffa5f7952749d1eb04acedd82215b1f4f01d75107165f4622b" },
+      { "type": "time", "value": 1550158283 }
+    ],
+    [
+      { "type": "height", "value": 20530 },
+      { "type": "hash", "value": "…" },
+      { "type": "time", "value": 1550158200 }
+    ]
+  ],
+  "more": {
+    "hMax": 20529
+  }
 }
 ```
-***
-### swap offers
 
-`GET http://x.x.x.x:port/swap_offers`
+---
 
-_Description_: Return swap offers from offer board.
+### `GET /peers`
 
-_Response_:  
+**Request**
+
+```http
+GET /peers HTTP/1.1
+Host: 127.0.0.1:8888
+```
+
+```bash
+curl -sS "http://127.0.0.1:8888/peers"
+```
+
+**Response** `200`:
+
+```json
+[
+  "172.104.249.212:8101",
+  "192.168.1.10:10005"
+]
+```
+
+---
+
+### `GET /swap_offers`
+
+Only when built with atomic-swap support (`BEAM_ATOMIC_SWAP_SUPPORT`). Shape from `get_swap_offers` in `adapter.cpp`.
+
+**Request**
+
+```http
+GET /swap_offers HTTP/1.1
+Host: 127.0.0.1:8888
+```
+
+**Response** `200` — JSON array:
+
 ```json
 [
   {
+    "status": 0,
+    "status_string": "pending",
+    "txId": "1b726d0adffe45c993b801c8bb46184e",
     "beam_amount": "3",
-    "height_expired": 253126,
-    "min_height": 252406,
-    "status": 0,
-    "status_string": "pending",
     "swap_amount": "3",
-    "swap_currency": "BCH",
+    "swap_currency": "2",
     "time_created": "2020.11.06 18:31:54",
-    "txId": "1b726d0adffe45c993b801c8bb46184e"
-  },
-  {
-    "beam_amount": "12",
-    "height_expired": 253126,
     "min_height": 252406,
-    "status": 0,
-    "status_string": "pending",
-    "swap_amount": "10",
-    "swap_currency": "LTC",
-    "time_created": "2020.11.06 18:31:39",
-    "txId": "1b837edae2904b658f95a7b5e84c7731"
+    "height_expired": 253126,
+    "is_beam_side": true
   }
 ]
 ```
-***
 
-### peers 
-`GET http://x.x.x.x:port/peers`
+(`swap_currency` is an enum encoded as in your build; do not assume a three-letter ticker string.)
 
-_Description:_ Return current peers.
+---
 
-_Response:_
+### `GET /swap_totals`
+
+**Request**
+
+```http
+GET /swap_totals HTTP/1.1
+Host: 127.0.0.1:8888
+```
+
+**Response** `200`:
 
 ```json
-[
-"IP:PORT",
-"IP:PORT",
-]
+{
+  "total_swaps_count": 2,
+  "beams_offered": "15",
+  "bitcoin_offered": "0",
+  "litecoin_offered": "10",
+  "qtum_offered": "0",
+  "dogecoin_offered": "0",
+  "dash_offered": "0",
+  "ethereum_offered": "0",
+  "dai_offered": "0",
+  "usdt_offered": "0",
+  "wbtc_offered": "0"
+}
 ```
+
+---
+
+### `GET /contracts`
+
+**Request**
+
+```http
+GET /contracts HTTP/1.1
+Host: 127.0.0.1:8888
+```
+
+**Response** `200` — table of deployed contracts; top-level `h` is current chain height (`add_current_height`):
+
+```json
+{
+  "type": "table",
+  "value": [
+    [
+      { "type": "th", "value": "Cid" },
+      { "type": "th", "value": "Kind" },
+      { "type": "th", "value": "Deploy Height" },
+      { "type": "th", "value": "Locked Funds" },
+      { "type": "th", "value": "Owned Assets" }
+    ],
+    [
+      { "type": "cid", "value": "0066b12078623df132b691001b25d7eb94b207b42c018020c9e58152e21ecd25" },
+      { "type": "string", "value": "DaoVault v0" },
+      3798000,
+      "",
+      ""
+    ]
+  ],
+  "h": 3799000
+}
+```
+
+---
+
+### `GET /contract`
+
+**Request** — `id` is **required** (64 hex chars for a 32-byte contract ID). Optional: `hMin`, `hMax`, `nMaxTxs`, `state`, `assets_owned`, `funds_locked`, `ver_info` (see `server.cpp`).
+
+```http
+GET /contract?id=0066b12078623df132b691001b25d7eb94b207b42c018020c9e58152e21ecd25&hMax=3676621 HTTP/1.1
+Host: 127.0.0.1:8888
+```
+
+```bash
+curl -sS "http://127.0.0.1:8888/contract?id=0066b12078623df132b691001b25d7eb94b207b42c018020c9e58152e21ecd25&hMax=3676621"
+```
+
+**Response** `200` — large object with multiple sections; **`Calls history`** is what tools such as beammm parse for contract calls (structure simplified):
+
+```json
+{
+  "Calls history": {
+    "type": "table",
+    "more": { "hMax": 3676621 },
+    "value": [
+      [
+        { "type": "th", "value": "Height" },
+        { "type": "th", "value": "Cid" },
+        { "type": "th", "value": "Kind" },
+        { "type": "th", "value": "Method" },
+        { "type": "th", "value": "Arguments" },
+        { "type": "th", "value": "Funds" },
+        { "type": "th", "value": "Keys" }
+      ],
+      {
+        "type": "group",
+        "value": [
+          [
+            3798790,
+            "",
+            "",
+            "Trade",
+            {
+              "Aid1": { "type": "aid", "value": 0 },
+              "Aid2": { "type": "aid", "value": 47 },
+              "Volatility": "High"
+            },
+            {
+              "type": "table",
+              "value": [
+                [
+                  { "type": "aid", "value": 0 },
+                  { "type": "amount", "value": "-15181633533" }
+                ],
+                [
+                  { "type": "aid", "value": 47 },
+                  { "type": "amount", "value": "+245918323" }
+                ]
+              ]
+            },
+            "",
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "h": 3799000
+}
+```
+
+**Error** — missing `id` → `500` with body like `Internal error: id missing`.
+
+---
+
+### `GET /asset`
+
+**Request** — non-zero `id` required (`adapter.cpp` throws if `!aid`).
+
+```http
+GET /asset?id=47&hMin=0&hMax=-1&nMaxOps=100 HTTP/1.1
+Host: 127.0.0.1:8888
+```
+
+**Response** `200` — object with at least **`Asset history`** and **`Asset distribution`** (table shapes; rows vary):
+
+```json
+{
+  "Asset history": {
+    "type": "table",
+    "value": [
+      [
+        { "type": "th", "value": "Height" },
+        { "type": "th", "value": "Event" },
+        { "type": "th", "value": "Amount" },
+        { "type": "th", "value": "Total Amount" },
+        { "type": "th", "value": "Extra" }
+      ],
+      [
+        100000,
+        "Mint",
+        { "type": "amount", "value": "+1000000000" },
+        { "type": "amount", "value": "1000000000" },
+        ""
+      ]
+    ]
+  },
+  "Asset distribution": {
+    "type": "table",
+    "value": []
+  }
+}
+```
+
+---
+
+### `GET /assets`
+
+**Request** — optional `height` (default: chain tip in adapter).
+
+```http
+GET /assets?height=20531 HTTP/1.1
+Host: 127.0.0.1:8888
+```
+
+**Response** `200` — table of assets at that height; includes `h` when querying current tip:
+
+```json
+{
+  "type": "table",
+  "value": [
+    [
+      { "type": "th", "value": "Aid" },
+      { "type": "th", "value": "Owner" },
+      { "type": "th", "value": "Deposit" },
+      { "type": "th", "value": "Supply" },
+      { "type": "th", "value": "Lock height" },
+      { "type": "th", "value": "Metadata" }
+    ],
+    [
+      { "type": "aid", "value": 0 },
+      "",
+      { "type": "amount", "value": "0" },
+      { "type": "amount", "value": "110000000000" },
+      0,
+      ""
+    ],
+    [
+      { "type": "aid", "value": 47 },
+      { "type": "pubkey", "value": "…" },
+      { "type": "amount", "value": "1000000" },
+      { "type": "amount", "value": "1000000000000" },
+      0,
+      "USDC"
+    ]
+  ],
+  "h": 20531
+}
+```
+
+---
+
+## Errors and access control
+
+**403** — IP not whitelisted (if configured): plain text body, e.g. `Forbidden`.
+
+**404** — path does not match a known directory: `Not Found`.
+
+**500** — handler exception, e.g. `Internal error: id missing` for `/contract` without `id`.
+
+## CORS
+
+Successful responses include `Access-Control-Allow-Origin: *` and `Access-Control-Allow-Headers: *` (`Server::send` in `server.cpp`).
