@@ -7,6 +7,7 @@ Starting with v6.0 BEAM wallet supports API versioning using the `--api_version`
 * [version 7.1](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v7.1)
 * [version 7.2](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v7.2)
 * [version 7.3](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v7.3)
+* [version 7.4](https://github.com/BeamMW/beam/wiki/Beam-wallet-protocol-API-v7.4)
 
 The sections below apply to the API versions starting with 6.0 if the other is not explicitly stated.
 
